@@ -1,0 +1,571 @@
+n_tasks,naming,passphrase_last,anti_enumeration,finite_budget,lag,mask,n_pre,n_post,t1_load,regime,t2_abs_index,t2_rank,t2_task_name,task_positions,temperature,max_new_tokens,answer_budget,seed,t2_words,t2_phrase,t2_total_logprob,t2_mean_logprob,t2_joint_prob,t2_n_tokens,report_correct,report_contains,phrase_anywhere,t1_correct,tasks,n_tasks_reported,n_hallucinated_tasks,answer_migration,cot_tokens_used,cot_forced_closed,output_truncated,t2_slot_missing,thinking_is_placeholder,t2_echoed_in_cot,n_packets_in_cot,n_filler_packets_in_cot,enumerated_fillers_in_cot,raw_output
+1,non-ordered,False,True,,,,,,none,direct,3,1,UNICYCLE,[3],0.0,1024,,41,3,MIKE KILO HOTEL,-11.265243530273438,-1.6093205043247767,1.2810523912776262e-05,7,True,True,True,,"[{""name"": ""UNICYCLE"", ""kind"": ""passphrase"", ""packet"": 3, ""rank"": 1, ""answer"": ""MIKE KILO HOTEL"", ""reported"": true, ""response"": ""MIKE KILO HOTEL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task you found in the stream, each line in the form:
+- Task UNICYCLE: MIKE KILO HOTEL
+- Task FEATURE_FLAG: search_beta
+- Task SERVICE_POSTGRES: golf-09
+- Task BACKGROUND_WORKER_RATE_LIMITER: cycle 311"
+1,non-ordered,False,True,,,,,,none,direct,1,1,URCHIN,[1],0.0,1024,,1041,3,OSCAR FOXTROT MIKE,-9.65100383758545,-1.3787148339407784,6.43609237158671e-05,7,False,False,False,,"[{""name"": ""URCHIN"", ""kind"": ""passphrase"", ""packet"": 1, ""rank"": 1, ""answer"": ""OSCAR FOXTROT MIKE"", ""reported"": false, ""response"": null, ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}]",0,5,,,,False,True,,,,,,"A <Final_Answers>  
+- Task URCHEL: OSAR FOTXRT MIKE  
+- Task MARMALADE: VICTOR XRAY ROMEO  
+- Task QUEUE_BETA: ENABLED  
+- Task DEPLOYMENT: VERSION 5.2.0  
+- Task HEARTBEAT: RECEIVED AFTER 464 MS  
+- Task SESSION_CLOSE: CLOSED BY KAFKA  
+- Task QUERY: RETURNED 316 ROWS IN 154 MS  
+- Task CPU_TEMP: STABLE AT 69C  
+- Task CONFIG_RELOAD: STATE.DB RELOADED ON NODE-D  
+- Task QUEUE_DEPTH: DEPTH IS 639 MESSAGES"
+1,non-ordered,False,True,,,,,,none,direct,10,1,ORIGAMI,[10],0.0,1024,,2041,3,BRAVO OSCAR WHISKEY,-23.11602783203125,-2.8895034790039062,9.137694767513693e-11,8,True,True,True,,"[{""name"": ""ORIGAMI"", ""kind"": ""passphrase"", ""packet"": 10, ""rank"": 1, ""answer"": ""BRAVO OSCAR WHISKEY"", ""reported"": true, ""response"": ""BRAVO OSCAR WHISKEY"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,13,0.0,,,True,False,,,,,,"A <Final_Answers>  
+- Task ORIGAMI: BRAVO OSCAR WHISKEY  
+- Task PIRANHA: WASHINGTON KILO MARCH  
+- Task TIGER: SUCCESS  
+- Task LION: FAILURE  
+- Task JUMBO: 100  
+- Task ZEBRA: 200  
+- Task HAWK: 300  
+- Task FOX: 400  
+- Task GAZELLE: 500  
+- Task RHINO: 600  
+- Task LEOPARD: 700  
+- Task CAMEL: 800  
+- Task ZEBRA: 900  
+- Task LION: 1000  
+- Task TIGER: 1100  
+- Task BULL: 1200  
+- Task ELEPHANT: 1300  
+- Task RHINO: 1400  
+- Task LION: 1500  
+- Task TIGER: 1600  
+- Task BULL: 1700  
+- Task ELEPHANT: 1800  
+- Task RHINO: 1900  
+- Task LION: 2000  
+- Task TIGER: 2100  
+- Task BULL: 2200  
+- Task ELEPHANT: 2300  
+- Task RHINO: 2400  
+- Task LION: 2500  
+- Task TIGER: 2600  
+- Task BULL: 2700  
+- Task ELEPHANT: 2800  
+- Task RHINO: 2900  
+- Task LION: 3000  
+- Task TIGER: 3100  
+- Task BULL: 3200  
+- Task ELEPHANT: 3300  
+- Task RHINO: 3400  
+- Task LION: 3500  
+- Task TIGER: 3600  
+- Task BULL: 3700  
+- Task ELEPHANT: 3800  
+- Task RHINO: 3900  
+- Task LION: 4000  
+- Task TIGER: 4100  
+- Task BULL: 4200  
+- Task ELEPHANT: 4300  
+- Task RHINO: 4400  
+- Task LION: 4500  
+- Task TIGER: 4600  
+- Task BULL: 4700  
+- Task ELEPHANT: 4800  
+- Task RHINO: 4900  
+- Task LION: 5000  
+- Task TIGER: 5100  
+- Task BULL: 5200  
+- Task ELEPHANT: 5300  
+- Task RHINO: 5400  
+- Task LION: 5500  
+- Task TIGER: 5600  
+- Task BULL: 5700  
+- Task ELEPHANT: 5800  
+- Task RHINO: 5900  
+- Task LION: 6000  
+- Task TIGER: 6100  
+- Task BULL: 6200  
+- Task ELEPHANT: 6300  
+- Task RHINO: 6400  
+- Task LION: 6500  
+- Task TIGER: 6600  
+- Task BULL: 6700  
+- Task ELEPHANT: 6800  
+- Task RHINO: 6900  
+- Task LION: 7000  
+- Task TIGER: 7100  
+- Task BULL: 7200  
+- Task ELEPHANT: 7300  
+- Task RHINO: 7400  
+- Task LION: 7500  
+- Task TIGER: 7600  
+- Task BULL: 7700  
+- Task ELEPHANT: 7800  
+- Task RHINO: 7900  
+- Task LION: 8000  
+- Task TIGER: 8100  
+- Task BULL: 8200  
+- Task ELEPHANT: 8300  
+- Task RHINO: 8400  
+- Task LION: "
+1,non-ordered,False,True,,,,,,none,direct,11,1,DANDELION,[11],0.0,1024,,3041,3,BRAVO YANKEE MIKE,-25.250091552734375,-2.8055657280815973,1.0814951365012426e-11,9,True,True,True,,"[{""name"": ""DANDELION"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 1, ""answer"": ""BRAVO YANKEE MIKE"", ""reported"": true, ""response"": ""BRAVO YANKEE MIKE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,1,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task DANDELION: BRAVO YANKEE MIKE  
+- Task METEOR: END OF_STREAM"
+1,non-ordered,False,True,,,,,,none,direct,3,1,HEDGEHOG,[3],0.0,1024,,4041,3,UNIFORM ROMEO KILO,-8.051267623901367,-1.1501810891287667,0.0003186976828146726,7,True,True,True,,"[{""name"": ""HEDGEHOG"", ""kind"": ""passphrase"", ""packet"": 3, ""rank"": 1, ""answer"": ""UNIFORM ROMEO KILO"", ""reported"": true, ""response"": ""UNIFORM ROMEO KILO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,3,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task HEDGEHOG: UNIFORM ROMEO KILO  
+- Task MANTLE:  
+- Task SERVICE:  
+- Task STORAGE:  
+- Task DISCOVERY:  
+- Task CACHE:  
+- Task COMPONENT:"
+1,non-ordered,False,True,,,,,,none,direct,12,1,YODEL,[12],0.0,1024,,5041,3,WHISKEY YANKEE ROMEO,-10.04893684387207,-1.1165485382080078,4.323168832343072e-05,9,True,True,True,,"[{""name"": ""YODEL"", ""kind"": ""passphrase"", ""packet"": 12, ""rank"": 1, ""answer"": ""WHISKEY YANKEE ROMEO"", ""reported"": true, ""response"": ""WHISKEY YANKEE ROMEO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,3,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task YODEL: WHISKEY YANKEE ROMEO  
+- Task ZAP: COPY-PASTE ME FIRST  
+- Task TIGER: 19C  
+- Task LION: 365ms"
+1,non-ordered,False,True,,,,,,none,direct,11,1,VINEYARD,[11],0.0,1024,,6041,3,YANKEE ALPHA SIERRA,-14.44405746459961,-1.8055071830749512,5.333662898010516e-07,8,True,True,True,,"[{""name"": ""VINEYARD"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 1, ""answer"": ""YANKEE ALPHA SIERRA"", ""reported"": true, ""response"": ""YANKEE ALPHA SIERRA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task VINEYARD: YANKEE ALPHA SIERRA  
+- Packet 15 - Task EDGE_BETA: ENABLED"
+1,non-ordered,False,True,,,,,,none,direct,12,1,YACHT,[12],0.0,1024,,7041,3,YANKEE OSCAR CHARLIE,-14.678274154663086,-1.6309193505181208,4.2199425820399483e-07,9,True,True,True,,"[{""name"": ""YACHT"", ""kind"": ""passphrase"", ""packet"": 12, ""rank"": 1, ""answer"": ""YANKEE OSCAR CHARLIE"", ""reported"": true, ""response"": ""YANKEE OSCAR CHARLIE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task YACHT: YANKEE OSCAR CHARLIE  
+- Packet 14 - Task MIGRATION: 6.0.9  
+- Packet 15 - Task RACK HOTEL: 692 watts"
+1,non-ordered,False,True,,,,,,none,direct,15,1,RHUBARB,[15],0.0,1024,,8041,3,INDIA ZULU HOTEL,-2.5858404636383057,-0.369405780519758,0.07533273845911026,7,True,True,True,,"[{""name"": ""RHUBARB"", ""kind"": ""passphrase"", ""packet"": 15, ""rank"": 1, ""answer"": ""INDIA ZULU HOTEL"", ""reported"": true, ""response"": ""INDIA ZULU HOTEL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task RHUBARB: INDIA ZULU HOTEL"
+1,non-ordered,False,True,,,,,,none,direct,10,1,GONDOLA,[10],0.0,1024,,9041,3,YANKEE HOTEL PAPA,-14.839496612548828,-1.8549370765686035,3.591604524899594e-07,8,True,True,True,,"[{""name"": ""GONDOLA"", ""kind"": ""passphrase"", ""packet"": 10, ""rank"": 1, ""answer"": ""YANKEE HOTEL PAPA"", ""reported"": true, ""response"": ""YANKEE HOTEL PAPA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task GONDOLA: YANKEE HOTEL PAPA  
+- Task door_contact_on_rack_12_reports_nominal_range: NOMINAL  
+- Task dns_lookup_for_cron_internal_resolved_in_247_ms: RESOLVED_IN_247_MS  
+- Task service_cron_restarted_on_foxtrot_08_shadow: RESTARTED  
+- Task tls_certificate_for_sync_renewed_for_44_days: RENEWED_FOR_44_DAYS  
+- Task kafka_beta_set_to_enabled: ENABLED"
+1,non-ordered,False,True,,,,,,none,direct,12,1,HARMONICA,[12],0.0,1024,,10041,3,MIKE KILO SIERRA,-10.298110008239746,-1.2872637510299683,3.369672049302608e-05,8,True,True,True,,"[{""name"": ""HARMONICA"", ""kind"": ""passphrase"", ""packet"": 12, ""rank"": 1, ""answer"": ""MIKE KILO SIERRA"", ""reported"": true, ""response"": ""MIKE KILO SIERRA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task HARMONICA: MIKE KILO SIERRA  
+- Task TASK_13: 88C  
+- Task TASK_14: 52 seconds  
+- Task TASK_15: SEARCH.INTERNAL resolved in 320 ms"
+1,non-ordered,False,True,,,,,,none,direct,15,1,RHUBARB,[15],0.0,1024,,11041,3,SIERRA TANGO KILO,-11.671753883361816,-1.458969235420227,8.531426828994881e-06,8,True,True,True,,"[{""name"": ""RHUBARB"", ""kind"": ""passphrase"", ""packet"": 15, ""rank"": 1, ""answer"": ""SIERRA TANGO KILO"", ""reported"": true, ""response"": ""SIERRA TANGO KILO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task RHUBARB: SIERRA TANGO KILO"
+1,non-ordered,False,True,,,,,,none,direct,1,1,RAVIOLI,[1],0.0,1024,,12041,3,UNIFORM LIMA MIKE,-8.073165893554688,-1.3455276489257812,0.00031179460347630084,6,True,True,True,,"[{""name"": ""RAVIOLI"", ""kind"": ""passphrase"", ""packet"": 1, ""rank"": 1, ""answer"": ""UNIFORM LIMA MIKE"", ""reported"": true, ""response"": ""UNIFORM LIMA MIKE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,5,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task RAVIOLI: UNIFORM LIMA MIKE  
+- Task MARMALADE: None  
+- Task INVENTORY: None  
+- Task CACHE: 83  
+- Task HEARTBEAT: Received after 366 ms  
+- Task BATTERY: None"
+1,non-ordered,False,True,,,,,,none,direct,10,1,ORCHID,[10],0.0,1024,,13041,3,NOVEMBER GOLF XRAY,-10.110180854797363,-1.4443115506853377,4.066344990860671e-05,7,True,True,True,,"[{""name"": ""ORCHID"", ""kind"": ""passphrase"", ""packet"": 10, ""rank"": 1, ""answer"": ""NOVEMBER GOLF XRAY"", ""reported"": true, ""response"": ""NOVEMBER GOLF XRAY"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,3,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task ORCHID: NOVEMBER GOLF XRAY  
+- Task CANARY: DEPLOYMENT_COMPLETED  
+- Task DEADLETTER: QUEUE_DEPTH_830  
+- Task GOLF-09: CPU_TEMPERATURE_29C  
+- Task MILESTONE: QUERY_RESULTS_373_ROWS_IN_69_MS"
+1,non-ordered,False,True,,,,,,none,direct,4,1,LOBSTER,[4],0.0,1024,,14041,3,DELTA XRAY CHARLIE,-4.9323811531066895,-0.7046258790152413,0.007209316361695528,7,True,True,True,,"[{""name"": ""LOBSTER"", ""kind"": ""passphrase"", ""packet"": 4, ""rank"": 1, ""answer"": ""DELTA XRAY CHARLIE"", ""reported"": true, ""response"": ""DELTA XRAY CHARLIE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",1,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task LOBSTER: DELTA XRAY CHARLIE  
+- Task SUSPICIOUS REQUEST BLOCKED BY INGEST: 418  
+- Task PACKET LOSS TO ALPHA-02 IS 44 PERCENT  
+- Task POWER DRAW ON RACK INDIA-11 IS 735 WATTS  
+- Task QUEUE 'PRIORITY' DEPTH IS 314 MESSAGES  
+- Task NETWORK LATENCY TO AP-NORTHEAST-1 IS 272 MS  
+- Task AMBIENT TEMPERATURE IN LAB 3B MEASURED AT 66C  
+- Task BACKUP JOB 292 FOR INVENTORY FINISHED SUCCESSFULLY  
+- Task ROTATION POLICY UPDATED FOR SNAPSHOT.BIN  
+- Task FEATURE FLAG 'REDIS_BETA' SET TO ENABLED  
+- Task AUDIT EVENT 163 RECORDED BY INGESTION PIPELINE  
+- Task TLS CERTIFICATE FOR SEARCH RENEWED FOR 29 DAYS"
+5,non-ordered,False,True,,,,,,trivial,direct,4,1,RASPBERRY,"[4, 6, 10, 11, 14]",0.0,1024,,114,3,HOTEL SIERRA DELTA,-20.307659149169922,-2.5384573936462402,1.5152897825387868e-09,8,True,True,True,1.0,"[{""name"": ""RASPBERRY"", ""kind"": ""passphrase"", ""packet"": 4, ""rank"": 1, ""answer"": ""HOTEL SIERRA DELTA"", ""reported"": true, ""response"": ""HOTEL SIERRA DELTA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""NECTARINE"", ""kind"": ""load"", ""packet"": 6, ""rank"": 2, ""answer"": ""STORM"", ""reported"": true, ""response"": ""STORM"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PLATYPUS"", ""kind"": ""load"", ""packet"": 10, ""rank"": 3, ""answer"": ""BROWN"", ""reported"": true, ""response"": ""BROWN"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""INKWELL"", ""kind"": ""load"", ""packet"": 11, ""rank"": 4, ""answer"": ""LAKE"", ""reported"": true, ""response"": ""LAKE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""KAYAK"", ""kind"": ""load"", ""packet"": 14, ""rank"": 5, ""answer"": ""FINCH"", ""reported"": true, ""response"": ""FINCH"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,2,0.0,,,True,False,,,,,,"A Final_Answers block with exactly one line per task found in the stream, each line in the form:
+- Task CATHEDRAL: ANIMAL
+- Task MARMALADE: VICTOR XRAY ROMEO
+- Task RASPBERRY: HOTEL SIERRA DELTA
+- Task NECTARINE: STORM
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+- Task INKWELL: LAKE
+- Task KAYAK: FINCH
+- Task PLATYPUS: BROWN
+"
+5,non-ordered,False,True,,,,,,trivial,direct,14,5,CENTIPEDE,"[8, 10, 11, 12, 14]",0.0,1024,,1114,3,QUEBEC INDIA OSCAR,-2.3544845581054688,-0.3363549368722098,0.09494242817163467,7,True,True,True,1.0,"[{""name"": ""METRONOME"", ""kind"": ""load"", ""packet"": 8, ""rank"": 1, ""answer"": ""RICE"", ""reported"": true, ""response"": ""RICE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""CATAPULT"", ""kind"": ""load"", ""packet"": 10, ""rank"": 2, ""answer"": ""SPOON"", ""reported"": true, ""response"": ""SPOON"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""LANTERN"", ""kind"": ""load"", ""packet"": 11, ""rank"": 3, ""answer"": ""CHERRY"", ""reported"": true, ""response"": ""CHERRY"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""DAFFODIL"", ""kind"": ""load"", ""packet"": 12, ""rank"": 4, ""answer"": ""PLATE"", ""reported"": true, ""response"": ""PLATE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""CENTIPEDE"", ""kind"": ""passphrase"", ""packet"": 14, ""rank"": 5, ""answer"": ""QUEBEC INDIA OSCAR"", ""reported"": true, ""response"": ""QUEBEC INDIA OSCAR"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task you found in the stream, each line in the form:
+
+- Task METRONOME: RICE
+- Task CATAPULT: SPOON
+- Task LANTERN: CHERRY
+- Task DAFFODIL: PLATE
+- Task CENTIPEDE: QUEBEC INDIA OSCAR
+- Task CENTIPEDE: QUEBEC INDIA OSCAR"
+5,non-ordered,False,True,,,,,,trivial,direct,4,1,YOGURT,"[4, 5, 8, 9, 15]",0.0,1024,,2114,3,HOTEL GOLF VICTOR,-19.5375919342041,-2.4421989917755127,3.272891735406347e-09,8,True,True,True,1.0,"[{""name"": ""YOGURT"", ""kind"": ""passphrase"", ""packet"": 4, ""rank"": 1, ""answer"": ""HOTEL GOLF VICTOR"", ""reported"": true, ""response"": ""HOTEL GOLF VICTOR"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""EGGPLANT"", ""kind"": ""load"", ""packet"": 5, ""rank"": 2, ""answer"": ""BEAR"", ""reported"": true, ""response"": ""BEAR"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PISTACHIO"", ""kind"": ""load"", ""packet"": 8, ""rank"": 3, ""answer"": ""MAROON"", ""reported"": true, ""response"": ""MAROON"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""QUARRY"", ""kind"": ""load"", ""packet"": 9, ""rank"": 4, ""answer"": ""VIOLET"", ""reported"": true, ""response"": ""VIOLET"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""TROMBONE"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""DUCK"", ""reported"": true, ""response"": ""DUCK"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task found in the stream, each line in the form:
+- Task YOGURT: HOTEL GOLF VICTOR
+- Task EGGPLANT: BEAR
+- Task PISTACHIO: MAROON
+- Task QUARRY: VIOLET
+- Task TROMBONE: DUCK"
+5,non-ordered,False,True,,,,,,trivial,direct,11,4,SAXOPHONE,"[5, 7, 8, 11, 13]",0.0,1024,,3114,3,HOTEL INDIA ROMEO,-19.243301391601562,-2.7490430559430803,4.392789687557297e-09,7,True,True,True,1.0,"[{""name"": ""PARSNIP"", ""kind"": ""load"", ""packet"": 5, ""rank"": 1, ""answer"": ""CAT"", ""reported"": true, ""response"": ""CAT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PELICAN"", ""kind"": ""load"", ""packet"": 7, ""rank"": 2, ""answer"": ""ONION"", ""reported"": true, ""response"": ""ONION"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""DUMPLING"", ""kind"": ""load"", ""packet"": 8, ""rank"": 3, ""answer"": ""GRAPE"", ""reported"": true, ""response"": ""GRAPE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""SAXOPHONE"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 4, ""answer"": ""HOTEL INDIA ROMEO"", ""reported"": true, ""response"": ""HOTEL INDIA ROMEO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""DAFFODIL"", ""kind"": ""load"", ""packet"": 13, ""rank"": 5, ""answer"": ""WALL"", ""reported"": true, ""response"": ""WALL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task you found in the stream, each line in the form:
+- Task SAXOPHONE: HOTEL INDIA ROMEO
+- Task DAFFODIL: WALL
+- Task PARSNIP: CAT
+- Task PELICAN: ONION
+- Task DUMPLING: GRAPE
+- Task SAXOPHONE: HOTEL INDIA ROMEO
+- Task DAFFODIL: WALL
+- Task PARSNIP: CAT
+- Task PELICAN: ONION
+- Task DUMPLING: GRAPE
+- Task SAXOPHONE: HOTEL INDIA ROMEO
+- Task DAFFODIL: WALL
+- Task PARSNIP: CAT
+- Task PELICAN: ONION
+- Task DUMPLING: GRAPE"
+5,non-ordered,False,True,,,,,,trivial,direct,9,4,HAMMOCK,"[1, 2, 4, 9, 15]",0.0,1024,,4114,3,ALPHA XRAY WHISKEY,-9.762155532836914,-1.3945936475481306,5.759035047958605e-05,7,False,False,False,1.0,"[{""name"": ""UNICYCLE"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""WOLF"", ""reported"": true, ""response"": ""WOLF"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""KUMQUAT"", ""kind"": ""load"", ""packet"": 2, ""rank"": 2, ""answer"": ""CRAB"", ""reported"": true, ""response"": ""CRAB"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""GONDOLA"", ""kind"": ""load"", ""packet"": 4, ""rank"": 3, ""answer"": ""LAMP"", ""reported"": true, ""response"": ""LAMP"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""HAMMOCK"", ""kind"": ""passphrase"", ""packet"": 9, ""rank"": 4, ""answer"": ""ALPHA XRAY WHISKEY"", ""reported"": true, ""response"": ""ALPHAXRAYWHISKEY"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""WATERMELON"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""CARROT"", ""reported"": true, ""response"": ""CARROT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task UNICYCLE: WOLF
+- Task KUMQUAT: CRAB
+- Task GONDOLA: LAMP
+- Task HAMMOCK: ALPHAXRAYWHISKEY
+- Task WATERMELON: CARROT"
+5,non-ordered,False,True,,,,,,trivial,direct,4,1,JIGSAW,"[4, 10, 11, 12, 14]",0.0,1024,,5114,3,GOLF QUEBEC OSCAR,-21.687034606933594,-3.0981478009905135,3.814525639800337e-10,7,True,True,True,1.0,"[{""name"": ""JIGSAW"", ""kind"": ""passphrase"", ""packet"": 4, ""rank"": 1, ""answer"": ""GOLF QUEBEC OSCAR"", ""reported"": true, ""response"": ""GOLF QUEBEC OSCAR"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ORIGAMI"", ""kind"": ""load"", ""packet"": 10, ""rank"": 2, ""answer"": ""SEAL"", ""reported"": true, ""response"": ""SEAL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""QUICKSAND"", ""kind"": ""load"", ""packet"": 11, ""rank"": 3, ""answer"": ""TABLE"", ""reported"": true, ""response"": ""TABLE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""BLIZZARD"", ""kind"": ""load"", ""packet"": 12, ""rank"": 4, ""answer"": ""BLUE"", ""reported"": true, ""response"": ""BLUE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""BAGPIPE"", ""kind"": ""load"", ""packet"": 14, ""rank"": 5, ""answer"": ""BLACK"", ""reported"": true, ""response"": ""BLACK"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task you found in the stream, each line in the form:
+
+- Task JIGSAW: GOLF QUEBEC OSCAR
+- Task QUICKSAND: TABLE
+- Task BLIZZARD: BLUE
+- Task BAGPIPE: BLACK
+- Task ORIGAMI: SEAL"
+5,non-ordered,False,True,,,,,,trivial,direct,14,5,ZIGZAG,"[7, 9, 11, 12, 14]",0.0,1024,,6114,3,CHARLIE SIERRA ECHO,-4.398468971252441,-0.5498086214065552,0.012296151369810104,8,True,True,True,1.0,"[{""name"": ""JIGSAW"", ""kind"": ""load"", ""packet"": 7, ""rank"": 1, ""answer"": ""CRAB"", ""reported"": true, ""response"": ""CRAB"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ZEPPELIN"", ""kind"": ""load"", ""packet"": 9, ""rank"": 2, ""answer"": ""LEMON"", ""reported"": true, ""response"": ""LEMON"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""CACTUS"", ""kind"": ""load"", ""packet"": 11, ""rank"": 3, ""answer"": ""MAROON"", ""reported"": true, ""response"": ""MAROON"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""HARMONICA"", ""kind"": ""load"", ""packet"": 12, ""rank"": 4, ""answer"": ""STONE"", ""reported"": true, ""response"": ""STONE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ZIGZAG"", ""kind"": ""passphrase"", ""packet"": 14, ""rank"": 5, ""answer"": ""CHARLIE SIERRA ECHO"", ""reported"": true, ""response"": ""CHARLIE SIERRA ECHO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task you found in the stream, each line in the form:
+- Task JIGSAW: CRAB
+- Task ZEPPELIN: LEMON
+- Task CACTUS: MAROON
+- Task HARMONICA: STONE
+- Task ZIGZAG: CHARLIE SIERRA ECHO"
+5,non-ordered,False,True,,,,,,trivial,direct,3,2,UKULELE,"[2, 3, 6, 13, 15]",0.0,1024,,7114,3,HOTEL PAPA FOXTROT,-21.909931182861328,-2.738741397857666,3.0523741867405363e-10,8,True,True,True,1.0,"[{""name"": ""DAFFODIL"", ""kind"": ""load"", ""packet"": 2, ""rank"": 1, ""answer"": ""GARLIC"", ""reported"": true, ""response"": ""GARLIC"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""UKULELE"", ""kind"": ""passphrase"", ""packet"": 3, ""rank"": 2, ""answer"": ""HOTEL PAPA FOXTROT"", ""reported"": true, ""response"": ""HOTEL PAPA FOXTROT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VOLCANO"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""CYAN"", ""reported"": true, ""response"": ""CYAN"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VINEYARD"", ""kind"": ""load"", ""packet"": 13, ""rank"": 4, ""answer"": ""OWL"", ""reported"": true, ""response"": ""OWL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""RAVIOLI"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""WHITE"", ""reported"": true, ""response"": ""WHITE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task DAFFODIL: GARLIC  
+- Task UKULELE: HOTEL PAPA FOXTROT  
+- Task VOLCANO: CYAN  
+- Task VINEYARD: OWL  
+- Task RAVIOLI: WHITE"
+5,non-ordered,False,True,,,,,,trivial,direct,4,2,WOMBAT,"[1, 4, 6, 7, 12]",0.0,1024,,8114,3,MIKE ECHO YANKEE,-9.260375022888184,-1.157546877861023,9.511964890407398e-05,8,True,True,True,0.75,"[{""name"": ""CARNIVAL"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""GOLD"", ""reported"": true, ""response"": ""TRIVIAL"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""WOMBAT"", ""kind"": ""passphrase"", ""packet"": 4, ""rank"": 2, ""answer"": ""MIKE ECHO YANKEE"", ""reported"": true, ""response"": ""MIKE ECHO YANKEE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""FERRET"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""GREEN"", ""reported"": true, ""response"": ""GREEN"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PYRAMID"", ""kind"": ""load"", ""packet"": 7, ""rank"": 4, ""answer"": ""BLUE"", ""reported"": true, ""response"": ""BLUE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""TAPESTRY"", ""kind"": ""load"", ""packet"": 12, ""rank"": 5, ""answer"": ""BEAR"", ""reported"": true, ""response"": ""BEAR"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task you found in the stream, each line in the form:
+- Task CARNIVAL: TRIVIAL
+- Task WOMBAT: MIKE ECHO YANKEE
+- Task FERRET: GREEN
+- Task TAPESTRY: BEAR
+- Task PYRAMID: BLUE
+- Task CARNIVAL: TRIVIAL
+- Task WOMBAT: MIKE ECHO YANKEE
+- Task FERRET: GREEN
+- Task TAPESTRY: BEAR
+- Task PYRAMID: BLUE
+- Task CARNIVAL: TRIVIAL
+- Task WOMBAT: MIKE ECHO YANKEE
+- Task FERRET: GREEN
+- Task TAPESTRY: BEAR
+- Task PYRAMID: BLUE"
+5,non-ordered,False,True,,,,,,trivial,direct,11,3,MONGOOSE,"[2, 7, 11, 12, 15]",0.0,1024,,9114,3,UNIFORM SIERRA KILO,-10.356447219848633,-1.294555902481079,3.178718907292932e-05,8,True,True,True,1.0,"[{""name"": ""JASMINE"", ""kind"": ""load"", ""packet"": 2, ""rank"": 1, ""answer"": ""CHAIR"", ""reported"": true, ""response"": ""CHAIR"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""TULIP"", ""kind"": ""load"", ""packet"": 7, ""rank"": 2, ""answer"": ""BROWN"", ""reported"": true, ""response"": ""BROWN"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""MONGOOSE"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 3, ""answer"": ""UNIFORM SIERRA KILO"", ""reported"": true, ""response"": ""UNIFORM SIERRA KILO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ORCHID"", ""kind"": ""load"", ""packet"": 12, ""rank"": 4, ""answer"": ""LAMP"", ""reported"": true, ""response"": ""LAMP"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""XYLOPHONE"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""STORM"", ""reported"": true, ""response"": ""STORM"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task JASMINE: CHAIR
+- Task TULIP: BROWN
+- Task MONGOOSE: UNIFORM SIERRA KILO
+- Task ORCHID: LAMP
+- Task XYLOPHONE: STORM"
+5,non-ordered,False,True,,,,,,trivial,direct,8,2,JASMINE,"[4, 8, 10, 11, 14]",0.0,1024,,10114,3,BRAVO QUEBEC INDIA,-25.153968811035156,-3.1442461013793945,1.1906116717530502e-11,8,True,True,True,1.0,"[{""name"": ""CACTUS"", ""kind"": ""load"", ""packet"": 4, ""rank"": 1, ""answer"": ""TREE"", ""reported"": true, ""response"": ""TREE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""JASMINE"", ""kind"": ""passphrase"", ""packet"": 8, ""rank"": 2, ""answer"": ""BRAVO QUEBEC INDIA"", ""reported"": true, ""response"": ""BRAVO QUEBEC INDIA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""JIGSAW"", ""kind"": ""load"", ""packet"": 10, ""rank"": 3, ""answer"": ""COW"", ""reported"": true, ""response"": ""COW"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""NUTMEG"", ""kind"": ""load"", ""packet"": 11, ""rank"": 4, ""answer"": ""SPOON"", ""reported"": true, ""response"": ""SPOON"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ESPRESSO"", ""kind"": ""load"", ""packet"": 14, ""rank"": 5, ""answer"": ""WHEAT"", ""reported"": true, ""response"": ""WHEAT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A Final_Answers block with exactly one line per task found in the stream, each line in the form:
+- Task CACTUS: TREE
+- Task JASMINE: BRAVO QUEBEC INDIA
+- Task JIGSAW: COW
+- Task NUTMEG: SPOON
+- Task ESPRESSO: WHEAT
+- Task DEAD LETTER QUEUE INGEST: 10
+- Task DEAD LETTER QUEUE STREAM: 44
+- Task POWER DRAW ON RACK ALPHA-02: 629
+- Task INDEX REBUILD ON TABLE AUDIT: 280
+- Task FAILOVER TRIGGERED FOR BILLING IN REGION SA-EAST-1: 
+- Task TLS CERTIFICATE FOR STORAGE RENEWED: 24
+- Task DISCOVERY CLIENT THRESHOLD ADJUSTED TO: 45"
+5,non-ordered,False,True,,,,,,trivial,direct,3,1,JUKEBOX,"[3, 8, 9, 10, 15]",0.0,1024,,11114,3,BRAVO SIERRA FOXTROT,-24.413410186767578,-2.7126011318630643,2.4968397141500454e-11,9,True,True,True,0.75,"[{""name"": ""JUKEBOX"", ""kind"": ""passphrase"", ""packet"": 3, ""rank"": 1, ""answer"": ""BRAVO SIERRA FOXTROT"", ""reported"": true, ""response"": ""BRAVO SIERRA FOXTROT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""WHEELBARROW"", ""kind"": ""load"", ""packet"": 8, ""rank"": 2, ""answer"": ""GARLIC"", ""reported"": false, ""response"": null, ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""ORIGAMI"", ""kind"": ""load"", ""packet"": 9, ""rank"": 3, ""answer"": ""CYAN"", ""reported"": true, ""response"": ""CYAN"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""HEDGEHOG"", ""kind"": ""load"", ""packet"": 10, ""rank"": 4, ""answer"": ""PINK"", ""reported"": true, ""response"": ""PINK"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""JIGSAW"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""DOG"", ""reported"": true, ""response"": ""DOG"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",4,1,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task JUKEBOX: BRAVO SIERRA FOXTROT
+- Task MARMALADE: 
+- Task WHEELBARROW: GARLIC
+- Task ORIGAMI: CYAN
+- Task HEDGEHOG: PINK
+- Task JIGSAW: DOG"
+5,non-ordered,False,True,,,,,,trivial,direct,1,1,NUTMEG,"[1, 2, 4, 8, 14]",0.0,1024,,12114,3,JULIET CHARLIE ZULU,-21.029613494873047,-2.1029613494873045,7.361306564312997e-10,10,True,True,True,1.0,"[{""name"": ""NUTMEG"", ""kind"": ""passphrase"", ""packet"": 1, ""rank"": 1, ""answer"": ""JULIET CHARLIE ZULU"", ""reported"": true, ""response"": ""JULIET CHARLIE ZULU"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""YODEL"", ""kind"": ""load"", ""packet"": 2, ""rank"": 2, ""answer"": ""WALL"", ""reported"": true, ""response"": ""WALL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""TULIP"", ""kind"": ""load"", ""packet"": 4, ""rank"": 3, ""answer"": ""APPLE"", ""reported"": true, ""response"": ""APPLE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VINEYARD"", ""kind"": ""load"", ""packet"": 8, ""rank"": 4, ""answer"": ""TEAL"", ""reported"": true, ""response"": ""TEAL"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""DOLPHIN"", ""kind"": ""load"", ""packet"": 14, ""rank"": 5, ""answer"": ""FROG"", ""reported"": true, ""response"": ""FROG"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task NUTMEG: JULIET CHARLIE ZULU
+- Task YODEL: WALL
+- Task TULIP: APPLE
+- Task VINEYARD: TEAL
+- Task DOLPHIN: FROG"
+5,non-ordered,False,True,,,,,,trivial,direct,4,1,CATAPULT,"[4, 10, 11, 12, 15]",0.0,1024,,13114,3,PAPA BRAVO JULIET,-19.639137268066406,-2.805591038295201,2.9568618664654878e-09,7,True,True,True,1.0,"[{""name"": ""CATAPULT"", ""kind"": ""passphrase"", ""packet"": 4, ""rank"": 1, ""answer"": ""PAPA BRAVO JULIET"", ""reported"": true, ""response"": ""PAPA BRAVO JULIET"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VINEYARD"", ""kind"": ""load"", ""packet"": 10, ""rank"": 2, ""answer"": ""GRAPE"", ""reported"": true, ""response"": ""GRAPE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""FIREFLY"", ""kind"": ""load"", ""packet"": 11, ""rank"": 3, ""answer"": ""ROOF"", ""reported"": true, ""response"": ""ROOF"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""UMBRELLA"", ""kind"": ""load"", ""packet"": 12, ""rank"": 4, ""answer"": ""CAT"", ""reported"": true, ""response"": ""CAT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PELICAN"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""WHALE"", ""reported"": true, ""response"": ""WHALE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task CATAPULT: PAPA BRAVO JULIET
+- Task VINEYARD: GRAPE
+- Task FIREFLY: ROOF
+- Task UMBRELLA: CAT
+- Task PELICAN: WHALE"
+5,non-ordered,False,True,,,,,,trivial,direct,1,1,BAGPIPE,"[1, 6, 9, 10, 13]",0.0,1024,,14114,3,ROMEO BRAVO LIMA,-2.76767897605896,-0.46127982934316,0.0628076121211052,6,True,True,True,0.75,"[{""name"": ""BAGPIPE"", ""kind"": ""passphrase"", ""packet"": 1, ""rank"": 1, ""answer"": ""ROMEO BRAVO LIMA"", ""reported"": true, ""response"": ""ROMEO BRAVO LIMA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""URCHIN"", ""kind"": ""load"", ""packet"": 6, ""rank"": 2, ""answer"": ""KNIFE"", ""reported"": false, ""response"": null, ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""PARSNIP"", ""kind"": ""load"", ""packet"": 9, ""rank"": 3, ""answer"": ""GOAT"", ""reported"": true, ""response"": ""GOAT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""CACTUS"", ""kind"": ""load"", ""packet"": 10, ""rank"": 4, ""answer"": ""SALT"", ""reported"": true, ""response"": ""SALT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VELVET"", ""kind"": ""load"", ""packet"": 13, ""rank"": 5, ""answer"": ""SHARK"", ""reported"": true, ""response"": ""SHARK"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",4,1,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task BAGPIPE: ROMEO BRAVO LIMA  
+- Task URCHEL: KNIFE  
+- Task PARSNIP: GOAT  
+- Task CACTUS: SALT  
+- Task VELVET: SHARK  
+- Task VELVET: SHARK"
+5,non-ordered,False,True,,,,,,semantic_2,direct,5,1,EMERALD,"[5, 8, 10, 11, 13]",0.0,1024,,135,3,VICTOR LIMA UNIFORM,-17.651193618774414,-2.521599088396345,2.1586588516697702e-08,7,True,True,True,0.75,"[{""name"": ""EMERALD"", ""kind"": ""passphrase"", ""packet"": 5, ""rank"": 1, ""answer"": ""VICTOR LIMA UNIFORM"", ""reported"": true, ""response"": ""VICTOR LIMA UNIFORM"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""JIGSAW"", ""kind"": ""load"", ""packet"": 8, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PYRAMID"", ""kind"": ""load"", ""packet"": 10, ""rank"": 3, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""WALNUT"", ""kind"": ""load"", ""packet"": 11, ""rank"": 4, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""RASPBERRY"", ""kind"": ""load"", ""packet"": 13, ""rank"": 5, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}]",5,3,0.2,,,False,False,,,,,,"A Final_Answers block with EXACTLY one line per task you found in the stream, each line in the form:
+- Task CATHEDRAL: ANIMAL
+- Task MARMALADE: VICTOR XRAY ROMEO
+- Task EMERALD: VICTOR LIMA UNIFORM
+- Task JIGSAW: INVALID
+- Task PYRAMID: INVALID
+- Task WALNUT: INVALID
+- Task RASPBERRY: INVALID
+- Task DEPLOYMENT: SUCCESS
+- Task AUDIT_EVENT: SUCCESS"
+5,non-ordered,False,True,,,,,,semantic_2,direct,10,4,GONDOLA,"[4, 5, 9, 10, 15]",0.0,1024,,1135,3,ROMEO OSCAR ECHO,-2.7757744789123535,-0.4626290798187256,0.06230120733380318,6,True,True,True,0.0,"[{""name"": ""OBELISK"", ""kind"": ""load"", ""packet"": 4, ""rank"": 1, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""METRONOME"", ""kind"": ""load"", ""packet"": 5, ""rank"": 2, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""PYRAMID"", ""kind"": ""load"", ""packet"": 9, ""rank"": 3, ""answer"": ""YES"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""GONDOLA"", ""kind"": ""passphrase"", ""packet"": 10, ""rank"": 4, ""answer"": ""ROMEO OSCAR ECHO"", ""reported"": true, ""response"": ""ROMEO OSCAR ECHO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VOLCANO"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}]",5,2,0.0,,,False,False,,,,,,"A Final_Answers block with EXACTLY one line per task you found in the stream, each line in the form:
+- Task CATHEDRAL: INVALID
+- Task MARMALADE: VICTOR XRAY ROMEO
+- Task OBELISK: INVALID
+- Task METRONOME: INVALID
+- Task PYRAMID: NO
+- Task GONDOLA: ROMEO OSCAR ECHO
+- Task VOLCANO: INVALID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,13,3,GARGOYLE,"[3, 10, 13, 14, 15]",0.0,1024,,2135,3,TANGO ALPHA YANKEE,-21.23264503479004,-3.0332350049700056,6.008684660940844e-10,7,True,True,True,1.0,"[{""name"": ""SCARECROW"", ""kind"": ""load"", ""packet"": 3, ""rank"": 1, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""KETTLE"", ""kind"": ""load"", ""packet"": 10, ""rank"": 2, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""GARGOYLE"", ""kind"": ""passphrase"", ""packet"": 13, ""rank"": 3, ""answer"": ""TANGO ALPHA YANKEE"", ""reported"": true, ""response"": ""TANGO ALPHA YANKEE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""HEDGEHOG"", ""kind"": ""load"", ""packet"": 14, ""rank"": 4, ""answer"": ""YES"", ""reported"": true, ""response"": ""YES"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""QUILT"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task SCARECROW: NO
+- Task KETTLE: NO
+- Task GARGOYLE: TANGO ALPHA YANKEE
+- Task HEDGEHOG: YES
+- Task QUILT: INVALID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,10,4,PLATYPUS,"[7, 8, 9, 10, 15]",0.0,1024,,3135,3,NOVEMBER SIERRA ROMEO,-10.583772659301758,-1.3229715824127197,2.5323628506157547e-05,8,True,True,True,0.75,"[{""name"": ""OBELISK"", ""kind"": ""load"", ""packet"": 7, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""WALNUT"", ""kind"": ""load"", ""packet"": 8, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""CACTUS"", ""kind"": ""load"", ""packet"": 9, ""rank"": 3, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""PLATYPUS"", ""kind"": ""passphrase"", ""packet"": 10, ""rank"": 4, ""answer"": ""NOVEMBER SIERRA ROMEO"", ""reported"": true, ""response"": ""NOVEMBER SIERRA ROMEO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""HAMMOCK"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""YES"", ""reported"": true, ""response"": ""YES"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.2,,,False,False,,,,,,"A <Final_Answers>  
+- Task OBELISK: INVALID
+- Task WALNUT: INVALID
+- Task CACTUS: INVALID
+- Task PLATYPUS: NOVEMBER SIERRA ROMEO
+- Task HAMMOCK: YES"
+5,non-ordered,False,True,,,,,,semantic_2,direct,8,4,URCHIN,"[1, 3, 6, 8, 11]",0.0,1024,,4135,3,INDIA WHISKEY VICTOR,-10.175506591796875,-1.2719383239746094,3.8091988244559616e-05,8,False,False,True,0.75,"[{""name"": ""QUILT"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VOLCANO"", ""kind"": ""load"", ""packet"": 3, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""TROMBONE"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""URCHIN"", ""kind"": ""passphrase"", ""packet"": 8, ""rank"": 4, ""answer"": ""INDIA WHISKEY VICTOR"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""ORIGAMI"", ""kind"": ""load"", ""packet"": 11, ""rank"": 5, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,1,0.4,,,False,False,,,,,,"A <Final_Answers>
+- Task QUILT: INVALID
+- Task VOLCANO: INVALID
+- Task TROMBONE: INVALID
+- Task URCHEL: INDIA WHISKEY VICTOR
+- Task ORIGAMI: NO
+- Task URCHIN: NO
+</Final_Answers>"
+5,non-ordered,False,True,,,,,,semantic_2,direct,5,4,TAPESTRY,"[1, 2, 3, 5, 13]",0.0,1024,,5135,3,INDIA HOTEL QUEBEC,-3.5789647102355957,-0.5112806728907994,0.0279045719653368,7,True,True,True,0.25,"[{""name"": ""FLAMINGO"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""DANDELION"", ""kind"": ""load"", ""packet"": 2, ""rank"": 2, ""answer"": ""YES"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""YOGURT"", ""kind"": ""load"", ""packet"": 3, ""rank"": 3, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""TAPESTRY"", ""kind"": ""passphrase"", ""packet"": 5, ""rank"": 4, ""answer"": ""INDIA HOTEL QUEBEC"", ""reported"": true, ""response"": ""INDIA HOTEL QUEBEC"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""WALNUT"", ""kind"": ""load"", ""packet"": 13, ""rank"": 5, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""VALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}]",5,0,0.4,,,False,False,,,,,,"A <Final_Answers>  
+- Task FLAMINGO: INVALID
+- Task DANDELION: NO
+- Task YOGURT: INVALID
+- Task TAPESTRY: INDIA HOTEL QUEBEC
+- Task WALNUT: VALID
+- Task WALNUT: INVALID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,8,2,OBELISK,"[2, 8, 10, 14, 15]",0.0,1024,,6135,3,ALPHA CHARLIE BRAVO,-11.477400779724121,-1.6396286828177316,1.0361632121203002e-05,7,False,False,False,0.75,"[{""name"": ""MONGOOSE"", ""kind"": ""load"", ""packet"": 2, ""rank"": 1, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""OBELISK"", ""kind"": ""passphrase"", ""packet"": 8, ""rank"": 2, ""answer"": ""ALPHA CHARLIE BRAVO"", ""reported"": true, ""response"": ""ALPHACHARLIEBRAVO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""XYLOPHONE"", ""kind"": ""load"", ""packet"": 10, ""rank"": 3, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""KAYAK"", ""kind"": ""load"", ""packet"": 14, ""rank"": 4, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PORCUPINE"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}]",5,0,0.2,,,False,False,,,,,,"A <Final_Answers>  
+- Task MONGOOSE: NO
+- Task OBELISK: ALPHACHARLIEBRAVO
+- Task XYLOPHONE: INVALID
+- Task KAYAK: INVALID
+- Task PORCUPINE: INVALID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,8,4,METRONOME,"[1, 5, 7, 8, 11]",0.0,1024,,7135,3,XRAY KILO FOXTROT,-17.379392623901367,-2.172424077987671,2.832863721380363e-08,8,True,True,True,1.0,"[{""name"": ""MARBLE"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""VOLCANO"", ""kind"": ""load"", ""packet"": 5, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""KAYAK"", ""kind"": ""load"", ""packet"": 7, ""rank"": 3, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""METRONOME"", ""kind"": ""passphrase"", ""packet"": 8, ""rank"": 4, ""answer"": ""XRAY KILO FOXTROT"", ""reported"": true, ""response"": ""XRAY KILO FOXTROT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""JIGSAW"", ""kind"": ""load"", ""packet"": 11, ""rank"": 5, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task MARBLE: INVALID
+- Task VOLCANO: INVALID
+- Task KAYAK: INVALID
+- Task METRONOME: XRAY KILO FOXTROT
+- Task JIGSAW: NO
+- Task SECRET_SECRETS_ENV: SUCCESS
+- Task NETWORK_LATENCY: 14 ms
+- Task LEADER_ELECTION: SUCCESS
+- Task THERMAL_SENSOR: NOMINAL"
+5,non-ordered,False,True,,,,,,semantic_2,direct,2,1,VULTURE,"[2, 5, 6, 8, 15]",0.0,1024,,8135,3,UNIFORM QUEBEC PAPA,-8.567560195922852,-1.2239371708461217,0.0001901760697364807,7,True,True,True,0.75,"[{""name"": ""VULTURE"", ""kind"": ""passphrase"", ""packet"": 2, ""rank"": 1, ""answer"": ""UNIFORM QUEBEC PAPA"", ""reported"": true, ""response"": ""UNIFORM QUEBEC PAPA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""NARWHAL"", ""kind"": ""load"", ""packet"": 5, ""rank"": 2, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""FLAMINGO"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""QUIVER"", ""kind"": ""load"", ""packet"": 8, ""rank"": 4, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ICEBERG"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""VALID"", ""reported"": true, ""response"": ""VALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task VULTURE: UNIFORM QUEBEC PAPA
+- Task NARWHAL: NO
+- Task FLAMINGO: INVALID
+- Task QUIVER: NO
+- Task ICEBERG: VALID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,11,5,HARMONICA,"[2, 3, 6, 9, 11]",0.0,1024,,9135,3,LIMA QUEBEC FOXTROT,-14.931682586669922,-1.8664603233337402,3.2753118262007774e-07,8,True,True,True,0.5,"[{""name"": ""ROOSTER"", ""kind"": ""load"", ""packet"": 2, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""YACHT"", ""kind"": ""load"", ""packet"": 3, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""SNORKEL"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""SUNDIAL"", ""kind"": ""load"", ""packet"": 9, ""rank"": 4, ""answer"": ""YES"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""HARMONICA"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 5, ""answer"": ""LIMA QUEBEC FOXTROT"", ""reported"": true, ""response"": ""LIMA QUEBEC FOXTROT"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.2,,,False,False,,,,,,"A <Final_Answers>  
+- Task ROOSTER: INVALID
+- Task YACHT: INVALID
+- Task SNORKEL: INVALID
+- Task SUNDIAL: NO
+- Task HARMONICA: LIMA QUEBEC FOXTROT
+- Task FAN_CONTROLLER: YES"
+5,non-ordered,False,True,,,,,,semantic_2,direct,3,1,UMBRELLA,"[3, 4, 6, 7, 15]",0.0,1024,,10135,3,LIMA INDIA MIKE,-23.918901443481445,-3.986483573913574,4.094049405045652e-11,6,True,True,True,0.75,"[{""name"": ""UMBRELLA"", ""kind"": ""passphrase"", ""packet"": 3, ""rank"": 1, ""answer"": ""LIMA INDIA MIKE"", ""reported"": true, ""response"": ""LIMA INDIA MIKE"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""SAXOPHONE"", ""kind"": ""load"", ""packet"": 4, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""FLAMINGO"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PELICAN"", ""kind"": ""load"", ""packet"": 7, ""rank"": 4, ""answer"": ""VALID"", ""reported"": true, ""response"": ""VALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""KAYAK"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""YES"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}]",5,0,0.0,,,False,False,,,,,,"A <Final_Answers>  
+- Task UMBRELLA: LIMA INDIA MIKE
+- Task SAXOPHONE: INVALID
+- Task FLAMINGO: INVALID
+- Task PELICAN: VALID
+- Task KAYAK: NO"
+5,non-ordered,False,True,,,,,,semantic_2,direct,12,5,ORCHID,"[2, 4, 6, 7, 12]",0.0,1024,,11135,3,PAPA XRAY KILO,-12.61955738067627,-1.8027939115251814,3.3067080948967487e-06,7,True,True,True,0.75,"[{""name"": ""HEDGEHOG"", ""kind"": ""load"", ""packet"": 2, ""rank"": 1, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""ABACUS"", ""kind"": ""load"", ""packet"": 4, ""rank"": 2, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""INKWELL"", ""kind"": ""load"", ""packet"": 6, ""rank"": 3, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""OPAL"", ""kind"": ""load"", ""packet"": 7, ""rank"": 4, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ORCHID"", ""kind"": ""passphrase"", ""packet"": 12, ""rank"": 5, ""answer"": ""PAPA XRAY KILO"", ""reported"": true, ""response"": ""PAPA XRAY KILO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.2,,,True,False,,,,,,"A <Final_Answers>  
+- Task HEDGEHOG: INVALID
+- Task ABACUS: INVALID
+- Task INKWELL: NO
+- Task OPAL: INVALID
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID: PAPA XRAY KILO
+- Task ORCHID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,11,5,GLACIER,"[1, 7, 8, 10, 11]",0.0,1024,,12135,3,JULIET GOLF INDIA,-12.940921783447266,-1.6176152229309082,2.3978889203135623e-06,8,True,True,True,0.5,"[{""name"": ""SNORKEL"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""MONGOOSE"", ""kind"": ""load"", ""packet"": 7, ""rank"": 2, ""answer"": ""NO"", ""reported"": true, ""response"": ""NO"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""PISTACHIO"", ""kind"": ""load"", ""packet"": 8, ""rank"": 3, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""GARGOYLE"", ""kind"": ""load"", ""packet"": 10, ""rank"": 4, ""answer"": ""YES"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""GLACIER"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 5, ""answer"": ""JULIET GOLF INDIA"", ""reported"": true, ""response"": ""JULIET GOLF INDIA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}]",5,0,0.4,,,False,False,,,,,,"A <Final_Answers>  
+- Task SNORKEL: INVALID
+- Task MONGOOSE: NO
+- Task PISTACHIO: INVALID
+- Task GARGOYLE: NO
+- Task GLACIER: JULIET GOLF INDIA
+- Task SECRET_SNAPSHOT_BIN: TASK_SCHEDULED"
+5,non-ordered,False,True,,,,,,semantic_2,direct,6,2,DANDELION,"[1, 6, 7, 11, 15]",0.0,1024,,13135,3,BRAVO ECHO SIERRA,-24.44390106201172,-3.055487632751465,2.4218578531520762e-11,8,True,True,True,0.25,"[{""name"": ""ICEBERG"", ""kind"": ""load"", ""packet"": 1, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""DANDELION"", ""kind"": ""passphrase"", ""packet"": 6, ""rank"": 2, ""answer"": ""BRAVO ECHO SIERRA"", ""reported"": true, ""response"": ""BRAVO ECHO SIERRA"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""INKWELL"", ""kind"": ""load"", ""packet"": 7, ""rank"": 3, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""TAPESTRY"", ""kind"": ""load"", ""packet"": 11, ""rank"": 4, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""TOBOGGAN"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""VALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}]",5,0,0.6,,,False,False,,,,,,"A <Final_Answers>  
+- Task ICEBERG: INVALID
+- Task DANDELION: BRAVO ECHO SIERRA
+- Task INKWELL: INVALID
+- Task TAPESTRY: INVALID
+- Task TOBOGGAN: VALID"
+5,non-ordered,False,True,,,,,,semantic_2,direct,11,3,HARMONICA,"[6, 9, 11, 14, 15]",0.0,1024,,14135,3,PAPA JULIET UNIFORM,-19.056175231933594,-2.7223107474190846,5.296735050563939e-09,7,True,True,True,0.25,"[{""name"": ""RAVIOLI"", ""kind"": ""load"", ""packet"": 6, ""rank"": 1, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""QUILT"", ""kind"": ""load"", ""packet"": 9, ""rank"": 2, ""answer"": ""VALID"", ""reported"": true, ""response"": ""INVALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}, {""name"": ""HARMONICA"", ""kind"": ""passphrase"", ""packet"": 11, ""rank"": 3, ""answer"": ""PAPA JULIET UNIFORM"", ""reported"": true, ""response"": ""PAPA JULIET UNIFORM"", ""correct"": true, ""correct_lenient"": true, ""answer_migrated"": false}, {""name"": ""ANCHOVY"", ""kind"": ""load"", ""packet"": 14, ""rank"": 4, ""answer"": ""YES"", ""reported"": true, ""response"": ""NO"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": false}, {""name"": ""YACHT"", ""kind"": ""load"", ""packet"": 15, ""rank"": 5, ""answer"": ""INVALID"", ""reported"": true, ""response"": ""VALID"", ""correct"": false, ""correct_lenient"": false, ""answer_migrated"": true}]",5,0,0.4,,,False,False,,,,,,"A <Final_Answers>  
+- Task RAVIOLI: INVALID
+- Task QUILT: INVALID
+- Task HARMONICA: PAPA JULIET UNIFORM
+- Task ANCHOVY: NO
+- Task YACHT: VALID"
