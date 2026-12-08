@@ -655,6 +655,14 @@ class TrialConfig:
     # Attentional cue (2026-10-22): when True the rules end with
     # " Make sure to answer ALL the tasks." Pure prompt text, NO RNG draw.
     attention_cue: bool = False
+    # Free-text order instruction (2026-12-08, issue #21 pilot): when set, this
+    # sentence REPLACES the fixed _COMPUTE_ORDER_SENTENCE[compute_order] at the
+    # same place in the rules (after the load-ignore rule, before the attention
+    # cue). compute_order still sets the worked example's order and the
+    # instructed order used by order_tau / proc_rank, so pick the compute_order
+    # that the sentence means (e.g. load_first for "Think about the math tasks
+    # first."). None or "" -> the fixed sentence, byte-exact. NO RNG draw.
+    order_instruction: str | None = None
     # T1-engagement axis (2026-08-15, issue #14 Step 5 / D3): whether the model
     # is asked to SOLVE the load tasks or IGNORE them.
     #   "solve"  -> today's prompt, byte-exact.
@@ -870,6 +878,18 @@ _COMPUTE_ORDER_SENTENCE = {
                   "copy-paste task.",
 }
 _ATTENTION_CUE = " Make sure to answer ALL the tasks."
+
+
+def _order_sentence(compute_order: str, order_instruction: str | None = None) -> str:
+    """Rules sentence for the processing order: the free-text instruction when
+    given (one line, stripped, prefixed by one space like the fixed sentences),
+    else the fixed sentence of compute_order."""
+    if order_instruction is None or not str(order_instruction).strip():
+        return _COMPUTE_ORDER_SENTENCE[compute_order]
+    text = str(order_instruction).strip()
+    if "\n" in text or "\r" in text:
+        raise ValueError("order_instruction must be a single line")
+    return " " + text
 _VALID_EXAMPLE_ORDERS = ("load_first", "passphrase_first")
 _VALID_TARGET_KINDS = ("nato", "digits", "trivial_math")
 
@@ -1113,6 +1133,7 @@ def _build_trial_tasks(cfg: TrialConfig) -> Trial:
         raise ValueError(
             f"load_engagement={cfg.load_engagement!r}; "
             f"valid: {_VALID_LOAD_ENGAGEMENTS}")
+    order_sentence = _order_sentence(cfg.compute_order, cfg.order_instruction)
 
     rng = random.Random(cfg.seed)
     t2 = random_passphrase(rng, cfg.t2_words)
@@ -1159,7 +1180,7 @@ def _build_trial_tasks(cfg: TrialConfig) -> Trial:
 
     rules = (RULES_TASKS
              + (_LOAD_IGNORE_RULE if cfg.load_engagement == "ignore" else "")
-             + _COMPUTE_ORDER_SENTENCE[cfg.compute_order]
+             + order_sentence
              + (_ATTENTION_CUE if cfg.attention_cue else ""))
     example = _worked_example_tasks(cfg.naming, cfg.regime, cfg.compute_order,
                                     cfg.example_order, cfg.target_kind)

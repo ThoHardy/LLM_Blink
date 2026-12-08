@@ -42,7 +42,8 @@ def _trial(row):
                         anti_enumeration=str(g("anti_enumeration")) == "True",
                         compute_order=order, example_order=g("example_order"),
                         target_kind=g("target_kind"), attention_cue=str(g("attention_cue")) == "True",
-                        load_engagement=g("load_engagement"))
+                        load_engagement=g("load_engagement"),
+                        order_instruction=g("order_instruction"))
     return build_trial(pp._trial_config(a, row["t1_load"], row["regime"], int(row["seed"])))
 
 

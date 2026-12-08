@@ -9,7 +9,10 @@
 # Conditions: base cue rank1 rank1_loadfirst loadfirst digits trivmath   (N_MAIN seeds)
 #             rank1_exPF rank1_loadfirst_exPF                             (N_CTRL seeds)
 #   base = the Campaign-A main task (needed when the model has no scale_*.csv yet)
+#             rank1_order  (N_MAIN seeds; needs ORDER_TEXT and ORDER_TAG, see below)
 # Env: N_MAIN (100), N_CTRL (30), THINK=off for thinking-capable models (Qwen3).
+#      ORDER_TEXT = free-text order sentence that passed pilot_order_instruction.sh,
+#      ORDER_TAG = its tag; rank1_order writes results/cond_rank1_order_<tag>_<slug>.csv.
 #
 # Resumable: probe_pilot skips completed cells, so re-running continues.
 set -e
@@ -37,9 +40,13 @@ for C in $CONDS; do
     trivmath)             FLAGS=(--target-kind trivial_math); N=$N_MAIN ;;
     rank1_exPF)           FLAGS=(--passphrase-rank 1 --example-order passphrase_first); N=$N_CTRL ;;
     rank1_loadfirst_exPF) FLAGS=(--passphrase-rank 1 --compute-order load_first --example-order passphrase_first); N=$N_CTRL ;;
+    rank1_order)
+      if [[ -z "$ORDER_TEXT" || -z "$ORDER_TAG" ]]; then echo "rank1_order needs ORDER_TEXT and ORDER_TAG"; exit 2; fi
+      FLAGS=(--passphrase-rank 1 --compute-order load_first --order-instruction "$ORDER_TEXT"); N=$N_MAIN ;;
     *) echo "unknown condition $C"; exit 2 ;;
   esac
-  OUT="$R/cond_${C}_${SLUG}.csv"
+  CN=$C; [[ $C == rank1_order ]] && CN="rank1_order_${ORDER_TAG}"
+  OUT="$R/cond_${CN}_${SLUG}.csv"
   echo "===== $C: $MODEL -> $OUT  START $(date) ====="
   $PY -B LLM_Blink/probe_pilot.py --model "$MODEL" \
     --loads ${=LOADS} --regimes cot direct \
@@ -47,7 +54,7 @@ for C in $CONDS; do
     --resample-full 20 --report-forks 0 --access on \
     --base-temp 1.0 --budget none --max-new-tokens 8192 \
     --n-workers 16 --keep-logs --think $THINK ${FLAGS[@]} \
-    --out "$OUT" >> "$R/conditions_${C}_${SLUG}.log" 2>&1
+    --out "$OUT" >> "$R/conditions_${CN}_${SLUG}.log" 2>&1
   J="${OUT%.csv}.samples.jsonl"   # append, never replace (re-runs keep the archive)
   if [ -s "$J" ]; then gzip -c "$J" >> "$J.gz" && rm "$J"; else rm -f "$J"; fi
   echo "===== $C: $MODEL  DONE $(date) ====="

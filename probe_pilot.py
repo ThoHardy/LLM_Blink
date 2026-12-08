@@ -75,6 +75,7 @@ FIELDS = [
     "access_s", "access_k", "access_degenerate",
     "passphrase_spec", "anti_enumeration", "compute_order", "example_order",
     "target_kind", "load_engagement", "attention_cue", "think",
+    "order_instruction",
 ]
 
 # resample-full schema — issue #18 §7.2 (per-trial vectors kept in list columns)
@@ -82,7 +83,7 @@ FIELDS_FULL = [
     "model", "quant_tag", "n_tasks", "naming", "t1_load", "regime",
     "passphrase_last", "passphrase_spec", "anti_enumeration", "compute_order",
     "example_order", "target_kind", "attention_cue", "think", "load_engagement",
-    "base_temp",
+    "order_instruction", "base_temp",
     "max_new_tokens", "seed", "t2_phrase", "t2_task_name", "t2_rank",
     "t2_abs_index",
     # both borders, same k samples
@@ -114,11 +115,11 @@ def _seed(nt, load, s):
 KEY_FIELDS = ("n_tasks", "naming", "t1_load", "regime", "passphrase_spec",
               "anti_enumeration", "compute_order", "example_order",
               "target_kind", "attention_cue", "think", "load_engagement",
-              "seed", "base_temp")
+              "order_instruction", "seed", "base_temp")
 COND_DEFAULTS = {"anti_enumeration": "True", "compute_order": "none",
                  "example_order": "load_first", "target_kind": "nato",
                  "attention_cue": "False", "think": "default",
-                 "load_engagement": "solve"}
+                 "load_engagement": "solve", "order_instruction": ""}
 
 
 def _cell_key(r):
@@ -192,6 +193,7 @@ def _cond(args, load, regime, seed):
                 target_kind=args.target_kind,
                 attention_cue=args.attention_cue, think=args.think,
                 load_engagement=args.load_engagement,
+                order_instruction=args.order_instruction,
                 seed=seed, base_temp=args.base_temp)
 
 
@@ -205,7 +207,9 @@ def _trial_config(args, load, regime, seed):
                        example_order=args.example_order,
                        target_kind=args.target_kind,
                        attention_cue=args.attention_cue,
-                       load_engagement=args.load_engagement, seed=seed)
+                       load_engagement=args.load_engagement,
+                       order_instruction=getattr(args, "order_instruction", "") or None,
+                       seed=seed)
 
 
 def _load(args):
@@ -286,7 +290,8 @@ def run_full(args):
           f"passphrase={args.passphrase_spec}, compute_order={args.compute_order}, "
           f"example_order={args.example_order}, target_kind={args.target_kind}, "
           f"attention_cue={args.attention_cue}, think={args.think}, "
-          f"load_engagement={args.load_engagement}",
+          f"load_engagement={args.load_engagement}, "
+          f"order_instruction={args.order_instruction!r}",
           flush=True)
 
     # running per-cell truncation tally for the §2.1 gate
@@ -484,6 +489,10 @@ def main():
                    help="instructed processing order (acts on <Thinking> and "
                         "<Final_Answers>); load_first = all other tasks before "
                         "any copy-paste task")
+    p.add_argument("--order-instruction", dest="order_instruction", default="",
+                   help="free-text sentence that REPLACES the fixed --compute-order "
+                        "sentence in the rules (same place); --compute-order still "
+                        "sets the worked example and the order_tau reference")
     p.add_argument("--example-order", dest="example_order", default="load_first",
                    choices=["load_first", "passphrase_first"],
                    help="order of the two tasks in the worked example's stream")
@@ -520,6 +529,7 @@ def main():
                    help="keep raw_output in the CSV for the first N trials (§7.2)")
     p.add_argument("--out", required=True)
     args = p.parse_args()
+    args.order_instruction = " ".join(str(args.order_instruction).split())
     args.passphrase_spec, args.pp_last, args.pp_rank = _passphrase_spec(args.passphrase_rank)
     if args.pp_rank is not None and not 1 <= args.pp_rank <= args.n_tasks:
         p.error(f"--passphrase-rank {args.pp_rank} out of range [1, {args.n_tasks}]")
