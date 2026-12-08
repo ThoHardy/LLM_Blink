@@ -71,18 +71,21 @@ done
 
 # ---- post Step 2 table ----
 $PY -B - > $R/summary_ministral3.txt 2>&1 <<'EOF'
-import glob, pandas as pd
+import glob, os, sys, pandas as pd
+sys.path.insert(0, os.getcwd())
+from LLM_Blink.analysis_rules import trial_rate
 R = "LLM_Blink/results"
 rows = []
 for slug in ["mistral_7b", "ministral-3_3b", "ministral-3_8b", "ministral-3_14b"]:
     p = f"{R}/scale_{slug}.csv"
     if not glob.glob(p): continue
-    d = pd.read_csv(p); d["p"] = d.s_report / d.k
+    d = pd.read_csv(p); d["p"] = trial_rate(d, "report_bits")
+    d["p_acc"] = trial_rate(d, "access_bits", require_thinking=True); d["t1"] = trial_rate(d, "t1_per")
     for load, g in list(d.groupby("t1_load")) + [("ALL", d)]:
         m = g.groupby("regime").p.mean(); c = g[g.regime == "cot"]
         rows.append(dict(model=slug, load=load, n=len(c), direct=m.get("direct"), cot=m.get("cot"),
                          rel_blink=(m.get("direct") - m.get("cot")) / m.get("direct"),
-                         access_cot=(c.s_access / c.k).mean(), t1_cot=c.t1_mean.mean(),
+                         access_cot=c.p_acc.mean(), t1_cot=c.t1.mean(),
                          worst_trunc=g.groupby("regime").frac_truncated.mean().max()))
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 EOF

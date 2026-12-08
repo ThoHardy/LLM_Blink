@@ -31,6 +31,7 @@ import matplotlib.pyplot as plt
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(_HERE))
 from LLM_Blink.mixture import overdispersion_z                     # noqa: E402
+from LLM_Blink.analysis_rules import trial_rate                     # noqa: E402
 
 LOAD_ORDER = ["trivial", "math_bench_2", "math_bench_4", "math_bench_5"]
 FAM_COLORS = {"qwen2.5": "#4C78A8", "gemma2": "#E45756", "gemma3": "#54A24B",
@@ -75,14 +76,13 @@ def boot_ci(vals, stat=np.mean, n=2000, seed=0):
 
 
 def report_rate(sub):
-    """mean over trials of s_report/k (per-trial rate, so trials weight equally)."""
-    r = (sub["s_report"] / sub["k"]).dropna()
-    return r.values
+    """Per-trial report rate over non-truncated draws (analysis_rules)."""
+    return trial_rate(sub, "report_bits").dropna().values
 
 
 def access_rate(sub):
-    r = (sub["s_access"] / sub["k"]).dropna()
-    return r.values
+    """Per-trial access rate over non-truncated draws that have a <Thinking> block."""
+    return trial_rate(sub, "access_bits", require_thinking=True).dropna().values
 
 
 def cells_table(df):
@@ -171,8 +171,8 @@ def fig2(df, tab, out):
         c = md[(md.t1_load == load) & (md.regime == "cot")]
         rep_d.append(np.nanmean(report_rate(d)) if len(d) else np.nan)
         rep_c.append(np.nanmean(report_rate(c)) if len(c) else np.nan)
-        t1_d.append(np.nanmean(d["t1_mean"]) if len(d) else np.nan)
-        t1_c.append(np.nanmean(c["t1_mean"]) if len(c) else np.nan)
+        t1_d.append(np.nanmean(trial_rate(d, "t1_per")) if len(d) else np.nan)
+        t1_c.append(np.nanmean(trial_rate(c, "t1_per")) if len(c) else np.nan)
     ax.plot(x, rep_d, "o--", color="#E45756", alpha=.5, label="report direct")
     ax.plot(x, rep_c, "o-", color="#E45756", label="report cot")
     ax.plot(x, t1_d, "s--", color="#54A24B", alpha=.5, label="load-acc direct")
@@ -227,7 +227,7 @@ def fig7(tab, df, out):
     ext = []
     for _, r in t.iterrows():
         c = df[(df.model_name == r["model"]) & (df.t1_load == load) & (df.regime == "cot")]
-        sa = (c["s_access"] / c["k"]).dropna().values
+        sa = access_rate(c)
         frac = np.mean((sa <= 0.1) | (sa >= 0.9)) if len(sa) else np.nan
         ext.append(frac)
     a2.barh(y, ext, color=[FAM_COLORS.get(f, "#888") for f in t["family"]])

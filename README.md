@@ -240,6 +240,17 @@ per_task = df.assign(task=df.tasks.map(json.loads)).explode("task")   # import j
 
 ---
 
+**8. Report flags and exclusion rules (2026-12-08).** In the resample-full runs (`probe_pilot.py --resample-full`), every task of every draw gets one flag from two independent searches in the final-answer block (the text after the `<Thinking>` block, after `<Final_Answers>` when present; never inside the CoT): its name (`Task <NAME>`, also `Task_<NAME>`) and its correct answer.
+
+| Flag | Meaning |
+|---|---|
+| `P` perceived | one line holds both the name and the answer |
+| `E` perceived, output error | the name is written, but no line pairs it with the correct answer |
+| `N` answer without name | the answer is present, the name is not |
+| `0` not perceived | neither |
+
+Target report = `P`, `E` or `N` (`report_bits`, per-draw flags in `report_flag_per`). Load-task accuracy = share of load tasks flagged `P` (`t1_per`): correct is not the same as perceived. Access (`access_bits`) is searched only inside a `<Thinking>` block; a draw without one has no access. Every summary goes through `analysis_rules.trial_rate`, which leaves out truncated draws (`trunc_per`) and, on request, CoT draws without a `<Thinking>` block (`has_thinking_per`). `rescore_flags.py` re-scores a saved CSV from its `.samples.jsonl.gz`; all Campaign A, Ministral 3 and issue #21 CSVs were re-scored this way on 2026-12-08, so their report and load-accuracy numbers differ from earlier decks (older parser: strict `- Task NAME: …` line only).
+
 ## Backends & the graded measure (2026-07-20)
 
 **The graded log-prob is only computed on the HuggingFace backend.** Ollama's API cannot teacher-force a continuation; the old Ollama "scorer" generated ~30 tokens and char-aligned them to the target with a −25 penalty floor on mismatch — a pseudo-log-prob that re-codes the report measure (it produced a spurious inverted load effect). On Ollama runs the `t2_*` graded columns are now **NaN** (report/`t1_correct`/flags are unaffected). To get exact graded scores for an Ollama run, re-score the saved CSV with the HF version of the same weights:

@@ -48,6 +48,7 @@ for C in $CONDS; do
     --base-temp 1.0 --budget none --max-new-tokens 8192 \
     --n-workers 16 --keep-logs --think $THINK ${FLAGS[@]} \
     --out "$OUT" >> "$R/conditions_${C}_${SLUG}.log" 2>&1
-  [ -f "${OUT%.csv}.samples.jsonl" ] && gzip -f "${OUT%.csv}.samples.jsonl"
+  J="${OUT%.csv}.samples.jsonl"   # append, never replace (re-runs keep the archive)
+  if [ -s "$J" ]; then gzip -c "$J" >> "$J.gz" && rm "$J"; else rm -f "$J"; fi
   echo "===== $C: $MODEL  DONE $(date) ====="
 done
