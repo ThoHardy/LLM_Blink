@@ -108,6 +108,7 @@ def _rebuild(row):
                 example_order=e_order, target_kind=t_kind,
                 attention_cue=a_cue,
                 load_engagement=l_eng,
+                order_instruction=_col("order_instruction", "") or None,
             ))
         except (ValueError, TypeError):
             return None

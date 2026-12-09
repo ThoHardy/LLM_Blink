@@ -59,9 +59,8 @@ from LLM_Blink import load_model                                    # noqa: E402
 from LLM_Blink.model import OllamaBackend                           # noqa: E402
 from LLM_Blink.stimuli import TrialConfig, build_trial             # noqa: E402
 from LLM_Blink.protocol import generate_trajectory                 # noqa: E402
-from LLM_Blink.readout import (parse_task_report_names,            # noqa: E402
-                               parse_task_report, task_rows,
-                               answer_contains, t2_in_cot, access_cues)
+from LLM_Blink.readout import (t2_in_cot, access_cues,              # noqa: E402
+                               target_flag, target_reported, load_accuracy)
 from LLM_Blink.resample import (fork_samples, score_report_samples,  # noqa: E402
                                 score_access_samples, resample_full,
                                 score_full_samples, DegenerateForkError)
@@ -76,6 +75,7 @@ FIELDS = [
     "access_s", "access_k", "access_degenerate",
     "passphrase_spec", "anti_enumeration", "compute_order", "example_order",
     "target_kind", "load_engagement", "attention_cue", "think",
+    "order_instruction",
 ]
 
 # resample-full schema — issue #18 §7.2 (per-trial vectors kept in list columns)
@@ -83,13 +83,15 @@ FIELDS_FULL = [
     "model", "quant_tag", "n_tasks", "naming", "t1_load", "regime",
     "passphrase_last", "passphrase_spec", "anti_enumeration", "compute_order",
     "example_order", "target_kind", "attention_cue", "think", "load_engagement",
-    "base_temp",
+    "order_instruction", "base_temp",
     "max_new_tokens", "seed", "t2_phrase", "t2_task_name", "t2_rank",
     "t2_abs_index",
     # both borders, same k samples
     "k", "s_access", "s_report",
     # per-sample vectors (semicolon-joined; the fig-2/fig-6 plumbing)
     "report_bits", "access_bits", "t1_per", "cot_len_per",
+    # per-draw report flag (P/E/N/0, readout.task_flag), CoT present, truncated
+    "report_flag_per", "has_thinking_per", "trunc_per",
     # processing order per sample: target's rank in the realised order (empty =
     # never processed) and Kendall tau vs the instructed compute order
     "proc_rank_per", "order_tau_per",
@@ -113,11 +115,11 @@ def _seed(nt, load, s):
 KEY_FIELDS = ("n_tasks", "naming", "t1_load", "regime", "passphrase_spec",
               "anti_enumeration", "compute_order", "example_order",
               "target_kind", "attention_cue", "think", "load_engagement",
-              "seed", "base_temp")
+              "order_instruction", "seed", "base_temp")
 COND_DEFAULTS = {"anti_enumeration": "True", "compute_order": "none",
                  "example_order": "load_first", "target_kind": "nato",
                  "attention_cue": "False", "think": "default",
-                 "load_engagement": "solve"}
+                 "load_engagement": "solve", "order_instruction": ""}
 
 
 def _cell_key(r):
@@ -191,6 +193,7 @@ def _cond(args, load, regime, seed):
                 target_kind=args.target_kind,
                 attention_cue=args.attention_cue, think=args.think,
                 load_engagement=args.load_engagement,
+                order_instruction=args.order_instruction,
                 seed=seed, base_temp=args.base_temp)
 
 
@@ -204,7 +207,9 @@ def _trial_config(args, load, regime, seed):
                        example_order=args.example_order,
                        target_kind=args.target_kind,
                        attention_cue=args.attention_cue,
-                       load_engagement=args.load_engagement, seed=seed)
+                       load_engagement=args.load_engagement,
+                       order_instruction=getattr(args, "order_instruction", "") or None,
+                       seed=seed)
 
 
 def _load(args):
@@ -239,21 +244,16 @@ def _quant_tag(model_name):
         return ""
 
 
-def _realized_report(traj_text, task_name, phrase):
-    parsed = parse_task_report_names(traj_text, [task_name])
-    resp = parsed["reported"].get(str(task_name).upper())
-    return answer_contains(resp, phrase)
+def _realized_report(traj_text, tr):
+    """Target reported (flag P, E or N) in the final-answer block."""
+    return target_reported(target_flag(traj_text, tr))
 
 
 def _t1_correct(traj_text, tr):
-    """Load-task accuracy (fraction of load rows exact-correct), same formula
-    as experiment.py:128 — panel 1 of the #10 dissociation figure."""
-    parsed = parse_task_report(traj_text, tr)
-    rows_t = task_rows(tr, parsed["reported"])
-    load_rows = [r for r in rows_t if r["kind"] == "load"]
-    if not load_rows:
-        return ""
-    return sum(r["correct"] for r in load_rows) / len(load_rows)
+    """Load-task accuracy: share of load tasks flagged P (name and correct
+    answer on one line of the final-answer block)."""
+    acc = load_accuracy(traj_text, tr)
+    return "" if acc is None else acc
 
 
 def _join(xs):
@@ -290,7 +290,8 @@ def run_full(args):
           f"passphrase={args.passphrase_spec}, compute_order={args.compute_order}, "
           f"example_order={args.example_order}, target_kind={args.target_kind}, "
           f"attention_cue={args.attention_cue}, think={args.think}, "
-          f"load_engagement={args.load_engagement}",
+          f"load_engagement={args.load_engagement}, "
+          f"order_instruction={args.order_instruction!r}",
           flush=True)
 
     # running per-cell truncation tally for the §2.1 gate
@@ -332,6 +333,9 @@ def run_full(args):
             k=sc["k"], s_access=("" if sc["s_access"] is None else sc["s_access"]),
             s_report=sc["s_report"],
             report_bits=_join(sc["report_bits"]),
+            report_flag_per=_join(sc["report_flag_per"]),
+            has_thinking_per=_join(sc["has_thinking_per"]),
+            trunc_per=_join(int(bool(t)) for t in truncs),
             access_bits=("" if sc["access_bits"] is None else _join(sc["access_bits"])),
             t1_per=_join(sc["t1_per"]), cot_len_per=_join(sc["cot_len_per"]),
             proc_rank_per=_join(sc["proc_rank_per"]),
@@ -343,10 +347,10 @@ def run_full(args):
             any_degenerate=int(sc["degenerate"]),
             base_cot_len_chars=len(base.text),
             base_output_truncated=int(bool(base.output_truncated)),
-            realized_report_contains=int(_realized_report(
-                base.text, tr.t2_task_name, tr.t2_phrase)),
+            realized_report_contains=int(_realized_report(base.text, tr)),
             realized_t2_in_cot=(int(t2_in_cot(base.text, access_cues(tr),
-                                              tr.t2_task_name))
+                                              tr.t2_task_name,
+                                              require_thinking=True))
                                 if regime == "cot" else ""),
             raw_output=(base.text if keep_raw else ""),
         )
@@ -423,10 +427,10 @@ def run_legacy(args):
             cot_len_chars=len(traj.text),
             base_output_truncated=int(bool(traj.output_truncated)),
             has_fork_point=int(has_fork),
-            realized_report_contains=int(_realized_report(
-                traj.text, tr.t2_task_name, tr.t2_phrase)),
+            realized_report_contains=int(_realized_report(traj.text, tr)),
             realized_t2_in_cot=int(t2_in_cot(traj.text, access_cues(tr),
-                                             tr.t2_task_name))
+                                             tr.t2_task_name,
+                                             require_thinking=True))
                                 if regime == "cot" else "",
             t1_correct=_t1_correct(traj.text, tr),
             report_s="", report_k="", report_degenerate="",
@@ -485,6 +489,10 @@ def main():
                    help="instructed processing order (acts on <Thinking> and "
                         "<Final_Answers>); load_first = all other tasks before "
                         "any copy-paste task")
+    p.add_argument("--order-instruction", dest="order_instruction", default="",
+                   help="free-text sentence that REPLACES the fixed --compute-order "
+                        "sentence in the rules (same place); --compute-order still "
+                        "sets the worked example and the order_tau reference")
     p.add_argument("--example-order", dest="example_order", default="load_first",
                    choices=["load_first", "passphrase_first"],
                    help="order of the two tasks in the worked example's stream")
@@ -521,6 +529,7 @@ def main():
                    help="keep raw_output in the CSV for the first N trials (§7.2)")
     p.add_argument("--out", required=True)
     args = p.parse_args()
+    args.order_instruction = " ".join(str(args.order_instruction).split())
     args.passphrase_spec, args.pp_last, args.pp_rank = _passphrase_spec(args.passphrase_rank)
     if args.pp_rank is not None and not 1 <= args.pp_rank <= args.n_tasks:
         p.error(f"--passphrase-rank {args.pp_rank} out of range [1, {args.n_tasks}]")

@@ -156,39 +156,42 @@ def score_full_samples(samples, trial, score_access: bool = True) -> dict:
     Both borders are read off the SAME k samples, so ``(access_bits[i],
     report_bits[i])`` is the per-sample pairing figure 1 decomposes:
 
-      * ``report_bits[i]`` — the passphrase reaches ``<Final_Answers>`` in sample i
+      * ``report_bits[i]`` — the target is reported in sample i's final-answer
+        block: flag P, E or N (``readout.task_flag``; ``report_flag_per`` keeps it)
       * ``access_bits[i]`` — the passphrase task is in sample i's ``<Thinking>``
         (only meaningful for the ``cot`` regime; pass ``score_access=False`` for
         ``direct``, where there is no CoT and ``t2_in_cot`` would spuriously match
         the report line — ``s_access`` is then logged None per §2.3).
 
-    Per-sample covariates: ``t1_per`` (load-task accuracy, the fig-2 up-arrow) and
+    Per-sample covariates: ``t1_per`` (load-task accuracy = share of load tasks
+    flagged P, name and correct answer on one line), ``has_thinking_per``, and
     ``cot_len_per`` (realised ``<Thinking>`` length in chars, the §6 length axis).
     Returns sums (``s_report``/``s_access``) and the per-sample lists.
     """
-    from .readout import (parse_task_report, task_rows, _thinking_region,
-                          access_cues, compute_order_respected,
-                          passphrase_processing_rank)
-    name, phrase = trial.t2_task_name, trial.t2_phrase
+    from .readout import (_thinking_region, access_cues, compute_order_respected,
+                          passphrase_processing_rank, task_flags, target_reported,
+                          FLAG_PERCEIVED)
+    name = trial.t2_task_name
     cues = access_cues(trial)
     cfg = getattr(trial, "config", None)
     regime = getattr(cfg, "regime", "cot")
     c_order = getattr(cfg, "compute_order", "none")
+    load_names = [str(t["name"]).upper() for t in trial.tasks if t["kind"] == "load"]
     report_bits, access_bits, t1_per, cot_len_per = [], [], [], []
-    proc_rank_per, order_tau_per = [], []
+    proc_rank_per, order_tau_per, report_flag_per, has_thinking_per = [], [], [], []
     for text in samples:
-        parsed = parse_task_report_names(text, [name])
-        resp = parsed["reported"].get(str(name).upper())
-        report_bits.append(int(answer_contains(resp, phrase)))
-        access_bits.append(int(t2_in_cot(text, cues, name)) if score_access else None)
+        flags = task_flags(text, trial)
+        f = flags[str(name).upper()]
+        report_flag_per.append(f)
+        report_bits.append(int(target_reported(f)))
+        access_bits.append(int(t2_in_cot(text, cues, name, require_thinking=True))
+                           if score_access else None)
+        has_thinking_per.append(int("<Thinking>" in text))
         proc_rank_per.append(passphrase_processing_rank(text, trial, regime))
         tau = compute_order_respected(text, trial, c_order, regime)
         order_tau_per.append(None if tau is None else round(tau, 4))
-        full = parse_task_report(text, trial)
-        rows_t = task_rows(trial, full["reported"])
-        load_rows = [r for r in rows_t if r["kind"] == "load"]
-        t1_per.append(round(sum(r["correct"] for r in load_rows) / len(load_rows), 4)
-                      if load_rows else "")
+        t1_per.append(round(sum(flags[n] == FLAG_PERCEIVED for n in load_names)
+                            / len(load_names), 4) if load_names else "")
         cot_len_per.append(len(_thinking_region(text)))
     return dict(
         s_report=int(sum(report_bits)),
@@ -196,6 +199,7 @@ def score_full_samples(samples, trial, score_access: bool = True) -> dict:
         k=len(samples),
         report_bits=report_bits,
         access_bits=(access_bits if score_access else None),
+        report_flag_per=report_flag_per, has_thinking_per=has_thinking_per,
         t1_per=t1_per, cot_len_per=cot_len_per,
         proc_rank_per=proc_rank_per, order_tau_per=order_tau_per,
         degenerate=(len(set(samples)) == 1 and len(samples) > 1))
@@ -209,12 +213,9 @@ def score_report_samples(samples, t2_task_name: str, t2_phrase: str) -> dict:
     existing tolerant free-report parser; a hit = the passphrase task's reported
     answer contains the passphrase (echo-text tolerant, project's access defn).
     """
-    hits = 0
-    for text in samples:
-        parsed = parse_task_report_names(text, [t2_task_name])
-        resp = parsed["reported"].get(str(t2_task_name).upper())
-        if answer_contains(resp, t2_phrase):
-            hits += 1
+    from .readout import _answers_region, task_flag, target_reported
+    hits = sum(target_reported(task_flag(_answers_region(text)[0], t2_task_name,
+                                         t2_phrase)) for text in samples)
     return dict(s=int(hits), k=int(len(samples)),
                 degenerate=(len(set(samples)) == 1 and len(samples) > 1))
 

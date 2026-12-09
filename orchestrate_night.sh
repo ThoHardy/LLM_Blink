@@ -63,7 +63,8 @@ for M in qwen2.5:0.5b qwen2.5:1.5b qwen2.5:3b qwen2.5:7b qwen2.5:14b qwen2.5:32b
   say "Campaign A: $M DONE"
 
   # compress the transcript log (text compresses ~6-10x) so it is committable
-  [ -f "$R/scale_${SLUG}.samples.jsonl" ] && gzip -f "$R/scale_${SLUG}.samples.jsonl"
+  J="$R/scale_${SLUG}.samples.jsonl"   # append, never replace
+  if [ -s "$J" ]; then gzip -c "$J" >> "$J.gz" && rm "$J"; else rm -f "$J"; fi
   $PY -B LLM_Blink/make_scale_figures.py $R/scale_*.csv >> $R/orchestrate.log 2>&1 || true
   commit "#18 Campaign A: ${M} done (n=100, K=20, both borders) + refreshed figs" \
     "$R/scale_${SLUG}.csv" "$R/scale_${SLUG}.samples.jsonl.gz" \
