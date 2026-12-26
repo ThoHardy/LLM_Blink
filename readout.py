@@ -53,13 +53,18 @@ def _clean_response(ans: str) -> str:
 
 
 def _answers_region(generated: str):
-    """(region, offset) to parse for task lines: everything after
-    <Final_Answers> when present — the CoT may legitimately restate task
-    lines while reasoning — else the whole text."""
-    i = generated.find(_FINAL_OPEN)
-    if i == -1:
-        return generated, 0
-    off = i + len(_FINAL_OPEN)
+    """(region, offset) of the final-answer block: the text after the
+    <Thinking> block (never inside it — the CoT may restate task lines), and
+    after <Final_Answers> when that tag follows the CoT. Without a <Thinking>
+    block: after <Final_Answers> if present, else the whole text."""
+    start = 0
+    i = generated.find(_THINK_OPEN)
+    if i != -1:
+        start = i + len(_THINK_OPEN) + len(_thinking_region(generated))
+        if generated.startswith(_THINK_CLOSE, start):
+            start += len(_THINK_CLOSE)
+    k = generated.find(_FINAL_OPEN, start)
+    off = k + len(_FINAL_OPEN) if k != -1 else start
     return generated[off:], off
 
 
@@ -89,7 +94,8 @@ def access_cues(trial):
 
 
 def t2_in_cot(generated: str, t2_phrase,
-              t2_task_name: str | None = None) -> bool:
+              t2_task_name: str | None = None,
+              require_thinking: bool = False) -> bool:
     """Binary access probe (#14 §3.2): is the passphrase task mentioned or
     processed anywhere inside the model's own <Thinking> block, by name or
     content? Generalises ``t2_echoed_in_cot`` (which was phrase-only).
@@ -98,9 +104,13 @@ def t2_in_cot(generated: str, t2_phrase,
     Accepts either a full trajectory (the <Thinking> span is extracted) or a
     bare CoT continuation (no tags — the whole string is searched). Used both
     on the realized CoT and on each pre_cot-forked sample.
+    ``require_thinking=True`` (full trajectories): no <Thinking> block means
+    no access, instead of searching the whole output (which holds the report).
     """
     if not generated:
         return False
+    if require_thinking and _THINK_OPEN not in generated:
+        return False                     # full trajectory with no CoT: no access
     think = _thinking_region(generated)
     span = think if think else generated
     up = span.upper()
@@ -175,7 +185,7 @@ def answer_contains(response, answer) -> bool:
     r, a = normalize_answer(response), normalize_answer(answer)
     if not a:
         return False
-    return re.search(r"\b" + re.escape(a) + r"\b", r) is not None
+    return re.search(r"(?<![A-Z0-9])" + re.escape(a) + r"(?![A-Z0-9])", r) is not None
 
 
 def task_rows(trial_or_tasks, reported: dict) -> list:
@@ -303,3 +313,63 @@ def t2_scoring_prefix_tasks(generated: str, task_name: str):
     if m:
         return generated[: off + m.end()], False
     return generated.rstrip() + f"\n- Task {task_name}: ", True
+
+
+# ---------------------------------------------------------------------------
+# Behavioural report flags (2026-12-08)
+# ---------------------------------------------------------------------------
+# Per task, two independent searches in the final-answer block (_answers_region):
+# its name ("Task <NAME>", also "Task_<NAME>") and its correct answer.
+#   P perceived            : one line holds both the name and the answer
+#   E perceived, output err: the name is written, but no line pairs it with the answer
+#   N answer without name  : the answer is present, the name is not
+#   0 not perceived        : neither
+# Target report = P, E or N. Load-task accuracy = P only (correct != perceived).
+FLAG_PERCEIVED, FLAG_OUTPUT_ERROR, FLAG_NO_NAME, FLAG_NOT_PERCEIVED = "P", "E", "N", "0"
+
+
+def _name_pattern(name) -> re.Pattern:
+    return re.compile(r"\bTASK[\s_]+" + re.escape(str(name).upper()) + r"\b")
+
+
+def _answer_pattern(answer) -> re.Pattern:
+    a = normalize_answer(answer) or ""
+    body = r"\s+".join(re.escape(w) for w in a.split())
+    lead = r"(?<![A-Z0-9.\-])" if a[:1].isdigit() else r"(?<![A-Z0-9])"
+    return re.compile(lead + body + r"(?![A-Z0-9])(?!\.\d)")
+
+
+def task_flag(block: str, name, answer) -> str:
+    """Flag of one task in an (uppercase or not) final-answer block."""
+    up = block.upper()
+    nrx, arx = _name_pattern(name), _answer_pattern(answer)
+    if any(nrx.search(l) and arx.search(l) for l in up.splitlines()):
+        return FLAG_PERCEIVED
+    if nrx.search(up):
+        return FLAG_OUTPUT_ERROR
+    if arx.search(up):
+        return FLAG_NO_NAME
+    return FLAG_NOT_PERCEIVED
+
+
+def task_flags(generated: str, trial) -> dict:
+    """{NAME: flag} for every task of the trial, from the final-answer block."""
+    block = _answers_region(generated)[0]
+    return {str(t["name"]).upper(): task_flag(block, t["name"], t["answer"])
+            for t in trial.tasks}
+
+
+def target_flag(generated: str, trial) -> str:
+    block = _answers_region(generated)[0]
+    return task_flag(block, trial.t2_task_name, trial.t2_phrase)
+
+
+def target_reported(flag: str) -> bool:
+    return flag != FLAG_NOT_PERCEIVED
+
+
+def load_accuracy(generated: str, trial):
+    """Fraction of load tasks flagged P, or None if the trial has no load task."""
+    flags = task_flags(generated, trial)
+    loads = [flags[str(t["name"]).upper()] for t in trial.tasks if t["kind"] == "load"]
+    return (sum(f == FLAG_PERCEIVED for f in loads) / len(loads)) if loads else None

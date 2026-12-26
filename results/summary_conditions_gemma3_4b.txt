@@ -1,0 +1,36 @@
+           condition  n_stimuli  direct   cot  rel_blink  access_cot  t1_cot  order_tau_cot
+                base         80   0.986 0.783      0.206       0.702   0.769          0.999
+      campaignA_base        400   0.975 0.750      0.231       0.700   0.756            NaN
+                 cue        400   0.992 0.805      0.188       0.777   0.733          0.997
+              digits        400   0.979 0.764      0.220       0.722   0.763          0.994
+           loadfirst        400   0.991 0.808      0.184       0.752   0.778          0.996
+               rank1        400   1.000 0.961      0.038       0.972   0.525          0.994
+          rank1_exPF        120   0.999 0.975      0.024       0.996   0.525          0.997
+     rank1_loadfirst        400   1.000 0.945      0.055       0.950   0.591         -0.972
+rank1_loadfirst_exPF        120   0.990 0.933      0.057       0.982   0.601         -0.989
+            trivmath        400   0.997 0.902      0.095       0.944   0.724          0.976
+
+# Truncation gate (cell = condition x load x regime; fail if > 2%)
+base                     worst=0.0125  ok
+campaignA_base           worst=0.0000  ok
+cue                      worst=0.0040  ok
+digits                   worst=0.0030  ok
+loadfirst                worst=0.0025  ok
+rank1                    worst=0.0020  ok
+rank1_exPF               worst=0.0067  ok
+rank1_loadfirst          worst=0.0045  ok
+rank1_loadfirst_exPF     worst=0.0083  ok
+trivmath                 worst=0.0015  ok
+
+# Drift check: cond_base vs scale on the same seeds (per load x regime)
+                      n  report_old  report_new  access_old  access_new  t1_old  t1_new
+t1_load      regime                                                                    
+math_bench_2 cot     20       0.708       0.778       0.678       0.765   0.872   0.886
+             direct  20       0.990       1.000         NaN         NaN   0.099   0.092
+math_bench_4 cot     20       0.702       0.682       0.595       0.558   0.686   0.666
+             direct  20       0.972       1.000         NaN         NaN   0.086   0.087
+math_bench_5 cot     20       0.605       0.685       0.460       0.490   0.529   0.523
+             direct  20       0.945       0.945         NaN         NaN   0.062   0.064
+trivial      cot     20       0.945       0.988       0.950       0.995   1.000   1.000
+             direct  20       1.000       1.000         NaN         NaN   1.000   1.000
+same base prompt (raw_output differs by sampling only): 1.0

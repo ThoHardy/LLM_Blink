@@ -29,7 +29,9 @@ $PY -B LLM_Blink/probe_pilot.py --model "$MODEL" \
   --out "$R/scale_${SLUG}.csv" >> "$R/campaignA_${SLUG}.log" 2>&1
 
 # compress the transcript (text compresses ~6-10x) so it is committable
-[ -f "$R/scale_${SLUG}.samples.jsonl" ] && gzip -f "$R/scale_${SLUG}.samples.jsonl"
+# append (never replace) so a re-run of a finished model cannot wipe the archive
+J="$R/scale_${SLUG}.samples.jsonl"
+if [ -s "$J" ]; then gzip -c "$J" >> "$J.gz" && rm "$J"; else rm -f "$J"; fi
 
 # refresh the combined multi-family figures + stats over everything on disk
 $PY -B LLM_Blink/make_scale_figures.py $R/scale_*.csv >> "$R/campaignA_${SLUG}.log" 2>&1
