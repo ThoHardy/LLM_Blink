@@ -75,7 +75,7 @@ FIELDS = [
     "access_s", "access_k", "access_degenerate",
     "passphrase_spec", "anti_enumeration", "compute_order", "example_order",
     "target_kind", "load_engagement", "attention_cue", "think",
-    "order_instruction",
+    "order_instruction", "cue_instruction",
 ]
 
 # resample-full schema — issue #18 §7.2 (per-trial vectors kept in list columns)
@@ -83,7 +83,7 @@ FIELDS_FULL = [
     "model", "quant_tag", "n_tasks", "naming", "t1_load", "regime",
     "passphrase_last", "passphrase_spec", "anti_enumeration", "compute_order",
     "example_order", "target_kind", "attention_cue", "think", "load_engagement",
-    "order_instruction", "base_temp",
+    "order_instruction", "cue_instruction", "base_temp",
     "max_new_tokens", "seed", "t2_phrase", "t2_task_name", "t2_rank",
     "t2_abs_index",
     # both borders, same k samples
@@ -115,11 +115,12 @@ def _seed(nt, load, s):
 KEY_FIELDS = ("n_tasks", "naming", "t1_load", "regime", "passphrase_spec",
               "anti_enumeration", "compute_order", "example_order",
               "target_kind", "attention_cue", "think", "load_engagement",
-              "order_instruction", "seed", "base_temp")
+              "order_instruction", "cue_instruction", "seed", "base_temp")
 COND_DEFAULTS = {"anti_enumeration": "True", "compute_order": "none",
                  "example_order": "load_first", "target_kind": "nato",
                  "attention_cue": "False", "think": "default",
-                 "load_engagement": "solve", "order_instruction": ""}
+                 "load_engagement": "solve", "order_instruction": "",
+                 "cue_instruction": ""}
 
 
 def _cell_key(r):
@@ -194,6 +195,7 @@ def _cond(args, load, regime, seed):
                 attention_cue=args.attention_cue, think=args.think,
                 load_engagement=args.load_engagement,
                 order_instruction=args.order_instruction,
+                cue_instruction=args.cue_instruction,
                 seed=seed, base_temp=args.base_temp)
 
 
@@ -209,6 +211,7 @@ def _trial_config(args, load, regime, seed):
                        attention_cue=args.attention_cue,
                        load_engagement=args.load_engagement,
                        order_instruction=getattr(args, "order_instruction", "") or None,
+                       cue_instruction=getattr(args, "cue_instruction", "") or None,
                        seed=seed)
 
 
@@ -291,7 +294,8 @@ def run_full(args):
           f"example_order={args.example_order}, target_kind={args.target_kind}, "
           f"attention_cue={args.attention_cue}, think={args.think}, "
           f"load_engagement={args.load_engagement}, "
-          f"order_instruction={args.order_instruction!r}",
+          f"order_instruction={args.order_instruction!r}, "
+          f"cue_instruction={args.cue_instruction!r}",
           flush=True)
 
     # running per-cell truncation tally for the §2.1 gate
@@ -502,6 +506,9 @@ def main():
                         "numbers, or a one-digit addition")
     p.add_argument("--attention-cue", dest="attention_cue", action="store_true",
                    help='append "Make sure to answer ALL the tasks." to the rules')
+    p.add_argument("--cue-instruction", dest="cue_instruction", default="",
+                   help="free-text attentional cue appended at the end of the rules, "
+                        "in place of the fixed --attention-cue sentence")
     p.add_argument("--think", default="default", choices=["default", "off"],
                    help="native reasoning of thinking-capable models (Qwen3...): "
                         "'off' sends think=false (Ollama) / enable_thinking=False "
@@ -530,6 +537,7 @@ def main():
     p.add_argument("--out", required=True)
     args = p.parse_args()
     args.order_instruction = " ".join(str(args.order_instruction).split())
+    args.cue_instruction = " ".join(str(args.cue_instruction).split())
     args.passphrase_spec, args.pp_last, args.pp_rank = _passphrase_spec(args.passphrase_rank)
     if args.pp_rank is not None and not 1 <= args.pp_rank <= args.n_tasks:
         p.error(f"--passphrase-rank {args.pp_rank} out of range [1, {args.n_tasks}]")

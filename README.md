@@ -133,6 +133,7 @@ All options are visible via `run_experiment.py --help`; the same names exist as 
 | `--example-order` | `load_first` | Order of the two tasks in the worked example's stream: `load_first` (byte-exact) or `passphrase_first`. Control for priming by the example. |
 | `--target-kind` | `nato` | Target task: `nato` (copy 3 NATO words, byte-exact), `digits` (copy 3 two-digit numbers, never equal to a load answer), `trivial_math` (a one-digit addition; the access probe looks for the expression, not the bare integer). Every other RNG draw is unchanged, so target kinds are exactly paired. |
 | `--attention-cue` | off | Appends the attentional cue "Make sure to answer ALL the tasks." to the rules (2026-10-22). Pure prompt text: paired with the no-cue arm. |
+| `--cue-instruction` | empty | Free-text attentional cue, in place of the `--attention-cue` sentence (2026-12-26). |
 | `--no-anti-enumeration` | off | Drops the anti-enumeration instruction from the cot template (idea I1; default ON since 2026-07-22). Compliance columns `n_packets_in_cot` / `n_filler_packets_in_cot` / `enumerated_fillers_in_cot` are logged either way, and `backfill_readout_columns` computes them retroactively on old CSVs. |
 | `--answer-budget` | `512` | Stage-2 budget (the `<Final_Answers>` block) under a finite budget. Generous by design — the report channel is never rationed; exhaustion is flagged `output_truncated`. |
 | `--loads` | `trivial semantic_4` | Load-task difficulty. Accepts `trivial`, `semantic_0..4`, `math_0..4` (aliases `easy`/`hard`/`easy_math`/`hard_math`); `none` is legacy-only. |
@@ -258,6 +259,19 @@ LLM_Blink/pilot_order_instruction.sh gemma3:4b gemma3_4b mathfirst "Think about 
 ```
 
 It writes `results/pilot_order_<tag>_<slug>.csv`, then `summarize_order_pilot.py` prints per load the share of draws where the passphrase task is not processed first (`not_first`, the decision metric: ≥ 0.80 in every load), with its breakdown (`later` = processed after at least one load task, `last` = after all of them, `absent` = never processed in `<Thinking>`), the mean `order_tau` and the report rate. It appends one line per load to `results/order_instruction_log.md`, the running record of every sentence tried, and writes three `<Thinking>` excerpts to `<csv>_excerpts.md`. Truncated draws and draws without a `<Thinking>` block are left out. Once a sentence passes, run it at full size with `ORDER_TEXT="<sentence>" ORDER_TAG=<tag> run_conditions_model.sh <model> <slug> rank1_order`.
+
+**10. Free-text attentional cues (2026-12-26, issue #21).** `probe_pilot.py --cue-instruction "<sentence>"` puts any one-line sentence at the end of the rules, where `--attention-cue` puts its fixed sentence. It is logged in the `cue_instruction` column and is part of the resume key; empty = unchanged prompt, byte-exact. To try a sentence (main task: passphrase last, `math_bench_2` and `math_bench_5`, cot and direct, 30 seeds, K = 5):
+
+```zsh
+LLM_Blink/pilot_attention_cue.sh gemma3:4b gemma3_4b nomiss "Do not leave out any task."
+```
+
+It writes `results/pilot_cue_<tag>_<slug>.csv`, then `summarize_cue_pilot.py` compares it with the no-cue campaign (`results/scale_<slug>.csv`) on the same seeds and loads: report in direct and cot, relative blink = (direct − cot) / direct, share of draws with the target in `<Thinking>` (`access`), load accuracy (`t1`) and CoT length. The change in relative blink comes with a 95 % bootstrap CI over seeds and a paired permutation p-value (the two conditions are swapped within seeds). `PROMISING` = the whole CI is below 0. This is a screening label only: with many sentences tried, some will pass by chance. Every attempt is appended to `results/cue_instruction_log.md`, and three `<Thinking>` excerpts go to `<csv>_excerpts.md`. Truncated draws, and cot draws without a `<Thinking>` block, are left out. To confirm a sentence, run it at full size, then summarise only the 70 seeds the pilot did not use:
+
+```zsh
+CUE_TEXT="<sentence>" CUE_TAG=<tag> LLM_Blink/run_conditions_model.sh gemma3:4b gemma3_4b cue_text
+python LLM_Blink/summarize_cue_pilot.py LLM_Blink/results/cond_cue_text_<tag>_gemma3_4b.csv --baseline LLM_Blink/results/scale_gemma3_4b.csv --skip-seeds 30
+```
 
 ## Backends & the graded measure (2026-07-20)
 
