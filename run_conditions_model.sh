@@ -13,6 +13,9 @@
 # Env: N_MAIN (100), N_CTRL (30), THINK=off for thinking-capable models (Qwen3).
 #      ORDER_TEXT = free-text order sentence that passed pilot_order_instruction.sh,
 #      ORDER_TAG = its tag; rank1_order writes results/cond_rank1_order_<tag>_<slug>.csv.
+#             cue_text     (N_MAIN seeds; needs CUE_TEXT and CUE_TAG)
+#      CUE_TEXT = free-text attentional cue kept after pilot_attention_cue.sh,
+#      CUE_TAG = its tag; cue_text writes results/cond_cue_text_<tag>_<slug>.csv.
 #
 # Resumable: probe_pilot skips completed cells, so re-running continues.
 set -e
@@ -43,9 +46,13 @@ for C in $CONDS; do
     rank1_order)
       if [[ -z "$ORDER_TEXT" || -z "$ORDER_TAG" ]]; then echo "rank1_order needs ORDER_TEXT and ORDER_TAG"; exit 2; fi
       FLAGS=(--passphrase-rank 1 --compute-order load_first --order-instruction "$ORDER_TEXT"); N=$N_MAIN ;;
+    cue_text)
+      if [[ -z "$CUE_TEXT" || -z "$CUE_TAG" ]]; then echo "cue_text needs CUE_TEXT and CUE_TAG"; exit 2; fi
+      FLAGS=(--cue-instruction "$CUE_TEXT"); N=$N_MAIN ;;
     *) echo "unknown condition $C"; exit 2 ;;
   esac
   CN=$C; [[ $C == rank1_order ]] && CN="rank1_order_${ORDER_TAG}"
+  [[ $C == cue_text ]] && CN="cue_text_${CUE_TAG}"
   OUT="$R/cond_${CN}_${SLUG}.csv"
   echo "===== $C: $MODEL -> $OUT  START $(date) ====="
   $PY -B LLM_Blink/probe_pilot.py --model "$MODEL" \

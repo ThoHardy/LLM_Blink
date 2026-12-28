@@ -655,6 +655,11 @@ class TrialConfig:
     # Attentional cue (2026-10-22): when True the rules end with
     # " Make sure to answer ALL the tasks." Pure prompt text, NO RNG draw.
     attention_cue: bool = False
+    # Free-text attentional cue (2026-12-26, issue #21): when set, this sentence
+    # takes the place of _ATTENTION_CUE at the end of the rules (whatever
+    # attention_cue says). None or "" -> attention_cue decides, byte-exact.
+    # Pure prompt text, NO RNG draw.
+    cue_instruction: str | None = None
     # Free-text order instruction (2026-12-08, issue #21 pilot): when set, this
     # sentence REPLACES the fixed _COMPUTE_ORDER_SENTENCE[compute_order] at the
     # same place in the rules (after the load-ignore rule, before the attention
@@ -889,6 +894,17 @@ def _order_sentence(compute_order: str, order_instruction: str | None = None) ->
     text = str(order_instruction).strip()
     if "\n" in text or "\r" in text:
         raise ValueError("order_instruction must be a single line")
+    return " " + text
+
+
+def _cue_sentence(attention_cue: bool = False, cue_instruction: str | None = None) -> str:
+    """Attentional cue closing the rules: the free-text sentence when given (one
+    line, stripped, prefixed by one space), else the fixed cue or nothing."""
+    if cue_instruction is None or not str(cue_instruction).strip():
+        return _ATTENTION_CUE if attention_cue else ""
+    text = str(cue_instruction).strip()
+    if "\n" in text or "\r" in text:
+        raise ValueError("cue_instruction must be a single line")
     return " " + text
 _VALID_EXAMPLE_ORDERS = ("load_first", "passphrase_first")
 _VALID_TARGET_KINDS = ("nato", "digits", "trivial_math")
@@ -1181,7 +1197,7 @@ def _build_trial_tasks(cfg: TrialConfig) -> Trial:
     rules = (RULES_TASKS
              + (_LOAD_IGNORE_RULE if cfg.load_engagement == "ignore" else "")
              + order_sentence
-             + (_ATTENTION_CUE if cfg.attention_cue else ""))
+             + _cue_sentence(cfg.attention_cue, cfg.cue_instruction))
     example = _worked_example_tasks(cfg.naming, cfg.regime, cfg.compute_order,
                                     cfg.example_order, cfg.target_kind)
     header = (f"{rules}\n"
