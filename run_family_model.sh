@@ -12,8 +12,9 @@
 set -e
 MODEL="$1"; SLUG="$2"
 if [[ -z "$MODEL" || -z "$SLUG" ]]; then echo "usage: $0 <model> <slug>"; exit 2; fi
-cd /Users/ulysse/__projects__
-PY=/Users/ulysse/__projects__/LLM_Blink/.venv/bin/python3
+REPO=${0:A:h}                      # this checkout (was hard-coded to mpro)
+cd ${REPO:h}
+PY=${PY:-$REPO/.venv/bin/python3}
 export PATH="/opt/homebrew/bin:$PATH"
 R=LLM_Blink/results
 LOADS="trivial math_bench_2 math_bench_4 math_bench_5"

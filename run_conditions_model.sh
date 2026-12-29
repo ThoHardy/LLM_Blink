@@ -23,8 +23,9 @@ CONDS=("$@")
 N_MAIN=${N_MAIN:-100}
 N_CTRL=${N_CTRL:-30}
 THINK=${THINK:-default}
-cd /Users/ulysse/__projects__
-PY=/Users/ulysse/__projects__/LLM_Blink/.venv/bin/python3
+REPO=${0:A:h}                      # this checkout (was hard-coded to mpro)
+cd ${REPO:h}
+PY=${PY:-$REPO/.venv/bin/python3}
 export PATH="/opt/homebrew/bin:$PATH"
 R=LLM_Blink/results
 LOADS="trivial math_bench_2 math_bench_4 math_bench_5"

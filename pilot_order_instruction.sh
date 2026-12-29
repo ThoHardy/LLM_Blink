@@ -21,8 +21,9 @@ LOADS=${LOADS:-"math_bench_2 math_bench_5"}
 N_SEEDS=${N_SEEDS:-10}
 K=${K:-5}
 THINK=${THINK:-default}
-cd /Users/ulysse/__projects__
-PY=/Users/ulysse/__projects__/LLM_Blink/.venv/bin/python3
+REPO=${0:A:h}                      # this checkout (was hard-coded to mpro)
+cd ${REPO:h}
+PY=${PY:-$REPO/.venv/bin/python3}
 export PATH="/opt/homebrew/bin:$PATH"
 R=LLM_Blink/results
 OUT="$R/pilot_order_${TAG}_${SLUG}.csv"
