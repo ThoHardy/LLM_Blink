@@ -56,7 +56,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(_HERE))            # parent so `import LLM_Blink` works
 
 from LLM_Blink import load_model                                    # noqa: E402
-from LLM_Blink.model import OllamaBackend                           # noqa: E402
+from LLM_Blink.model import OllamaBackend, OLLAMA_HOST              # noqa: E402
 from LLM_Blink.stimuli import TrialConfig, build_trial             # noqa: E402
 from LLM_Blink.protocol import generate_trajectory                 # noqa: E402
 from LLM_Blink.readout import (t2_in_cot, access_cues,              # noqa: E402
@@ -234,7 +234,7 @@ def _quant_tag(model_name):
     """
     try:
         req = urllib.request.Request(
-            "http://localhost:11434/api/show",
+            f"http://{OLLAMA_HOST}/api/show",
             data=json.dumps({"name": model_name}).encode(),
             headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=10) as r:

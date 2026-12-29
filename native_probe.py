@@ -31,7 +31,7 @@ from LLM_Blink.stimuli import TrialConfig, build_trial            # noqa: E402
 from LLM_Blink.readout import parse_task_report_names, answer_contains  # noqa: E402
 from LLM_Blink.protocol import Trajectory                          # noqa: E402
 
-OLLAMA = "http://localhost:11434/api/chat"
+OLLAMA = f"http://{os.environ.get('OLLAMA_HOST', 'localhost:11434').removeprefix('http://')}/api/chat"
 
 
 def _chat(model, system, user, think, num_predict=6144):

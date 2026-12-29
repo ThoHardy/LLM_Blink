@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import warnings
 import urllib.request
 import urllib.error
@@ -42,7 +43,9 @@ DEFAULT_HF_MODEL     = "Qwen/Qwen2.5-3B-Instruct"
 # 0.5B pilot). 1024 leaves ample headroom; a stop string caps the actual cost.
 DEFAULT_MAX_NEW_TOKENS = 1024
 DEFAULT_OLLAMA_MODEL = "llama3.2:3b"
-OLLAMA_BASE_URL      = "http://localhost:11434/v1"
+# OLLAMA_HOST (as for the ollama CLI) points at another server, e.g. 127.0.0.1:11435
+OLLAMA_HOST          = os.environ.get("OLLAMA_HOST", "localhost:11434").removeprefix("http://")
+OLLAMA_BASE_URL      = f"http://{OLLAMA_HOST}/v1"
 
 
 # ==============================================================================
