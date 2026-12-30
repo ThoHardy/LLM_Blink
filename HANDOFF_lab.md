@@ -55,3 +55,4 @@ copied back). Open with `open -a Firefox docs/lab_night.html`.
 - 01:56 CET: Step 3 resubmitted as job 47 with hybrid tags; smoke check passed (12/12 draws clean).
 - 02:05 CET: page v1 (tabs 1-4 filled, tab 5 pending) committed; qwen3_4b at ~30 s/stimulus (800 cells, ~6.5 h); own wording `twopass` FAIL, `skipcopy` running; J-lens job 48 waiting for weights.
 - 02:40 CET: page fixed after a cold-reader review; own wordings all FAIL; comment posted on #21; qwen3_4b at 29/400.
+- 03:55 CET: J-lens gemma3_4b done (smoke + full, 72 stimuli/599 draws); answers in page tab 5; comment posted on #25 (logit values corrected in an edit to layers 13-19 as on the page). qwen2.5_7b waiting for weights (~07:00). qwen3_4b ~60/800 cells.
