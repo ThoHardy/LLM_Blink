@@ -1,0 +1,15 @@
+/home/connect02/__projects__/LLM_Blink/jlens_close_compare.py:68: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["rank_last", "rank_target"]].join(b[["rank_last", "rank_target"]], rsuffix="_end", how="inner")
+/home/connect02/__projects__/LLM_Blink/jlens_close_compare.py:68: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["rank_last", "rank_target"]].join(b[["rank_last", "rank_target"]], rsuffix="_end", how="inner")
+LLM_Blink/results/jlens_close_qwen2.5_7b.csv: 72 stimuli, layers 10-16
+
+SANITY fa_close vs fa_end (target missing): 12582 rows matched of 12582 / 12582; max |diff| rank_last 0, rank_target 0
+SANITY cot_close vs cot_end (target missing): 15444 rows matched of 15444 / 15444; max |diff| rank_last 0, rank_target 0
+
+MAIN      fa_close, J-lens, missing vs reported              n =  72  median rank missing    2567.7  present   14125.5  d(log10) -0.666  (4.63x)  p = 0.0000
+secondary fa_close, logit lens                               n =  72  median rank missing    1823.7  present    1261.6  d(log10) +0.045  (0.90x)  p = 0.4062
+secondary cot_close, jlens, with a count line                n =  65  median rank missing   67552.5  present   67115.0  d(log10) -0.032  (1.08x)  p = 0.2223
+secondary cot_close, logit, with a count line                n =  65  median rank missing    6020.0  present    6709.0  d(log10) -0.067  (1.17x)  p = 0.0194
+secondary cot_close, jlens, without a count line             n =  41  median rank missing    5309.5  present   37957.0  d(log10) -0.727  (5.34x)  p = 0.0000
+secondary cot_close, logit, without a count line             n =  41  median rank missing     417.0  present    7558.0  d(log10) -0.941  (8.73x)  p = 0.0000
