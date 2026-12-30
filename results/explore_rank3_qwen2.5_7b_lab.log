@@ -1,0 +1,21 @@
+[probe_pilot:full] qwen2.5:7b (quant='Q4_K_M'): 72 cells, 0 done, K=8, max_new_tokens=8192, passphrase=3, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=default, load_engagement=solve, order_instruction='', cue_instruction=''
+  5 trials, 197s (39.4s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  10 trials, 416s (41.6s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  15 trials, 629s (41.9s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  20 trials, 792s (39.6s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  25 trials, 1047s (41.9s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  30 trials, 1268s (42.3s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  35 trials, 1467s (41.9s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  40 trials, 1664s (41.6s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  45 trials, 1877s (41.7s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  50 trials, 2053s (41.1s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  55 trials, 2236s (40.7s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  60 trials, 2447s (40.8s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  65 trials, 2631s (40.5s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  70 trials, 2824s (40.3s/trial) [math_bench_2/cot] cell-trunc=0.0%
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_2     cot     trunc= 0.00% (n_samples=192)
+    math_bench_4     cot     trunc= 0.00% (n_samples=192)
+    math_bench_5     cot     trunc= 0.00% (n_samples=192)
+[probe_pilot:full] done: 72 new trials in 2895s; worst-cell truncation 0.00%

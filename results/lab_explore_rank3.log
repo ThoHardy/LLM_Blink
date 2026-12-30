@@ -1,0 +1,92 @@
+[12-30 00:45:47] pulled qwen2.5:7b: qwen2.5:7b              845dbda0ea48    4.7 GB    Less than a second ago    
+[12-30 00:45:47] === generate ===
+[12-30 01:34:03] === generated; J-lens ===
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 11429.08it/s]
+[W1230 01:34:08.280482533 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 346030080 bytes (free: 214368256, total: 51010207744).
+[W1230 01:34:09.736288751 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2097152 bytes (free: 34013184, total: 51010207744).
+[W1230 01:34:09.771475987 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 339738624 bytes (free: 75956224, total: 51010207744).
+[W1230 01:34:09.001499568 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 339738624 bytes (free: 283574272, total: 51010207744).
+[W1230 01:34:09.001568817 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 339738624 bytes (free: 283574272, total: 51010207744).
+Traceback (most recent call last):
+  File "/home/connect02/__projects__/LLM_Blink/lab_jlens_rank.py", line 42, in <module>
+    jp.main()
+  File "/home/connect02/__projects__/LLM_Blink/jlens_pilot.py", line 223, in main
+    lp = torch.log_softmax(last.float(), -1)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 324.00 MiB. GPU 0 has a total capacity of 47.51 GiB of which 270.44 MiB is free. Process 3957507 has 29.80 GiB memory in use. Including non-PyTorch memory, this process has 17.40 GiB memory in use. Of the allocated memory 16.62 GiB is allocated by PyTorch, and 285.75 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[12-30 01:34:10] J-lens FAILED
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 29374.43it/s]
+[1/72] math_bench_2 seed 17149: 5 draws
+[2/72] math_bench_5 seed 5149: 5 draws
+[3/72] math_bench_5 seed 17149: 5 draws
+[4/72] math_bench_2 seed 8149: 4 draws
+[5/72] math_bench_2 seed 16149: 4 draws
+[6/72] math_bench_2 seed 19149: 4 draws
+[7/72] math_bench_4 seed 13149: 4 draws
+[8/72] math_bench_4 seed 17149: 4 draws
+[9/72] math_bench_4 seed 19149: 4 draws
+[10/72] math_bench_5 seed 13149: 4 draws
+[11/72] math_bench_5 seed 12149: 3 draws
+[12/72] math_bench_2 seed 149: 3 draws
+[13/72] math_bench_2 seed 1149: 3 draws
+[14/72] math_bench_2 seed 2149: 3 draws
+[15/72] math_bench_2 seed 3149: 3 draws
+[16/72] math_bench_2 seed 4149: 3 draws
+[17/72] math_bench_2 seed 5149: 3 draws
+[18/72] math_bench_2 seed 6149: 3 draws
+[19/72] math_bench_2 seed 9149: 3 draws
+[20/72] math_bench_2 seed 10149: 3 draws
+[21/72] math_bench_2 seed 11149: 3 draws
+[22/72] math_bench_2 seed 12149: 3 draws
+[23/72] math_bench_2 seed 13149: 3 draws
+[24/72] math_bench_2 seed 14149: 3 draws
+[25/72] math_bench_2 seed 15149: 3 draws
+[26/72] math_bench_2 seed 18149: 3 draws
+[27/72] math_bench_2 seed 20149: 3 draws
+[28/72] math_bench_2 seed 21149: 3 draws
+[29/72] math_bench_2 seed 22149: 3 draws
+[30/72] math_bench_2 seed 23149: 3 draws
+[31/72] math_bench_4 seed 149: 3 draws
+[32/72] math_bench_4 seed 1149: 3 draws
+[33/72] math_bench_4 seed 2149: 3 draws
+[34/72] math_bench_4 seed 3149: 3 draws
+[35/72] math_bench_4 seed 4149: 3 draws
+[36/72] math_bench_4 seed 5149: 3 draws
+[37/72] math_bench_4 seed 6149: 3 draws
+[38/72] math_bench_4 seed 7149: 3 draws
+[39/72] math_bench_4 seed 8149: 3 draws
+[40/72] math_bench_4 seed 9149: 3 draws
+[41/72] math_bench_4 seed 10149: 3 draws
+[42/72] math_bench_4 seed 12149: 3 draws
+[43/72] math_bench_4 seed 14149: 3 draws
+[44/72] math_bench_4 seed 15149: 3 draws
+[45/72] math_bench_4 seed 16149: 3 draws
+[46/72] math_bench_4 seed 18149: 3 draws
+[47/72] math_bench_4 seed 20149: 3 draws
+[48/72] math_bench_4 seed 21149: 3 draws
+[49/72] math_bench_4 seed 22149: 3 draws
+[50/72] math_bench_4 seed 23149: 3 draws
+[51/72] math_bench_5 seed 149: 3 draws
+[52/72] math_bench_5 seed 1149: 3 draws
+[53/72] math_bench_5 seed 2149: 3 draws
+[54/72] math_bench_5 seed 3149: 3 draws
+[55/72] math_bench_5 seed 4149: 3 draws
+[56/72] math_bench_5 seed 6149: 3 draws
+[57/72] math_bench_5 seed 8149: 3 draws
+[58/72] math_bench_5 seed 9149: 3 draws
+[59/72] math_bench_5 seed 10149: 3 draws
+[60/72] math_bench_5 seed 11149: 3 draws
+[61/72] math_bench_5 seed 14149: 3 draws
+[62/72] math_bench_5 seed 15149: 3 draws
+[63/72] math_bench_5 seed 16149: 3 draws
+[64/72] math_bench_5 seed 18149: 3 draws
+[65/72] math_bench_5 seed 19149: 3 draws
+[66/72] math_bench_5 seed 20149: 3 draws
+[67/72] math_bench_5 seed 21149: 3 draws
+[68/72] math_bench_5 seed 22149: 3 draws
+[69/72] math_bench_5 seed 23149: 3 draws
+[70/72] math_bench_5 seed 7149: 2 draws
+[71/72] math_bench_2 seed 7149: 1 draws
+[72/72] math_bench_4 seed 11149: 1 draws
+-> /home/connect02/__projects__/LLM_Blink/results/jlens_explore_rank3_qwen2.5_7b.csv
+check: NLL per token 0.171 vs the model's own entropy 0.195 (close = the saved transcripts look like this model's own samples at T = 1)

@@ -63,3 +63,9 @@ copied back). Open with `open -a Firefox docs/lab_night.html`.
   qwen2.5:7b transcripts with the passphrase 3rd of 5 (24 seeds x math_bench_2/4/5, K = 8, second Ollama server
   :11436), then J-lens re-read. Chosen over (a) re-reading Gemma rank1 transcripts (passphrase handled first in
   ~99 % of draws, so almost no skipped cases) and (b) more draws of the same design (would not remove the confound).
+- 07:50 CET: exploration done. The rank-3 generation finished (72 stimuli, 0 % truncation). The J-lens first failed
+  with a GPU OOM (Step 3's qwen3:30b-a3b holds 30 GB), so Claude paused job 47 (`pueue pause 47`), unloaded its
+  model (`ollama stop`), ran the J-lens (~8 min), then resumed it (`pueue start 47`, which picked up where it was).
+  Result: **inconclusive**. With the passphrase in the middle, Qwen2.5-7B almost never skips it (access 0.96,
+  report 0.95, vs 0.78 / 0.79 when it is last), so only 6 stimuli have a skipped passphrase before the count line.
+  The confound stays open.

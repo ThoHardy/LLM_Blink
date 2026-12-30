@@ -195,7 +195,19 @@ def jlens():
                          lastly=lastly, q2=q2, q3=q3)
     return out
 
-OUT.update(drift=drift(), order=order(), cue=cue(), step1=step1(), qwen=qwen(), jlens=jlens())
+def explore():
+    """Passphrase quoted (access) / returned (report) in CoT: rank 3 (lab exploration) vs last (Campaign A, mpro)."""
+    out = {}
+    for f, tag in [(f"{R}/explore_rank3_qwen2.5_7b_lab.csv", "rank3"), (f"{R}/scale_qwen2.5_7b.csv", "last")]:
+        if not os.path.exists(f):
+            continue
+        d = pd.read_csv(f, usecols=lambda c: c != "raw_output")
+        d = d[(d.regime == "cot") & d.t1_load.isin(["math_bench_2", "math_bench_4", "math_bench_5"])]
+        out[f"{tag}_access"] = f3(trial_rate(d, "access_bits").mean()); out[f"{tag}_report"] = f3(trial_rate(d, "report_bits").mean())
+        out[f"{tag}_n"] = int(len(d))
+    return out
+
+OUT.update(explore=explore(), drift=drift(), order=order(), cue=cue(), step1=step1(), qwen=qwen(), jlens=jlens())
 with open(os.path.join(HERE, "lab_night_data.js"), "w") as f:
     f.write("window.NIGHT = " + json.dumps(OUT, ensure_ascii=False) + ";\n")
 
