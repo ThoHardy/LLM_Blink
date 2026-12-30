@@ -23,9 +23,10 @@ def test_positions(cot, fa):
     t = _text(cot, fa)
     p = {k: t[v:] for k, v in positions(t, "TROMBONE").items()}
     assert usable(t, 0) and not usable(t, 1) and not usable(t.replace("</Thinking>\n", ""), 0)
-    assert set(p) == {"cot_start", "fa_start"} | ({"cot_task", "cot_line", "cot_name"} if cot else {"cot_end"}) \
+    assert set(p) == {"cot_start", "fa_start", "cot_close", "fa_close"} | ({"cot_task", "cot_line", "cot_name"} if cot else {"cot_end"}) \
         | ({"fa_task", "fa_line", "fa_name"} if fa else {"fa_end"})
     assert p["cot_start"].startswith("Packet 03") and p["fa_start"].startswith("- Task YODEL")
+    assert p["cot_close"].startswith("</Thinking>") and p["fa_close"].startswith("</Final_Answers>")
     if cot:
         assert p["cot_name"].startswith(" TROMBONE: copy")
         assert p["cot_task"].startswith("Task TROMBONE") and p["cot_line"].startswith("Packet 14")

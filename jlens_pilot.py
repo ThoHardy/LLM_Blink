@@ -19,6 +19,8 @@ Positions = the token whose NEXT token is described (the lens reads what the mod
     cot_name       after "Task" in the CoT, i.e. right before the target's name: positive control
     fa_start       after "<Final_Answers>\\n"
     fa_end         before "</Final_Answers>"                  target absent from the final answer
+    cot_close      before "</Thinking>", in every draw        (same place as cot_end, also when the target is present)
+    fa_close       before "</Final_Answers>", in every draw   (same place as fa_end, also when the target is present)
     fa_task        before "Task <TARGET>" in the answer       target present in the final answer
     fa_line        before the line that contains it           (extra: same kind of place as fa_end)
     fa_name        after "Task" in the answer: positive control
@@ -67,6 +69,7 @@ def positions(text, name):
     out = {}
     for tag, (a, b) in zip(("cot", "fa"), split(text)):
         out[f"{tag}_start"] = a
+        out[f"{tag}_close"] = b
         k = text.find(f"Task {name}", a, b)
         if k < 0:
             out[f"{tag}_end"] = b
