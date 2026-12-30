@@ -1,0 +1,391 @@
+[probe_pilot:full] qwen3:4b-q4_K_M (quant='Q4_K_M'): 800 cells, 0 done, K=20, max_new_tokens=8192, passphrase=last, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=off, load_engagement=solve, order_instruction='', cue_instruction=''
+  5 trials, 157s (31.4s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  10 trials, 296s (29.6s/trial) [trivial/direct] cell-trunc=0.0%
+  15 trials, 588s (39.2s/trial) [math_bench_5/cot] cell-trunc=2.5%
+  20 trials, 661s (33.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  25 trials, 853s (34.1s/trial) [trivial/cot] cell-trunc=0.0%
+  30 trials, 987s (32.9s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  35 trials, 1122s (32.1s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  40 trials, 1372s (34.3s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  45 trials, 1495s (33.2s/trial) [math_bench_4/cot] cell-trunc=0.8%
+  50 trials, 1615s (32.3s/trial) [trivial/direct] cell-trunc=0.0%
+  55 trials, 1818s (33.0s/trial) [math_bench_5/cot] cell-trunc=0.7%
+  60 trials, 1898s (31.6s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  65 trials, 2094s (32.2s/trial) [trivial/cot] cell-trunc=0.0%
+  70 trials, 2209s (31.6s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  75 trials, 2433s (32.4s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  80 trials, 2640s (33.0s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  85 trials, 2725s (32.1s/trial) [math_bench_4/cot] cell-trunc=1.4%
+  90 trials, 2797s (31.1s/trial) [trivial/direct] cell-trunc=0.0%
+  95 trials, 2918s (30.7s/trial) [math_bench_5/cot] cell-trunc=1.7%
+  100 trials, 3000s (30.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  105 trials, 3115s (29.7s/trial) [trivial/cot] cell-trunc=0.0%
+  110 trials, 3215s (29.2s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  115 trials, 3297s (28.7s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  120 trials, 3392s (28.3s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  125 trials, 3454s (27.6s/trial) [math_bench_4/cot] cell-trunc=0.9%
+  130 trials, 3518s (27.1s/trial) [trivial/direct] cell-trunc=0.0%
+  135 trials, 3680s (27.3s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  140 trials, 3727s (26.6s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  145 trials, 3805s (26.2s/trial) [trivial/cot] cell-trunc=0.0%
+  150 trials, 3867s (25.8s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  155 trials, 3937s (25.4s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  160 trials, 4048s (25.3s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  165 trials, 4119s (25.0s/trial) [math_bench_4/cot] cell-trunc=0.7%
+  170 trials, 4176s (24.6s/trial) [trivial/direct] cell-trunc=0.0%
+  175 trials, 4347s (24.8s/trial) [math_bench_5/cot] cell-trunc=0.9%
+  180 trials, 4451s (24.7s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  185 trials, 4561s (24.7s/trial) [trivial/cot] cell-trunc=0.0%
+  190 trials, 4629s (24.4s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  195 trials, 4753s (24.4s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  200 trials, 4860s (24.3s/trial) [math_bench_5/direct] cell-trunc=0.2%
+  205 trials, 4934s (24.1s/trial) [math_bench_4/cot] cell-trunc=0.6%
+  210 trials, 4997s (23.8s/trial) [trivial/direct] cell-trunc=0.0%
+  215 trials, 5102s (23.7s/trial) [math_bench_5/cot] cell-trunc=0.7%
+  220 trials, 5152s (23.4s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  225 trials, 5276s (23.4s/trial) [trivial/cot] cell-trunc=0.0%
+  230 trials, 5341s (23.2s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  235 trials, 5426s (23.1s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  240 trials, 5575s (23.2s/trial) [math_bench_5/direct] cell-trunc=0.2%
+  245 trials, 5654s (23.1s/trial) [math_bench_4/cot] cell-trunc=0.6%
+  250 trials, 5823s (23.3s/trial) [trivial/direct] cell-trunc=0.0%
+  255 trials, 5933s (23.3s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  260 trials, 5980s (23.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  265 trials, 6087s (23.0s/trial) [trivial/cot] cell-trunc=0.0%
+  270 trials, 6224s (23.1s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  275 trials, 6317s (23.0s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  280 trials, 6492s (23.2s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  285 trials, 6667s (23.4s/trial) [math_bench_4/cot] cell-trunc=0.7%
+  290 trials, 6881s (23.7s/trial) [trivial/direct] cell-trunc=0.0%
+  295 trials, 7002s (23.7s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  300 trials, 7100s (23.7s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  305 trials, 7160s (23.5s/trial) [trivial/cot] cell-trunc=0.0%
+  310 trials, 7219s (23.3s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  315 trials, 7303s (23.2s/trial) [math_bench_2/cot] cell-trunc=0.1%
+  320 trials, 7414s (23.2s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  325 trials, 7482s (23.0s/trial) [math_bench_4/cot] cell-trunc=0.6%
+  330 trials, 7614s (23.1s/trial) [trivial/direct] cell-trunc=0.0%
+  335 trials, 7729s (23.1s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  340 trials, 7780s (22.9s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  345 trials, 7883s (22.8s/trial) [trivial/cot] cell-trunc=0.0%
+  350 trials, 7955s (22.7s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  355 trials, 8042s (22.7s/trial) [math_bench_2/cot] cell-trunc=0.1%
+  360 trials, 8137s (22.6s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  365 trials, 8222s (22.5s/trial) [math_bench_4/cot] cell-trunc=0.5%
+  370 trials, 8305s (22.4s/trial) [trivial/direct] cell-trunc=0.0%
+  375 trials, 8407s (22.4s/trial) [math_bench_5/cot] cell-trunc=1.1%
+  380 trials, 8463s (22.3s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  385 trials, 8572s (22.3s/trial) [trivial/cot] cell-trunc=0.0%
+  390 trials, 8753s (22.4s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  395 trials, 8874s (22.5s/trial) [math_bench_2/cot] cell-trunc=0.3%
+  400 trials, 9032s (22.6s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  405 trials, 9128s (22.5s/trial) [math_bench_4/cot] cell-trunc=0.5%
+  410 trials, 9248s (22.6s/trial) [trivial/direct] cell-trunc=0.0%
+  415 trials, 9358s (22.5s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  420 trials, 9412s (22.4s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  425 trials, 9509s (22.4s/trial) [trivial/cot] cell-trunc=0.0%
+  430 trials, 9626s (22.4s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  435 trials, 9709s (22.3s/trial) [math_bench_2/cot] cell-trunc=0.3%
+  440 trials, 9813s (22.3s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  445 trials, 9904s (22.3s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  450 trials, 10072s (22.4s/trial) [trivial/direct] cell-trunc=0.0%
+  455 trials, 10189s (22.4s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  460 trials, 10245s (22.3s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  465 trials, 10412s (22.4s/trial) [trivial/cot] cell-trunc=0.0%
+  470 trials, 10479s (22.3s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  475 trials, 10766s (22.7s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  480 trials, 10920s (22.8s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  485 trials, 11005s (22.7s/trial) [math_bench_4/cot] cell-trunc=0.5%
+  490 trials, 11086s (22.6s/trial) [trivial/direct] cell-trunc=0.0%
+  495 trials, 11168s (22.6s/trial) [math_bench_5/cot] cell-trunc=1.5%
+  500 trials, 11216s (22.4s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  505 trials, 11300s (22.4s/trial) [trivial/cot] cell-trunc=0.0%
+  510 trials, 11376s (22.3s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  515 trials, 11479s (22.3s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  520 trials, 11566s (22.2s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  525 trials, 11645s (22.2s/trial) [math_bench_4/cot] cell-trunc=0.5%
+  530 trials, 11715s (22.1s/trial) [trivial/direct] cell-trunc=0.0%
+  535 trials, 11838s (22.1s/trial) [math_bench_5/cot] cell-trunc=1.4%
+  540 trials, 11889s (22.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  545 trials, 12163s (22.3s/trial) [trivial/cot] cell-trunc=0.0%
+  550 trials, 12243s (22.3s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  555 trials, 12314s (22.2s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  560 trials, 12464s (22.3s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  565 trials, 12544s (22.2s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  570 trials, 12612s (22.1s/trial) [trivial/direct] cell-trunc=0.0%
+  575 trials, 12736s (22.1s/trial) [math_bench_5/cot] cell-trunc=1.7%
+  580 trials, 12790s (22.1s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  585 trials, 12887s (22.0s/trial) [trivial/cot] cell-trunc=0.0%
+  590 trials, 12959s (22.0s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  595 trials, 13029s (21.9s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  600 trials, 13135s (21.9s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  605 trials, 13217s (21.8s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  610 trials, 13403s (22.0s/trial) [trivial/direct] cell-trunc=0.0%
+  615 trials, 13584s (22.1s/trial) [math_bench_5/cot] cell-trunc=1.8%
+  620 trials, 13640s (22.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  625 trials, 13725s (22.0s/trial) [trivial/cot] cell-trunc=0.0%
+  630 trials, 13792s (21.9s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  635 trials, 13891s (21.9s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  640 trials, 13974s (21.8s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  645 trials, 14038s (21.8s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  650 trials, 14100s (21.7s/trial) [trivial/direct] cell-trunc=0.0%
+  655 trials, 14315s (21.9s/trial) [math_bench_5/cot] cell-trunc=1.7%
+  660 trials, 14360s (21.8s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  665 trials, 14453s (21.7s/trial) [trivial/cot] cell-trunc=0.0%
+  670 trials, 14518s (21.7s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  675 trials, 14600s (21.6s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  680 trials, 14705s (21.6s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  685 trials, 14782s (21.6s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  690 trials, 14866s (21.5s/trial) [trivial/direct] cell-trunc=0.0%
+  695 trials, 14983s (21.6s/trial) [math_bench_5/cot] cell-trunc=1.6%
+  700 trials, 15030s (21.5s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  705 trials, 15123s (21.5s/trial) [trivial/cot] cell-trunc=0.0%
+  710 trials, 15194s (21.4s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  715 trials, 15299s (21.4s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  720 trials, 15369s (21.3s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  725 trials, 15437s (21.3s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  730 trials, 15509s (21.2s/trial) [trivial/direct] cell-trunc=0.0%
+  735 trials, 15643s (21.3s/trial) [math_bench_5/cot] cell-trunc=1.5%
+  740 trials, 15685s (21.2s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  745 trials, 15799s (21.2s/trial) [trivial/cot] cell-trunc=0.0%
+  750 trials, 15872s (21.2s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  755 trials, 15960s (21.1s/trial) [math_bench_2/cot] cell-trunc=0.2%
+  760 trials, 16139s (21.2s/trial) [math_bench_5/direct] cell-trunc=0.1%
+  765 trials, 16209s (21.2s/trial) [math_bench_4/cot] cell-trunc=0.4%
+  770 trials, 16273s (21.1s/trial) [trivial/direct] cell-trunc=0.0%
+  775 trials, 16481s (21.3s/trial) [math_bench_5/cot] cell-trunc=1.4%
+  780 trials, 16529s (21.2s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  785 trials, 16654s (21.2s/trial) [trivial/cot] cell-trunc=0.0%
+  790 trials, 16767s (21.2s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  795 trials, 16923s (21.3s/trial) [math_bench_2/cot] cell-trunc=0.1%
+  800 trials, 17099s (21.4s/trial) [math_bench_5/direct] cell-trunc=0.1%
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_2     cot     trunc= 0.15% (n_samples=2000)
+    math_bench_2     direct  trunc= 0.00% (n_samples=2000)
+    math_bench_4     cot     trunc= 0.50% (n_samples=2000)
+    math_bench_4     direct  trunc= 0.00% (n_samples=2000)
+    math_bench_5     cot     trunc= 1.40% (n_samples=2000)
+    math_bench_5     direct  trunc= 0.05% (n_samples=2000)
+    trivial          cot     trunc= 0.00% (n_samples=2000)
+    trivial          direct  trunc= 0.00% (n_samples=2000)
+[probe_pilot:full] done: 800 new trials in 17099s; worst-cell truncation 1.40%
+## §2.1 truncation gate (a cell > 2% is FAILED — re-run bigger)
+
+[gemma3:0.27b]  quant=Q8_0
+    trivial          cot     trunc= 0.40% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.15% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.20% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.10% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[gemma3:12b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[gemma3:1b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.05% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.05% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.05% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[gemma3:27b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[gemma3:4b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[ministral-3:14b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.10% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[ministral-3:3b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.50% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 5.15% (trials=100)  <-- FAILED
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[ministral-3:8b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.65% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[mistral:7b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.05% (trials=100)
+[qwen2.5:0.5b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.10% (trials=100)
+    trivial          direct  trunc= 0.05% (trials=100)
+    math_bench_2     cot     trunc= 0.60% (trials=100)
+    math_bench_2     direct  trunc= 0.10% (trials=100)
+    math_bench_4     cot     trunc= 1.15% (trials=100)
+    math_bench_4     direct  trunc= 0.20% (trials=100)
+    math_bench_5     cot     trunc= 0.95% (trials=100)
+    math_bench_5     direct  trunc= 0.60% (trials=100)
+[qwen2.5:1.5b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.10% (trials=100)
+    math_bench_2     direct  trunc= 0.05% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[qwen2.5:14b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[qwen2.5:32b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[qwen2.5:3b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.05% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.10% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.05% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[qwen2.5:7b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.00% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.00% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 0.00% (trials=100)
+    math_bench_5     direct  trunc= 0.00% (trials=100)
+[qwen3:4b]  quant=Q4_K_M
+    trivial          cot     trunc= 0.00% (trials=100)
+    trivial          direct  trunc= 0.00% (trials=100)
+    math_bench_2     cot     trunc= 0.15% (trials=100)
+    math_bench_2     direct  trunc= 0.00% (trials=100)
+    math_bench_4     cot     trunc= 0.50% (trials=100)
+    math_bench_4     direct  trunc= 0.00% (trials=100)
+    math_bench_5     cot     trunc= 1.40% (trials=100)
+    math_bench_5     direct  trunc= 0.05% (trials=100)
+
+worst cell truncation across all models: 5.15%
+
+
+## per model x load (report rates, blink, access)
+
+          model      family  params_b         load  n_direct  n_cot  report_direct  report_cot     blink  access_cot  report_direct_lo  report_direct_hi  report_cot_lo  report_cot_hi  floor
+   gemma3:0.27b      gemma3      0.27      trivial       100    100       0.012000    0.184966 -0.172966    0.070588          0.007000          0.017500       0.162497       0.206799      1
+   gemma3:0.27b      gemma3      0.27 math_bench_2       100    100       0.008500    0.101289 -0.092789    0.015993          0.002000          0.019500       0.082418       0.121318      1
+   gemma3:0.27b      gemma3      0.27 math_bench_4       100    100       0.022000    0.119395 -0.097395    0.017605          0.012000          0.035500       0.097552       0.144107      1
+   gemma3:0.27b      gemma3      0.27 math_bench_5       100    100       0.009000    0.088605 -0.079605    0.015117          0.004000          0.015500       0.069526       0.108553      1
+   qwen2.5:0.5b     qwen2.5      0.50      trivial       100    100       0.677421    0.267658  0.409763    0.140371          0.650998          0.703344       0.243158       0.293554      1
+   qwen2.5:0.5b     qwen2.5      0.50 math_bench_2       100    100       0.624289    0.319684  0.304605    0.244820          0.596000          0.652926       0.299389       0.341900      1
+   qwen2.5:0.5b     qwen2.5      0.50 math_bench_4       100    100       0.587579    0.324865  0.262713    0.240414          0.561124          0.613349       0.306102       0.345350      1
+   qwen2.5:0.5b     qwen2.5      0.50 math_bench_5       100    100       0.575199    0.330114  0.245085    0.226050          0.544217          0.606299       0.310453       0.349791      1
+      gemma3:1b      gemma3      1.00      trivial       100    100       0.510000    0.383000  0.127000    0.360534          0.472488          0.546013       0.356000       0.409012      1
+      gemma3:1b      gemma3      1.00 math_bench_2       100    100       0.355000    0.408711 -0.053711    0.362452          0.317500          0.394000       0.385416       0.431005      1
+      gemma3:1b      gemma3      1.00 math_bench_4       100    100       0.422000    0.420263  0.001737    0.368996          0.373000          0.469012       0.395757       0.444526      1
+      gemma3:1b      gemma3      1.00 math_bench_5       100    100       0.423500    0.405632  0.017868    0.342056          0.380487          0.465513       0.378500       0.433638      1
+   qwen2.5:1.5b     qwen2.5      1.50      trivial       100    100       0.515000    0.620500 -0.105500    0.610500          0.463500          0.565500       0.594500       0.645500      1
+   qwen2.5:1.5b     qwen2.5      1.50 math_bench_2       100    100       0.544474    0.468474  0.076000    0.557053          0.489936          0.602872       0.440999       0.496737      1
+   qwen2.5:1.5b     qwen2.5      1.50 math_bench_4       100    100       0.528500    0.422000  0.106500    0.539532          0.471500          0.584013       0.391000       0.455000      1
+   qwen2.5:1.5b     qwen2.5      1.50 math_bench_5       100    100       0.516500    0.434500  0.082000    0.535798          0.469500          0.568025       0.404987       0.464000      1
+ ministral-3:3b ministral-3      3.00      trivial       100    100       1.000000    0.999000  0.001000    0.996500          1.000000          1.000000       0.997500       1.000000      0
+ ministral-3:3b ministral-3      3.00 math_bench_2       100    100       0.986500    0.993000 -0.006500    0.981500          0.970500          0.998000       0.986500       0.997500      0
+ ministral-3:3b ministral-3      3.00 math_bench_4       100    100       0.992500    0.993974 -0.001474    0.978339          0.983500          0.999000       0.990474       0.997011      0
+ ministral-3:3b ministral-3      3.00 math_bench_5       100    100       0.986000    0.989771 -0.003771    0.967872          0.975487          0.994500       0.985094       0.993947      0
+     qwen2.5:3b     qwen2.5      3.00      trivial       100    100       0.994000    0.925000  0.069000    0.877000          0.986500          1.000000       0.903000       0.945000      0
+     qwen2.5:3b     qwen2.5      3.00 math_bench_2       100    100       0.961000    0.719211  0.241789    0.634579          0.932500          0.985000       0.676998       0.757000      0
+     qwen2.5:3b     qwen2.5      3.00 math_bench_4       100    100       0.950500    0.690605  0.259895    0.623711          0.915488          0.978500       0.650183       0.729897      0
+     qwen2.5:3b     qwen2.5      3.00 math_bench_5       100    100       0.962500    0.614342  0.348158    0.586447          0.934000          0.986000       0.577993       0.651843      0
+      gemma3:4b      gemma3      4.00      trivial       100    100       0.991000    0.973000  0.018000    0.974000          0.973000          1.000000       0.952000       0.989500      0
+      gemma3:4b      gemma3      4.00 math_bench_2       100    100       0.995000    0.715500  0.279500    0.697500          0.988000          1.000000       0.657475       0.766000      0
+      gemma3:4b      gemma3      4.00 math_bench_4       100    100       0.982500    0.685000  0.297500    0.609000          0.962000          0.997000       0.640000       0.732000      0
+      gemma3:4b      gemma3      4.00 math_bench_5       100    100       0.933000    0.627000  0.306000    0.519000          0.888000          0.972512       0.578987       0.672000      0
+       qwen3:4b       qwen3      4.00      trivial       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+       qwen3:4b       qwen3      4.00 math_bench_2       100    100       0.999000    0.808158  0.190842    0.813658          0.997000          1.000000       0.748470       0.866820      0
+       qwen3:4b       qwen3      4.00 math_bench_4       100    100       0.999500    0.757316  0.242184    0.760289          0.998500          1.000000       0.690856       0.818461      0
+       qwen3:4b       qwen3      4.00 math_bench_5       100    100       0.985500    0.726007  0.259493    0.723010          0.962000          1.000000       0.656049       0.792456      0
+     mistral:7b     mistral      7.00      trivial       100    100       0.999000    0.894000  0.105000    0.851800          0.997500          1.000000       0.870988       0.915000      0
+     mistral:7b     mistral      7.00 math_bench_2       100    100       0.967500    0.634000  0.333500    0.583752          0.950500          0.982500       0.593500       0.674000      0
+     mistral:7b     mistral      7.00 math_bench_4       100    100       0.959000    0.637500  0.321500    0.592309          0.946000          0.970500       0.599500       0.673000      0
+     mistral:7b     mistral      7.00 math_bench_5       100    100       0.931000    0.598000  0.333000    0.570087          0.903000          0.955500       0.558500       0.634500      0
+     qwen2.5:7b     qwen2.5      7.00      trivial       100    100       1.000000    0.986000  0.014000    0.989000          1.000000          1.000000       0.977500       0.992500      0
+     qwen2.5:7b     qwen2.5      7.00 math_bench_2       100    100       0.995500    0.801500  0.194000    0.770500          0.986500          1.000000       0.750000       0.852500      0
+     qwen2.5:7b     qwen2.5      7.00 math_bench_4       100    100       0.998000    0.793500  0.204500    0.779500          0.994500          1.000000       0.745500       0.839500      0
+     qwen2.5:7b     qwen2.5      7.00 math_bench_5       100    100       0.993500    0.787000  0.206500    0.794000          0.984500          1.000000       0.738500       0.832000      0
+ ministral-3:8b ministral-3      8.00      trivial       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+ ministral-3:8b ministral-3      8.00 math_bench_2       100    100       1.000000    0.997500  0.002500    0.967500          1.000000          1.000000       0.994500       0.999500      0
+ ministral-3:8b ministral-3      8.00 math_bench_4       100    100       1.000000    0.998000  0.002000    0.957000          1.000000          1.000000       0.995500       1.000000      0
+ ministral-3:8b ministral-3      8.00 math_bench_5       100    100       0.999500    0.995000  0.004500    0.944123          0.998500          1.000000       0.989500       0.999000      0
+     gemma3:12b      gemma3     12.00      trivial       100    100       1.000000    0.999500  0.000500    0.999500          1.000000          1.000000       0.998500       1.000000      0
+     gemma3:12b      gemma3     12.00 math_bench_2       100    100       1.000000    0.985500  0.014500    0.993500          1.000000          1.000000       0.980000       0.991000      0
+     gemma3:12b      gemma3     12.00 math_bench_4       100    100       1.000000    0.991000  0.009000    0.994500          1.000000          1.000000       0.986500       0.995000      0
+     gemma3:12b      gemma3     12.00 math_bench_5       100    100       1.000000    0.974000  0.026000    0.958500          1.000000          1.000000       0.964000       0.983000      0
+ministral-3:14b ministral-3     14.00      trivial       100    100       1.000000    1.000000  0.000000    0.999500          1.000000          1.000000       1.000000       1.000000      0
+ministral-3:14b ministral-3     14.00 math_bench_2       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+ministral-3:14b ministral-3     14.00 math_bench_4       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+ministral-3:14b ministral-3     14.00 math_bench_5       100    100       1.000000    0.999000  0.001000    1.000000          1.000000          1.000000       0.997500       1.000000      0
+    qwen2.5:14b     qwen2.5     14.00      trivial       100    100       1.000000    0.994000  0.006000    0.991500          1.000000          1.000000       0.988500       0.998500      0
+    qwen2.5:14b     qwen2.5     14.00 math_bench_2       100    100       1.000000    0.999500  0.000500    0.993500          1.000000          1.000000       0.998500       1.000000      0
+    qwen2.5:14b     qwen2.5     14.00 math_bench_4       100    100       1.000000    0.997000  0.003000    0.992000          1.000000          1.000000       0.994000       0.999500      0
+    qwen2.5:14b     qwen2.5     14.00 math_bench_5       100    100       1.000000    0.996500  0.003500    0.991500          1.000000          1.000000       0.993500       0.999000      0
+     gemma3:27b      gemma3     27.00      trivial       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+     gemma3:27b      gemma3     27.00 math_bench_2       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+     gemma3:27b      gemma3     27.00 math_bench_4       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+     gemma3:27b      gemma3     27.00 math_bench_5       100    100       1.000000    0.998500  0.001500    0.995500          1.000000          1.000000       0.996500       1.000000      0
+    qwen2.5:32b     qwen2.5     32.00      trivial       100    100       1.000000    1.000000  0.000000    0.999500          1.000000          1.000000       1.000000       1.000000      0
+    qwen2.5:32b     qwen2.5     32.00 math_bench_2       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+    qwen2.5:32b     qwen2.5     32.00 math_bench_4       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+    qwen2.5:32b     qwen2.5     32.00 math_bench_5       100    100       1.000000    1.000000  0.000000    1.000000          1.000000          1.000000       1.000000       1.000000      0
+
+figures written to LLM_Blink/results/  (16 models)

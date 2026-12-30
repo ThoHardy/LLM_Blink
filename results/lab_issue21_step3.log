@@ -15,3 +15,6 @@ direct math_bench_4   '<think>\n\n</think>\n\n<Final_Answers>\n- Task UMBRELLA: 
 native-think QC LLM_Blink/results/smoke_qwen3_4b.samples.jsonl: 12 draws, 0 with non-empty <think>, 0 without the scaffold opener
 [12-29 19:55:48] smoke check passed (no non-empty <think>; CoT opens with <Thinking>, Direct with <Final_Answers>)
 [12-29 19:55:48] === qwen3:4b-q4_K_M -> qwen3_4b start ===
+native-think QC LLM_Blink/results/scale_qwen3_4b.samples.jsonl.gz: 16800 draws, 0 with non-empty <think>, 5 without the scaffold opener
+[12-30 00:40:54] === qwen3_4b done ===
+[12-30 00:40:54] === qwen3:30b-a3b-q4_K_M -> qwen3_30b-a3b start ===

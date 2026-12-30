@@ -94,3 +94,96 @@ check: NLL per token 0.265 vs the model's own entropy 0.157 (close = the saved t
 -> LLM_Blink/results/jlens_gemma3_4b_outcome.png
 -> LLM_Blink/results/jlens_gemma3_4b_state.png
 [12-29 21:49:42] === gemma3_4b done ===
+[12-30 00:33:43] === qwen2.5_7b: weights complete, smoke ===
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9202.44it/s]
+[1/2] math_bench_2 seed 6149: 8 draws
+[2/2] math_bench_4 seed 37149: 8 draws
+-> LLM_Blink/results/jlens_smoke_qwen2.5_7b.csv
+check: NLL per token 0.328 vs the model's own entropy 0.253 (close = the saved transcripts look like this model's own samples at T = 1)
+-> LLM_Blink/results/jlens_smoke_qwen2.5_7b_absolute.png
+-> LLM_Blink/results/jlens_smoke_qwen2.5_7b_relative.png
+-> LLM_Blink/results/jlens_smoke_qwen2.5_7b_outcome.png
+-> LLM_Blink/results/jlens_smoke_qwen2.5_7b_state.png
+[12-30 00:34:04] qwen2.5_7b smoke: -> LLM_Blink/results/jlens_smoke_qwen2.5_7b_state.png
+[12-30 00:34:04] === qwen2.5_7b: full pilot ===
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 49620.28it/s]
+[1/72] math_bench_2 seed 30149: 10 draws
+[2/72] math_bench_4 seed 37149: 10 draws
+[3/72] math_bench_2 seed 6149: 9 draws
+[4/72] math_bench_2 seed 67149: 9 draws
+[5/72] math_bench_5 seed 16149: 9 draws
+[6/72] math_bench_2 seed 27149: 8 draws
+[7/72] math_bench_2 seed 96149: 8 draws
+[8/72] math_bench_4 seed 80149: 8 draws
+[9/72] math_bench_5 seed 96149: 8 draws
+[10/72] math_bench_2 seed 16149: 7 draws
+[11/72] math_bench_5 seed 12149: 7 draws
+[12/72] math_bench_5 seed 67149: 6 draws
+[13/72] math_bench_2 seed 14149: 9 draws
+[14/72] math_bench_2 seed 85149: 9 draws
+[15/72] math_bench_2 seed 87149: 9 draws
+[16/72] math_bench_4 seed 29149: 9 draws
+[17/72] math_bench_4 seed 87149: 9 draws
+[18/72] math_bench_5 seed 39149: 9 draws
+[19/72] math_bench_5 seed 87149: 9 draws
+[20/72] math_bench_2 seed 5149: 8 draws
+[21/72] math_bench_2 seed 8149: 8 draws
+[22/72] math_bench_2 seed 55149: 8 draws
+[23/72] math_bench_2 seed 66149: 8 draws
+[24/72] math_bench_2 seed 92149: 8 draws
+[25/72] math_bench_2 seed 95149: 8 draws
+[26/72] math_bench_4 seed 1149: 8 draws
+[27/72] math_bench_4 seed 5149: 8 draws
+[28/72] math_bench_4 seed 14149: 8 draws
+[29/72] math_bench_4 seed 60149: 8 draws
+[30/72] math_bench_4 seed 62149: 8 draws
+[31/72] math_bench_4 seed 91149: 8 draws
+[32/72] math_bench_4 seed 92149: 8 draws
+[33/72] math_bench_5 seed 1149: 8 draws
+[34/72] math_bench_5 seed 18149: 8 draws
+[35/72] math_bench_5 seed 20149: 8 draws
+[36/72] math_bench_5 seed 62149: 8 draws
+[37/72] math_bench_5 seed 77149: 8 draws
+[38/72] math_bench_5 seed 91149: 8 draws
+[39/72] math_bench_2 seed 7149: 7 draws
+[40/72] math_bench_2 seed 25149: 7 draws
+[41/72] math_bench_2 seed 28149: 7 draws
+[42/72] math_bench_2 seed 35149: 7 draws
+[43/72] math_bench_2 seed 47149: 7 draws
+[44/72] math_bench_2 seed 56149: 7 draws
+[45/72] math_bench_2 seed 80149: 7 draws
+[46/72] math_bench_2 seed 94149: 7 draws
+[47/72] math_bench_4 seed 19149: 7 draws
+[48/72] math_bench_4 seed 41149: 7 draws
+[49/72] math_bench_4 seed 46149: 7 draws
+[50/72] math_bench_4 seed 47149: 7 draws
+[51/72] math_bench_4 seed 53149: 7 draws
+[52/72] math_bench_4 seed 56149: 7 draws
+[53/72] math_bench_4 seed 66149: 7 draws
+[54/72] math_bench_4 seed 76149: 7 draws
+[55/72] math_bench_5 seed 7149: 7 draws
+[56/72] math_bench_5 seed 14149: 7 draws
+[57/72] math_bench_5 seed 27149: 7 draws
+[58/72] math_bench_5 seed 28149: 7 draws
+[59/72] math_bench_5 seed 30149: 7 draws
+[60/72] math_bench_5 seed 35149: 7 draws
+[61/72] math_bench_5 seed 41149: 7 draws
+[62/72] math_bench_5 seed 49149: 7 draws
+[63/72] math_bench_5 seed 59149: 7 draws
+[64/72] math_bench_5 seed 71149: 7 draws
+[65/72] math_bench_2 seed 1149: 6 draws
+[66/72] math_bench_2 seed 2149: 6 draws
+[67/72] math_bench_2 seed 10149: 6 draws
+[68/72] math_bench_2 seed 11149: 6 draws
+[69/72] math_bench_2 seed 50149: 6 draws
+[70/72] math_bench_4 seed 6149: 6 draws
+[71/72] math_bench_4 seed 10149: 6 draws
+[72/72] math_bench_4 seed 11149: 6 draws
+-> /home/connect02/__projects__/LLM_Blink/results/jlens_qwen2.5_7b.csv
+check: NLL per token 0.357 vs the model's own entropy 0.270 (close = the saved transcripts look like this model's own samples at T = 1)
+-> LLM_Blink/results/jlens_qwen2.5_7b_absolute.png
+-> LLM_Blink/results/jlens_qwen2.5_7b_relative.png
+-> LLM_Blink/results/jlens_qwen2.5_7b_outcome.png
+-> LLM_Blink/results/jlens_qwen2.5_7b_state.png
+[12-30 00:40:59] === qwen2.5_7b done ===
+[12-30 00:40:59] === ALL DONE ===
