@@ -56,3 +56,10 @@ copied back). Open with `open -a Firefox docs/lab_night.html`.
 - 02:05 CET: page v1 (tabs 1-4 filled, tab 5 pending) committed; qwen3_4b at ~30 s/stimulus (800 cells, ~6.5 h); own wording `twopass` FAIL, `skipcopy` running; J-lens job 48 waiting for weights.
 - 02:40 CET: page fixed after a cold-reader review; own wordings all FAIL; comment posted on #21; qwen3_4b at 29/400.
 - 03:55 CET: J-lens gemma3_4b done (smoke + full, 72 stimuli/599 draws); answers in page tab 5; comment posted on #25 (logit values corrected in an edit to layers 13-19 as on the page). qwen2.5_7b waiting for weights (~07:00). qwen3_4b ~60/800 cells.
+- 06:45 CET: J-lens qwen2.5_7b done; comment posted on #25 (Q1: "Lastly" before the count line ~20x stronger when the
+  passphrase was skipped, paired p < 0.001; confounded with "end of stream not reached" since the passphrase is last).
+  qwen3_4b Campaign A done (relative blink 0.174, 0 non-empty <think> over 16,800 draws); qwen3_30b-a3b started.
+- 06:50 CET: **autonomous exploration** (Claude's choice, job 49, `lab_explore_rank3.sh` + `lab_jlens_rank.py`):
+  qwen2.5:7b transcripts with the passphrase 3rd of 5 (24 seeds x math_bench_2/4/5, K = 8, second Ollama server
+  :11436), then J-lens re-read. Chosen over (a) re-reading Gemma rank1 transcripts (passphrase handled first in
+  ~99 % of draws, so almost no skipped cases) and (b) more draws of the same design (would not remove the confound).
