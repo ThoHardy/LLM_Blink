@@ -139,31 +139,60 @@ def qwen():
 
 # ------------------------------------------------------------------ J-lens
 def jlens():
+    """The three questions of issue #25, per model, from results/jlens_<slug>.csv."""
     out = {}
-    for p in glob.glob(f"{R}/jlens_*.csv"):
+    rng = np.random.default_rng(0)
+    def perm_p(dd, n=20000):
+        dd = np.asarray(dd, float); s = rng.choice([-1, 1], (n, len(dd)))
+        return float(((np.abs((s * dd).mean(1)) >= abs(dd.mean())).sum() + 1) / (n + 1))
+    for p in sorted(glob.glob(f"{R}/jlens_*.csv")):
         if p.endswith("_qc.csv") or "smoke" in p:
             continue
         slug = re.match(r".*/jlens_(.+)\.csv", p).group(1)
-        d = pd.read_csv(p)
-        q = pd.read_csv(p.replace(".csv", "_qc.csv"))
-        # per stimulus median over draws, then median and quartiles over stimuli
-        g = d.groupby(["lens", "position", "layer", "t1_load", "seed"]).agg(
-            rt=("rank_target", "median"), ra=("rank_absent", "median"), rl=("rank_last", "median"),
-            rs=("rank_stop", "median")).reset_index()
-        curves = {}
-        for (lens, pos), h in g.groupby(["lens", "position"]):
-            curves[f"{lens}|{pos}"] = {k: [[int(l), *[f3(np.log10(x)) for x in v.quantile([.25, .5, .75])]]
-                                           for l, v in h.groupby("layer")[k]] for k in ("rt", "ra", "rl", "rs")}
-        n_stim = int(d[["t1_load", "seed"]].drop_duplicates().shape[0])
-        # outcome split at the end of the CoT (target absent from the CoT): reported vs omitted in the answer
-        e = d[(d.position == "cot_end")]
-        split = {}
-        for (lens, fa), h in e.groupby(["lens", "in_fa"]):
-            m = h.groupby(["layer", "t1_load", "seed"]).rank_target.median().reset_index()
-            split[f"{lens}|{'reported' if fa else 'omitted'}"] = [[int(l), f3(np.log10(v.median())), int(len(v))]
-                                                                   for l, v in m.groupby("layer").rank_target]
-        out[slug] = dict(n_stimuli=n_stim, n_draws=int(q.shape[0]), nll=f3(q.nll.mean()), entropy=f3(q.entropy.mean()),
-                         layers=sorted(int(x) for x in d.layer.unique()), curves=curves, split=split)
+        d = pd.read_csv(p); q = pd.read_csv(p.replace(".csv", "_qc.csv"))
+        L = sorted(d.layer.unique()); mid = (L[len(L) * 4 // 10], L[len(L) * 6 // 10])   # middle fifth of the layers
+        stim = lambda x, col: x.groupby(["t1_load", "seed", "draw"])[col].median().groupby(level=[0, 1]).median()
+        # Q1: "Lastly / finally / final" at middle layers, per position (line starts vs block start vs mid-line)
+        lastly = {}
+        for lens in ("jlens", "logit"):
+            x = d[(d.lens == lens) & d.layer.between(*mid)]
+            rows = {}
+            for name, sel in [("cot_start", x.position == "cot_start"), ("cot_line", x.position == "cot_line"),
+                              ("cot_count", x.position == "cot_count"),
+                              ("cot_end_nocount", (x.position == "cot_end") & ~x.after_count),
+                              ("cot_end_aftercount", (x.position == "cot_end") & x.after_count),
+                              ("cot_name", x.position == "cot_name")]:
+                v = stim(x[sel], "rank_last")
+                if len(v):
+                    rows[name] = dict(n=int(len(v)), med=f3(v.median()), q1=f3(v.quantile(.25)), q3=f3(v.quantile(.75)))
+            c = x[x.position == "cot_count"]
+            a, b = stim(c[~c.in_cot], "rank_last"), stim(c[c.in_cot], "rank_last")
+            both = a.index.intersection(b.index)
+            dd = np.log10(a.loc[both]) - np.log10(b.loc[both])
+            rows["count_split"] = dict(n_absent=int(len(a)), med_absent=f3(a.median()), n_present=int(len(b)),
+                                       med_present=f3(b.median()), n_paired=int(len(both)),
+                                       d_log10=f3(dd.mean()) if len(dd) else None, p=f3(perm_p(dd)) if len(dd) > 2 else None)
+            lastly[lens] = rows
+        # Q2: end of the CoT, target never mentioned: rank of the target's name, later reported vs omitted (paired within stimulus)
+        e = d[d.position == "cot_end"]; q2 = {}
+        for lens in ("jlens", "logit"):
+            w = e[e.lens == lens].groupby(["t1_load", "seed", "in_fa", "layer"]).rank_target.median().reset_index()
+            w["lr"] = np.log10(w.rank_target)
+            pv = w.pivot_table(index=["t1_load", "seed", "layer"], columns="in_fa", values="lr").dropna()
+            if True in pv and False in pv:
+                dd = (pv[True] - pv[False]).groupby(level=[0, 1]).mean()
+                ab = e[e.lens == lens].groupby(["t1_load", "seed"]).rank_absent.median()
+                q2[lens] = dict(n_paired=int(len(dd)), d_log10=f3(dd.mean()), sd=f3(dd.std()), p=f3(perm_p(dd)))
+        # Q3: positive control (right after "Task"): first layer where the median target rank is <= 10, and 1
+        q3 = {}
+        for pos in ("cot_name", "fa_name"):
+            for lens in ("jlens", "logit"):
+                m = d[(d.position == pos) & (d.lens == lens)].groupby(["layer", "t1_load", "seed"]).rank_target.median().groupby("layer").median()
+                q3[f"{pos}|{lens}"] = dict(top10=int(m[m <= 10].index.min()) if (m <= 10).any() else None,
+                                           top1=int(m[m <= 1].index.min()) if (m <= 1).any() else None)
+        out[slug] = dict(n_stimuli=int(d[["t1_load", "seed"]].drop_duplicates().shape[0]), n_draws=int(q.shape[0]),
+                         nll=f3(q.nll.mean()), entropy=f3(q.entropy.mean()), n_layers=len(L), mid=[int(mid[0]), int(mid[1])],
+                         lastly=lastly, q2=q2, q3=q3)
     return out
 
 OUT.update(drift=drift(), order=order(), cue=cue(), step1=step1(), qwen=qwen(), jlens=jlens())
@@ -180,4 +209,6 @@ for c in OUT["cue"]["cues"]:
 for s, rows in OUT["qwen"]["lab"].items():
     print("qwen3", s, None if rows is None else [(r["load"], r["n_cot"], r["rel"]) for r in rows])
 for s, j in OUT["jlens"].items():
-    print("jlens", s, j["n_stimuli"], j["n_draws"], "nll", j["nll"], "entropy", j["entropy"])
+    print("jlens", s, j["n_stimuli"], j["n_draws"], "nll", j["nll"], "entropy", j["entropy"], "mid", j["mid"])
+    print("  Q1", json.dumps(j["lastly"]["jlens"]))
+    print("  Q2", j["q2"]); print("  Q3", j["q3"])

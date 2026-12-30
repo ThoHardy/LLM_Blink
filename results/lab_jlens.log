@@ -1,0 +1,96 @@
+[12-29 21:40:25] === gemma3_4b: weights complete, smoke ===
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 18564.08it/s]
+[1/2] math_bench_4 seed 61149: 8 draws
+[2/2] math_bench_2 seed 15149: 7 draws
+-> LLM_Blink/results/jlens_smoke_gemma3_4b.csv
+check: NLL per token 0.292 vs the model's own entropy 0.181 (close = the saved transcripts look like this model's own samples at T = 1)
+-> LLM_Blink/results/jlens_smoke_gemma3_4b_absolute.png
+-> LLM_Blink/results/jlens_smoke_gemma3_4b_relative.png
+-> LLM_Blink/results/jlens_smoke_gemma3_4b_outcome.png
+-> LLM_Blink/results/jlens_smoke_gemma3_4b_state.png
+[12-29 21:40:48] gemma3_4b smoke: -> LLM_Blink/results/jlens_smoke_gemma3_4b_state.png
+[12-29 21:40:48] === gemma3_4b: full pilot ===
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 28975.57it/s]
+[1/72] math_bench_4 seed 61149: 12 draws
+[2/72] math_bench_4 seed 36149: 10 draws
+[3/72] math_bench_4 seed 40149: 10 draws
+[W1229 21:41:25.542252235 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2430599168 bytes (free: 92536832, total: 51010207744).
+[4/72] math_bench_2 seed 15149: 9 draws
+[W1229 21:41:31.583028687 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2831155200 bytes (free: 1294204928, total: 51010207744).
+[5/72] math_bench_4 seed 27149: 9 draws
+[6/72] math_bench_5 seed 21149: 9 draws
+[7/72] math_bench_2 seed 26149: 8 draws
+[8/72] math_bench_4 seed 15149: 8 draws
+[9/72] math_bench_4 seed 43149: 8 draws
+[10/72] math_bench_5 seed 82149: 8 draws
+[11/72] math_bench_4 seed 74149: 7 draws
+[12/72] math_bench_4 seed 66149: 6 draws
+[13/72] math_bench_4 seed 68149: 6 draws
+[14/72] math_bench_2 seed 12149: 9 draws
+[15/72] math_bench_2 seed 56149: 9 draws
+[16/72] math_bench_2 seed 60149: 9 draws
+[17/72] math_bench_2 seed 61149: 9 draws
+[18/72] math_bench_2 seed 70149: 9 draws
+[19/72] math_bench_2 seed 94149: 9 draws
+[20/72] math_bench_4 seed 2149: 9 draws
+[21/72] math_bench_4 seed 7149: 9 draws
+[22/72] math_bench_4 seed 9149: 9 draws
+[23/72] math_bench_4 seed 17149: 9 draws
+[24/72] math_bench_4 seed 32149: 9 draws
+[25/72] math_bench_4 seed 51149: 9 draws
+[26/72] math_bench_4 seed 52149: 9 draws
+[27/72] math_bench_4 seed 80149: 9 draws
+[28/72] math_bench_4 seed 88149: 9 draws
+[29/72] math_bench_5 seed 13149: 9 draws
+[30/72] math_bench_5 seed 15149: 9 draws
+[31/72] math_bench_5 seed 17149: 9 draws
+[32/72] math_bench_5 seed 26149: 9 draws
+[33/72] math_bench_5 seed 34149: 9 draws
+[34/72] math_bench_5 seed 59149: 9 draws
+[35/72] math_bench_5 seed 77149: 9 draws
+[36/72] math_bench_5 seed 80149: 9 draws
+[37/72] math_bench_5 seed 89149: 9 draws
+[38/72] math_bench_5 seed 94149: 9 draws
+[39/72] math_bench_5 seed 96149: 9 draws
+[40/72] math_bench_2 seed 3149: 8 draws
+[41/72] math_bench_2 seed 7149: 8 draws
+[42/72] math_bench_2 seed 11149: 8 draws
+[43/72] math_bench_2 seed 48149: 8 draws
+[44/72] math_bench_2 seed 75149: 8 draws
+[45/72] math_bench_2 seed 93149: 8 draws
+[46/72] math_bench_4 seed 10149: 8 draws
+[47/72] math_bench_4 seed 11149: 8 draws
+[W1229 21:46:53.884062108 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2564816896 bytes (free: 2279866368, total: 51010207744).
+[48/72] math_bench_4 seed 13149: 8 draws
+[49/72] math_bench_4 seed 20149: 8 draws
+[50/72] math_bench_4 seed 41149: 8 draws
+[51/72] math_bench_4 seed 53149: 8 draws
+[52/72] math_bench_4 seed 63149: 8 draws
+[53/72] math_bench_4 seed 65149: 8 draws
+[54/72] math_bench_4 seed 73149: 8 draws
+[55/72] math_bench_4 seed 93149: 8 draws
+[56/72] math_bench_5 seed 19149: 8 draws
+[57/72] math_bench_5 seed 31149: 8 draws
+[58/72] math_bench_5 seed 41149: 8 draws
+[59/72] math_bench_5 seed 49149: 8 draws
+[60/72] math_bench_5 seed 69149: 8 draws
+[W1229 21:48:22.281804177 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2929721344 bytes (free: 776208384, total: 51010207744).
+[61/72] math_bench_5 seed 72149: 8 draws
+[62/72] math_bench_5 seed 75149: 8 draws
+[63/72] math_bench_5 seed 76149: 8 draws
+[64/72] math_bench_2 seed 13149: 7 draws
+[65/72] math_bench_2 seed 17149: 7 draws
+[66/72] math_bench_2 seed 32149: 7 draws
+[67/72] math_bench_2 seed 34149: 7 draws
+[68/72] math_bench_2 seed 47149: 7 draws
+[69/72] math_bench_2 seed 49149: 7 draws
+[70/72] math_bench_2 seed 53149: 7 draws
+[71/72] math_bench_2 seed 55149: 7 draws
+[72/72] math_bench_2 seed 72149: 7 draws
+-> /home/connect02/__projects__/LLM_Blink/results/jlens_gemma3_4b.csv
+check: NLL per token 0.265 vs the model's own entropy 0.157 (close = the saved transcripts look like this model's own samples at T = 1)
+-> LLM_Blink/results/jlens_gemma3_4b_absolute.png
+-> LLM_Blink/results/jlens_gemma3_4b_relative.png
+-> LLM_Blink/results/jlens_gemma3_4b_outcome.png
+-> LLM_Blink/results/jlens_gemma3_4b_state.png
+[12-29 21:49:42] === gemma3_4b done ===
