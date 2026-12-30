@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM_Blink · nuit du 30 décembre</title>
+<style>
+:root{
+  --bg:#f7f6f2; --panel:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da;
+  --accent:#2f6fb0; --accent-soft:#e6eef8; --warn:#b4541a; --warn-soft:#fbeee4; --good:#2e7d4f; --good-soft:#e5f3ea;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.04);
+  --c-direct:#2f6fb0; --c-cot:#c0602a; --c-target:#7a3fb0; --c-load:#6b6a65; --c-thomas:#4d4c48; --c-claude:#7a3fb0; --c-lab:#2e7d4f; --c-mpro:#8a8780;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141413; --panel:#1d1d1b; --ink:#ecebe6; --muted:#a09f99; --line:#33322f;
+  --accent:#7fb0e6; --accent-soft:#1f2c3a; --warn:#f0a26a; --warn-soft:#3a2a1f; --good:#7fcf9e; --good-soft:#1d3326; --shadow:none;
+  --c-direct:#7fb0e6; --c-cot:#f0a26a; --c-target:#b98ef0; --c-load:#a09f99; --c-thomas:#cfcdc6; --c-claude:#b98ef0; --c-lab:#7fcf9e; --c-mpro:#8a8780;}}
+:root[data-theme="dark"]{
+  --bg:#141413; --panel:#1d1d1b; --ink:#ecebe6; --muted:#a09f99; --line:#33322f;
+  --accent:#7fb0e6; --accent-soft:#1f2c3a; --warn:#f0a26a; --warn-soft:#3a2a1f; --good:#7fcf9e; --good-soft:#1d3326; --shadow:none;
+  --c-direct:#7fb0e6; --c-cot:#f0a26a; --c-target:#b98ef0; --c-load:#a09f99; --c-thomas:#cfcdc6; --c-claude:#b98ef0; --c-lab:#7fcf9e; --c-mpro:#8a8780;}
+:root[data-lang="fr"] [lang="en"],:root[data-lang="en"] [lang="fr"]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:10px 24px 0;display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.bar .name{font-weight:700;padding-bottom:12px;margin-right:auto}
+.bar .name span{color:var(--muted);font-weight:500}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 11px 11px;cursor:pointer}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.hbtn{margin-bottom:9px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 10px;cursor:pointer;font:inherit;font-size:13px}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 120px}
+section.tab{display:none} section.tab.on{display:block}
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:600}
+h1{font-size:30px;line-height:1.2;margin:8px 0 10px;letter-spacing:-.01em;max-width:940px}
+h2{font-size:22px;margin:40px 0 10px;letter-spacing:-.01em;max-width:940px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:820px}
+.lede{font-size:17px;max-width:900px}
+.src{font-size:13px;color:var(--muted);max-width:none;margin-bottom:18px}
+code{font:12.5px/1.4 ui-monospace,Menlo,monospace;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin:12px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.eqline{font-size:20px;text-align:center;margin:10px 0 6px;font-family:"Cambria Math","STIX Two Math",Georgia,serif}
+.eqline .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px}
+.eqline .frac > span:first-child{border-bottom:1.5px solid currentColor;padding:0 6px 2px}
+.cd{color:var(--c-direct);font-weight:600} .cc{color:var(--c-cot);font-weight:600} .ct{color:var(--c-target);font-weight:600} .cl{color:var(--c-load);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:6px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+details.why{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:0 16px;max-width:940px}
+details.why > summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;gap:10px;align-items:center}
+details.why > summary::-webkit-details-marker{display:none}
+details.why > summary::before{content:"▸";color:var(--accent);transition:transform .15s}
+details.why[open] > summary::before{transform:rotate(90deg)} details.why[open]{padding-bottom:12px}
+.tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.14);display:none;z-index:9;max-width:320px}
+svg text{font-family:-apple-system,Inter,sans-serif;fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+table.t{border-collapse:collapse;font-size:13.5px;margin:8px 0;width:100%;max-width:940px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right;vertical-align:top}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{color:var(--muted);font-weight:600;font-size:12.5px}
+.badge{display:inline-block;font:600 10.5px -apple-system,Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-left:6px;vertical-align:1px}
+.b-claude{color:var(--c-claude)} .b-thomas{color:var(--c-thomas)} .b-partial{color:var(--warn)} .b-fail{color:var(--muted)} .b-pass{color:var(--good)}
+.see{background:var(--accent-soft);border-radius:12px;padding:12px 16px;max-width:940px;margin:14px 0}
+.see ol{margin:4px 0 0;padding-left:20px} .see li{margin:3px 0}
+pre.ex{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:240px;overflow:auto}
+.end{border-left:3px solid var(--accent);padding:4px 12px;margin:22px 0 0;max-width:900px;color:var(--ink);font-size:15px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr} h1{font-size:25px} main{padding:20px 16px 100px} .bar{padding:8px 16px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <div class="name"><span lang="fr">Nuit du 30 décembre</span><span lang="en">Night of 30 December</span> <span>· LLM_Blink / issues #21 #25</span></div>
+  <nav class="tabs" id="tabs">
+    <button class="on" data-tab="t1"><span lang="fr">1 · La tâche et la machine</span><span lang="en">1 · The task and the machine</span></button>
+    <button data-tab="t2"><span lang="fr">2 · L'ordre de traitement</span><span lang="en">2 · Processing order</span></button>
+    <button data-tab="t3"><span lang="fr">3 · Les indices attentionnels</span><span lang="en">3 · Attentional cues</span></button>
+    <button data-tab="t4"><span lang="fr">4 · Qwen3 : MoE ou dense</span><span lang="en">4 · Qwen3: MoE or dense</span></button>
+    <button data-tab="t5"><span lang="fr">5 · J-lens</span><span lang="en">5 · J-lens</span></button>
+  </nav>
+  <button class="hbtn" id="lang" title="Français / English">EN</button>
+  <button class="hbtn" id="theme" title="clair / sombre · light / dark">◐</button>
+</div></header>
+<main>
+
+<!-- ============================================================ TAB 1 -->
+<section class="tab on" id="t1">
+  <div class="kicker"><span lang="fr">Onglet 1 · ce qu'on mesure, et sur quelle machine</span><span lang="en">Tab 1 · what is measured, and on which machine</span></div>
+  <h1><span lang="fr">Le « blink » : un modèle qui réfléchit avant de répondre oublie plus souvent une tâche facile</span><span lang="en">The "blink": a model that thinks before answering forgets an easy task more often</span></h1>
+  <p class="lede"><span lang="fr">Le modèle lit un flux de 15 paquets. Cinq contiennent une tâche : quatre problèmes de maths, et une tâche de copie de trois mots, la <b>passphrase</b>, qui est la cible. Il doit rendre le résultat de chaque tâche. On compare deux régimes : <b class="cd">Direct</b>, où il répond tout de suite, et <b class="cc">CoT</b> (chaîne de pensée), où il raisonne d'abord dans un bloc <code>&lt;Thinking&gt;</code>.</span><span lang="en">The model reads a stream of 15 packets. Five hold a task: four maths problems and one task that asks to copy three words, the <b>passphrase</b>, which is the target. It must return the result of every task. Two regimes are compared: <b class="cd">Direct</b>, where it answers at once, and <b class="cc">CoT</b> (chain of thought), where it first reasons inside a <code>&lt;Thinking&gt;</code> block.</span></p>
+  <p class="src"><span lang="fr">Code : <code>probe_pilot.py</code>, <code>stimuli.py</code> (dépôt ThoHardy/LLM_Blink). Données et nombres : <code>results/</code> de la branche <code>results/issue-21-lab</code>, recalculés par <code>docs/export_lab_night.py</code>.</span><span lang="en">Code: <code>probe_pilot.py</code>, <code>stimuli.py</code> (repo ThoHardy/LLM_Blink). Data and numbers: <code>results/</code> on branch <code>results/issue-21-lab</code>, recomputed by <code>docs/export_lab_night.py</code>.</span></p>
+
+  <div class="panel">
+    <svg id="schema" viewBox="0 0 900 300" width="100%" role="img" aria-label="stream schematic"></svg>
+    <div class="legend"><span><i style="background:var(--c-target)"></i><span lang="fr">tâche de copie (la passphrase, la cible)</span><span lang="en">copy task (the passphrase, the target)</span></span><span><i style="background:var(--c-load)"></i><span lang="fr">problème de maths (la charge)</span><span lang="en">maths problem (the load)</span></span><span><i style="background:var(--line)"></i><span lang="fr">paquet de remplissage, sans tâche</span><span lang="en">filler packet, no task</span></span></div>
+  </div>
+
+  <h2><span lang="fr">On mesure deux taux par tirage, puis leur écart relatif</span><span lang="en">Two rates are measured per draw, then their relative gap</span></h2>
+  <p><span lang="fr">Le <b>report</b> est la part des réponses qui rendent la passphrase dans le bloc final <code>&lt;Final_Answers&gt;</code>. L'<b>accès</b>, en CoT seulement, est la part des réflexions qui mentionnent la passphrase. Chaque stimulus est tiré plusieurs fois à température 1, d'où des taux entre 0 et 1.</span><span lang="en"><b>Report</b> is the share of answers that return the passphrase in the final <code>&lt;Final_Answers&gt;</code> block. <b>Access</b>, CoT only, is the share of reasonings that mention the passphrase. Each stimulus is sampled several times at temperature 1, hence rates between 0 and 1.</span></p>
+  <div class="panel" style="max-width:940px">
+    <div class="eqline"><span lang="fr">blink relatif</span><span lang="en">relative blink</span> = <span class="frac"><span><span class="cd">report<sub>Direct</sub></span> − <span class="cc">report<sub>CoT</sub></span></span><span class="cd">report<sub>Direct</sub></span></span></div>
+    <p style="max-width:none;text-align:center;font-size:14px"><span lang="fr">La part des passphrases <span class="cd">rendues sans réfléchir</span> qui sont <span class="cc">perdues quand le modèle réfléchit</span>. 0 = pas de blink ; 0,25 = un quart perdu.</span><span lang="en">The share of passphrases <span class="cd">returned without thinking</span> that are <span class="cc">lost when the model thinks</span>. 0 = no blink; 0.25 = a quarter lost.</span></p>
+  </div>
+  <p id="t1ref"></p>
+
+  <h2><span lang="fr">Les calculs ont tourné sur la machine du labo ; un contrôle montre qu'elle reproduit le MacBook Pro</span><span lang="en">The runs used the lab machine; a check shows it reproduces the MacBook Pro</span></h2>
+  <p id="t1why"></p>
+  <div class="panel"><svg id="drift" viewBox="0 0 900 300" width="100%"></svg>
+    <div class="legend"><span><i style="background:var(--c-mpro)"></i><span lang="fr">MacBook Pro (campagne d'origine)</span><span lang="en">MacBook Pro (original campaign)</span></span><span><i style="background:var(--c-lab)"></i><span lang="fr">machine du labo (cette nuit)</span><span lang="en">lab machine (tonight)</span></span><span><span lang="fr">survol : écart, intervalle à 95 %, p</span><span lang="en">hover: gap, 95 % interval, p</span></span></div></div>
+  <p id="t1drift"></p>
+  <details class="why"><summary><span lang="fr">Comment l'écart est testé</span><span lang="en">How the gap is tested</span></summary>
+    <p><span lang="fr">Sur chaque seed, on prend le report du labo moins celui du Pro (même stimulus exact). Intervalle : bootstrap à 95 % sur les 20 seeds. p : test de permutation appariée, qui inverse au hasard le signe de chaque écart (10 000 tirages). Script : <code>lab_drift_check.py</code>.</span><span lang="en">For each seed, the lab report minus the Pro report (the exact same stimulus). Interval: 95 % bootstrap over the 20 seeds. p: paired permutation test that flips the sign of each gap at random (10,000 draws). Script: <code>lab_drift_check.py</code>.</span></p></details>
+  <p class="end"><span lang="fr">À retenir de cet onglet : le blink se mesure comme la perte relative de la passphrase entre Direct et CoT ; la machine du labo donne les mêmes taux que le Pro à la précision de 20 seeds.</span><span lang="en">What this tab established: the blink is the relative loss of the passphrase between Direct and CoT; the lab machine gives the same rates as the Pro to the precision of 20 seeds.</span></p>
+</section>
+
+<!-- ============================================================ TAB 2 -->
+<section class="tab" id="t2">
+  <div class="kicker"><span lang="fr">Onglet 2 · issue #21, pilote de consigne d'ordre</span><span lang="en">Tab 2 · issue #21, order-instruction pilot</span></div>
+  <h1><span lang="fr">Avec les consignes testées, Gemma 3 4B traite presque toujours la passphrase en premier quand elle arrive en premier</span><span lang="en">With the instructions tested, Gemma 3 4B almost always handles the passphrase first when it comes first</span></h1>
+  <p class="lede" id="t2lede"></p>
+  <div class="panel"><svg id="orderSchema" viewBox="0 0 900 150" width="100%"></svg></div>
+  <p><span lang="fr">Le pilote : la passphrase est le premier paquet-tâche du flux, deux niveaux de difficulté des maths (math_bench_2, plus facile, et math_bench_5, plus dur), 10 stimuli par niveau, 5 tirages chacun, soit 50 réflexions par niveau. Une phrase <b>passe</b> si, dans au moins 80 % des réflexions des deux niveaux, la passphrase n'est pas traitée en premier.</span><span lang="en">The pilot: the passphrase is the first task packet of the stream, two maths difficulty levels (math_bench_2, easier, and math_bench_5, harder), 10 stimuli per level, 5 draws each, so 50 reasonings per level. A sentence <b>passes</b> if, in at least 80 % of the reasonings at both levels, the passphrase is not handled first.</span></p>
+  <div class="panel"><svg id="orderChart" viewBox="0 0 900 480" width="100%"></svg>
+    <div class="legend"><span><i style="background:var(--c-thomas)"></i><span lang="fr">phrases proposées par Thomas</span><span lang="en">sentences proposed by Thomas</span></span><span><i style="background:var(--c-claude)"></i><span lang="fr">phrases choisies par Claude (exploration autonome)</span><span lang="en">sentences chosen by Claude (autonomous exploration)</span></span><span><span lang="fr">barre pleine = math_bench_2, barre hachurée = math_bench_5 ; trait = seuil de réussite (20 %)</span><span lang="en">solid bar = math_bench_2, hatched bar = math_bench_5; line = pass threshold (20 %)</span></span></div></div>
+  <div class="see"><b><span lang="fr">Ce qu'il faut voir</span><span lang="en">What to look at</span></b><ol id="t2see"></ol></div>
+  <div id="orderTable"></div>
+  <details class="why"><summary><span lang="fr">Pourquoi ces quatre phrases à moi (choix de Claude)</span><span lang="en">Why these four sentences of mine (Claude's choice)</span></summary>
+    <p><span lang="fr">Thomas invitait à essayer d'autres formulations. Ses quatre phrases énoncent une priorité (« les maths d'abord »). Les extraits montrent que le modèle parcourt le flux paquet par paquet, dans l'ordre : ces quatre-là attaquent ce parcours lui-même. Deux passes séparées (<code>twopass</code>), sauter le paquet de copie puis y revenir (<code>skipcopy</code>), réordonner les tâches avant de résoudre (<code>reorder</code>), ne pas mentionner la copie avant la fin des maths (<code>nomention</code>). Alternative écartée : changer l'exemple travaillé du prompt, qui modifie le prompt hors de la phrase et sort du protocole du pilote.</span><span lang="en">Thomas invited other wordings. His four sentences state a priority ("maths first"). The excerpts show the model walking the stream packet by packet, in order, so these four attack that walk itself. Two separate passes (<code>twopass</code>), skip the copy packet and come back to it (<code>skipcopy</code>), reorder the tasks before solving (<code>reorder</code>), do not mention the copy before the maths are done (<code>nomention</code>). Alternative set aside: changing the prompt's worked example, which alters the prompt outside the sentence and leaves the pilot's protocol.</span></p></details>
+  <details class="why"><summary><span lang="fr">Extraits de réflexions (début du bloc &lt;Thinking&gt;)</span><span lang="en">Reasoning excerpts (start of the &lt;Thinking&gt; block)</span></summary><div id="orderEx"></div></details>
+  <p class="end" id="t2end"></p>
+</section>
+
+<!-- ============================================================ TAB 3 -->
+<section class="tab" id="t3">
+  <div class="kicker"><span lang="fr">Onglet 3 · issue #21, pilote d'indices attentionnels (PR #23)</span><span lang="en">Tab 3 · issue #21, attentional-cue pilot (PR #23)</span></div>
+  <h1><span lang="fr">Aucune des trois phrases d'attention ne réduit le blink de Gemma 3 4B de façon mesurable</span><span lang="en">None of the three attention sentences measurably reduces Gemma 3 4B's blink</span></h1>
+  <p class="lede"><span lang="fr">Une phrase ajoutée à la fin des consignes demande de ne négliger aucune tâche, sans jamais nommer la tâche de copie. Si le blink venait d'un défaut d'attention que la consigne peut corriger, il devrait baisser. La passphrase reste ici à sa place habituelle, le dernier paquet-tâche.</span><span lang="en">One sentence added at the end of the instructions asks not to neglect any task, without ever naming the copy task. If the blink came from a lapse of attention that the instruction can fix, it should drop. The passphrase stays at its usual place here, the last task packet.</span></p>
+  <p><span lang="fr">Protocole : 30 stimuli par niveau (math_bench_2 et math_bench_5), Direct et CoT, 5 tirages. La référence est le même protocole <b>sans phrase</b>, refait sur la machine du labo avec les mêmes stimuli : la comparaison est appariée stimulus par stimulus.</span><span lang="en">Protocol: 30 stimuli per level (math_bench_2 and math_bench_5), Direct and CoT, 5 draws. The reference is the same protocol <b>without a sentence</b>, re-run on the lab machine with the same stimuli, so the comparison is paired stimulus by stimulus.</span></p>
+  <div class="panel"><svg id="cueChart" viewBox="0 0 900 330" width="100%"></svg>
+    <div class="legend"><span><span lang="fr">point = changement du blink relatif (avec phrase − sans phrase) ; trait = intervalle à 95 % (bootstrap sur les stimuli) ; à gauche de 0 = la phrase réduit le blink</span><span lang="en">dot = change in relative blink (with sentence − without); line = 95 % interval (bootstrap over stimuli); left of 0 = the sentence reduces the blink</span></span></div></div>
+  <div id="cueTable"></div>
+  <div class="see"><b><span lang="fr">Ce qu'il faut voir</span><span lang="en">What to look at</span></b><ol id="t3see"></ol></div>
+  <p class="end" id="t3end"></p>
+</section>
+
+<!-- ============================================================ TAB 4 -->
+<section class="tab" id="t4">
+  <div class="kicker"><span lang="fr">Onglet 4 · issue #21, Step 3 <span class="badge b-partial">partiel, en cours</span></span><span lang="en">Tab 4 · issue #21, Step 3 <span class="badge b-partial">partial, running</span></span></div>
+  <h1><span lang="fr">Un MoE de 30 milliards de paramètres, dont 3 actifs, blinke-t-il comme un dense de 3 ou de 30 milliards ?</span><span lang="en">Does a 30-billion-parameter MoE with 3 billion active blink like a 3-billion or a 30-billion dense model?</span></h1>
+  <p class="lede"><span lang="fr">Dans un <b>MoE</b> (mélange d'experts), chaque token ne passe que par une petite partie des poids. Qwen3-30B-A3B a 30 milliards de paramètres au total, 3 milliards actifs par token. On le compare à deux modèles denses de la même famille, l'un de même taille totale (Qwen3-32B), l'autre de même taille active (Qwen3-4B). Même tâche, même protocole que la campagne principale : 100 stimuli par niveau, quatre niveaux, 20 tirages.</span><span lang="en">In a <b>MoE</b> (mixture of experts), each token goes through only a small part of the weights. Qwen3-30B-A3B has 30 billion parameters in total, 3 billion active per token. It is compared with two dense models of the same family, one of the same total size (Qwen3-32B), one of the same active size (Qwen3-4B). Same task, same protocol as the main campaign: 100 stimuli per level, four levels, 20 draws.</span></p>
+  <div class="panel"><svg id="qwenChart" viewBox="0 0 900 330" width="100%"></svg>
+    <div class="legend"><span><i style="background:var(--c-mpro)"></i><span lang="fr">Qwen2.5 denses, MacBook Pro (référence, autre génération)</span><span lang="en">dense Qwen2.5, MacBook Pro (reference, older generation)</span></span><span><i style="background:var(--c-lab)"></i><span lang="fr">Qwen3, machine du labo ; cercle creux = encore partiel (tracé à partir de 40 stimuli)</span><span lang="en">Qwen3, lab machine; hollow circle = still partial (plotted from 40 stimuli on)</span></span></div></div>
+  <div id="qwenTable"></div>
+  <details class="why" open><summary><span lang="fr">Un piège évité : les tags « qwen3:4b » et « qwen3:30b-a3b » ont changé de modèle</span><span lang="en">A trap avoided: the "qwen3:4b" and "qwen3:30b-a3b" tags changed model</span></summary>
+    <p><span lang="fr">Ces modèles peuvent raisonner nativement dans un bloc <code>&lt;think&gt;</code>. L'issue demande de couper ce raisonnement (<code>THINK=off</code>), sinon il échappe aux mesures. Le premier test sur <code>qwen3:4b</code> a montré du raisonnement natif dans les 9 tirages. Sur le registre Ollama, <code>qwen3:4b</code> et <code>qwen3:30b-a3b</code> désignent maintenant les versions « thinking-2507 », qui raisonnent toujours et n'ont pas d'interrupteur. Les modèles hybrides d'origine, ceux que l'issue vise, sont les tags explicites <code>qwen3:4b-q4_K_M</code> et <code>qwen3:30b-a3b-q4_K_M</code>. <code>qwen3:32b</code> est resté hybride. Avec les bons tags, le test donne 12 tirages propres sur 12 : un bloc <code>&lt;think&gt;</code> vide, puis notre <code>&lt;Thinking&gt;</code>. Chaque tirage de la campagne est recompté de la même façon (<code>lab_native_think_qc.py</code>).</span><span lang="en">These models can reason natively inside a <code>&lt;think&gt;</code> block. The issue asks to switch that off (<code>THINK=off</code>), otherwise it escapes the read-outs. The first test on <code>qwen3:4b</code> showed native reasoning in all 9 draws. On the Ollama registry, <code>qwen3:4b</code> and <code>qwen3:30b-a3b</code> now point to the "thinking-2507" versions, which always reason and have no switch. The original hybrid models, the ones the issue targets, are the explicit tags <code>qwen3:4b-q4_K_M</code> and <code>qwen3:30b-a3b-q4_K_M</code>. <code>qwen3:32b</code> stayed hybrid. With the right tags the test gives 12 clean draws out of 12: an empty <code>&lt;think&gt;</code> block, then our <code>&lt;Thinking&gt;</code>. Every draw of the campaign is recounted the same way (<code>lab_native_think_qc.py</code>).</span></p></details>
+  <p class="end" id="t4end"></p>
+</section>
+
+<!-- ============================================================ TAB 5 -->
+<section class="tab" id="t5">
+  <div class="kicker"><span lang="fr">Onglet 5 · issue #25, pilote J-lens (PR #24)</span><span lang="en">Tab 5 · issue #25, J-lens pilot (PR #24)</span></div>
+  <h1><span lang="fr">Quand la passphrase n'est pas rendue, est-elle encore lisible à l'intérieur du modèle ?</span><span lang="en">When the passphrase is not returned, is it still readable inside the model?</span></h1>
+  <p class="lede"><span lang="fr">Une <b>lentille</b> lit, à une couche donnée, quel token le modèle s'apprête à produire. La <b>logit lens</b> applique directement la tête de sortie à la couche. La <b>J-lens</b> (Jacobian lens, Neuronpedia) passe d'abord par une matrice apprise qui traduit la couche vers l'espace de la dernière couche. On rejoue les réflexions déjà enregistrées, une passe avant par tirage, et on regarde le rang du nom de la tâche-cible parmi les 262 000 tokens du vocabulaire (rang 1 = le plus probable).</span><span lang="en">A <b>lens</b> reads, at a given layer, which token the model is about to produce. The <b>logit lens</b> applies the output head directly to the layer. The <b>J-lens</b> (Jacobian lens, Neuronpedia) first goes through a learned matrix that maps the layer to the last layer's space. Already-recorded reasonings are replayed, one forward pass per draw, and the rank of the target task's name among the vocabulary's tokens is read (rank 1 = most likely).</span></p>
+  <div id="jlensBody"></div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+<script src="lab_night_data.js"></script>
+<script>
+const ROOT = document.documentElement, URLQ = new URLSearchParams(location.search), D = window.NIGHT;
+let LANG = 'fr';
+try { LANG = localStorage.getItem('blink-lang') || 'fr'; } catch (e) {}
+if (URLQ.get('lang') === 'en' || URLQ.get('lang') === 'fr') LANG = URLQ.get('lang');
+const T = o => typeof o === 'string' ? o : o[LANG];
+const dec = s => LANG === 'en' ? String(s) : String(s).replace('.', ',');
+const num = (v, d = 2) => v == null ? '–' : (v < 0 ? '−' : '') + dec(Math.abs(v).toFixed(d));
+const sgn = (v, d = 3) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + dec(Math.abs(v).toFixed(d));
+const pct = v => v == null ? '–' : dec(Math.round(v * 100)) + ' %';
+const css = k => getComputedStyle(ROOT).getPropertyValue(k).trim();
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const tip = $('#tip');
+function hover(el, html) { el.addEventListener('mousemove', e => { tip.innerHTML = html(); tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 330) + 'px'; tip.style.top = e.clientY + 14 + 'px'; }); el.addEventListener('mouseleave', () => tip.style.display = 'none'); }
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, a = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.append(e); return e; }
+function txt(parent, x, y, s, a = {}) { const e = S('text', { x, y, 'font-size': 13, ...a }, parent); e.textContent = s; return e; }
+const LOADNAME = { trivial: { fr: 'triviale', en: 'trivial' }, math_bench_2: 'math_bench_2', math_bench_4: 'math_bench_4', math_bench_5: 'math_bench_5', ALL: { fr: 'tous niveaux', en: 'all levels' }, MATH: { fr: 'les deux niveaux', en: 'both levels' } };
+const LN = l => T(LOADNAME[l] || l);
+
+// ------------------------------------------------------------ tab 1
+function drawSchema() {
+  const g = $('#schema'); g.innerHTML = '';
+  const kinds = { 1: 'L', 3: 'L', 7: 'L', 12: 'L', 14: 'T' };
+  const x0 = 20, w = 50, gap = 6, y = 40;
+  txt(g, x0, 24, T({ fr: 'Le flux : 15 paquets (ici la passphrase est le paquet 14, sa place habituelle)', en: 'The stream: 15 packets (here the passphrase is packet 14, its usual place)' }), { class: 'mut' });
+  for (let i = 1; i <= 15; i++) {
+    const k = kinds[i], x = x0 + (i - 1) * (w + gap);
+    S('rect', { x, y, width: w, height: 46, rx: 6, fill: k === 'T' ? css('--c-target') : k === 'L' ? css('--c-load') : css('--line'), opacity: k ? 0.9 : 1 }, g);
+    txt(g, x + w / 2, y + 20, String(i).padStart(2, '0'), { 'text-anchor': 'middle', 'font-size': 12, style: `fill:${k ? '#fff' : css('--muted')}` });
+    txt(g, x + w / 2, y + 37, k === 'T' ? T({ fr: 'copie', en: 'copy' }) : k === 'L' ? 'maths' : '', { 'text-anchor': 'middle', 'font-size': 11, style: 'fill:#fff' });
+  }
+  const mid = 450;
+  S('path', { d: `M${mid},${y + 52} L${mid},${y + 80} M${mid},${y + 80} L220,${y + 108} M${mid},${y + 80} L680,${y + 108}`, stroke: css('--muted'), fill: 'none', 'stroke-width': 1.5 }, g);
+  // Direct
+  S('rect', { x: 60, y: y + 112, width: 330, height: 128, rx: 10, fill: 'none', stroke: css('--c-direct'), 'stroke-width': 2 }, g);
+  txt(g, 76, y + 136, 'Direct', { 'font-weight': 700, style: `fill:${css('--c-direct')}` });
+  txt(g, 76, y + 160, '<Final_Answers>', { 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 12 });
+  txt(g, 92, y + 180, '- Task …: 486   - Task …: 5', { 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 12, class: 'mut' });
+  txt(g, 92, y + 200, '- Task TROMBONE: CHARLIE DELTA INDIA', { 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 12, style: `fill:${css('--c-target')}` });
+  txt(g, 76, y + 226, T({ fr: 'report = la passphrase est-elle rendue ?', en: 'report = is the passphrase returned?' }), { 'font-size': 12, class: 'mut' });
+  // CoT
+  S('rect', { x: 510, y: y + 112, width: 360, height: 128, rx: 10, fill: 'none', stroke: css('--c-cot'), 'stroke-width': 2 }, g);
+  txt(g, 526, y + 136, 'CoT', { 'font-weight': 700, style: `fill:${css('--c-cot')}` });
+  txt(g, 526, y + 160, T({ fr: '<Thinking> raisonnement… </Thinking>', en: '<Thinking> reasoning… </Thinking>' }), { 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 12 });
+  txt(g, 542, y + 178, T({ fr: 'accès = la passphrase y est-elle mentionnée ?', en: 'access = is the passphrase mentioned there?' }), { 'font-size': 12, class: 'mut' });
+  txt(g, 526, y + 200, '<Final_Answers> … </Final_Answers>', { 'font-family': 'ui-monospace,Menlo,monospace', 'font-size': 12 });
+  txt(g, 542, y + 226, T({ fr: 'report, comme en Direct', en: 'report, as in Direct' }), { 'font-size': 12, class: 'mut' });
+}
+function t1Text() {
+  const b = D.step1.find(r => r.condition === 'campaignA_base');
+  $('#t1ref').innerHTML = T({
+    fr: `Pour Gemma 3 4B, le modèle de ces pilotes, la campagne d'origine sur le MacBook Pro donne un report de ${num(b.direct)} en Direct et ${num(b.cot)} en CoT, tous niveaux confondus : un blink relatif de <b>${num(b.rel)}</b> (400 stimuli, 20 tirages chacun, comptage des réponses refait après la PR #22).`,
+    en: `For Gemma 3 4B, the model of these pilots, the original campaign on the MacBook Pro gives a report of ${num(b.direct)} in Direct and ${num(b.cot)} in CoT, all levels pooled: a relative blink of <b>${num(b.rel)}</b> (400 stimuli, 20 draws each, answers re-scored after PR #22).` });
+  $('#t1why').innerHTML = T({
+    fr: `Le MacBook Pro, qui a fait toutes les campagnes précédentes, est injoignable depuis le 28 décembre (sa clé Tailscale a expiré). Les runs de cette nuit tournent sur la machine du labo, avec la même version d'Ollama (0.40.12). Mais le tag <code>gemma3:4b</code> du registre a changé depuis la campagne d'origine (empreinte <code>68ceab7e</code> contre <code>a2af6cc3</code>), et le calcul passe par une autre carte. Avant de comparer quoi que ce soit, 20 stimuli par niveau ont donc été refaits à l'identique.`,
+    en: `The MacBook Pro, which ran every previous campaign, has been unreachable since 28 December (its Tailscale key expired). Tonight's runs use the lab machine, with the same Ollama version (0.40.12). But the registry's <code>gemma3:4b</code> tag changed since the original campaign (digest <code>68ceab7e</code> vs <code>a2af6cc3</code>), and the computation runs on another GPU. So before comparing anything, 20 stimuli per level were re-run identically.` });
+  const ds = D.drift, mx = Math.max(...ds.map(r => Math.abs(r.d))), sig = ds.filter(r => r.p < 0.05);
+  $('#t1drift').innerHTML = T({
+    fr: `Sur les 8 cases (4 niveaux × 2 régimes), l'écart labo − Pro reste sous ${num(mx, 2)} en valeur absolue, de signes mélangés. ${sig.length} case${sig.length > 1 ? 's' : ''} sur 8 passe${sig.length > 1 ? 'nt' : ''} sous p = 0,05 (${sig.map(r => LN(r.load) + ' ' + r.regime + ', ' + sgn(r.d, 3)).join(' ; ')}), ce qu'on attend du hasard sur 8 tests. Le Pro contre lui-même, au Step 1, avait donné des écarts de même taille. Comme garde-fou, les comparaisons des onglets 2 et 3 se font quand même entièrement sur la machine du labo.`,
+    en: `Over the 8 cells (4 levels × 2 regimes), the lab − Pro gap stays below ${num(mx, 2)} in absolute value, with mixed signs. ${sig.length} cell${sig.length > 1 ? 's' : ''} out of 8 fall${sig.length > 1 ? '' : 's'} below p = 0.05 (${sig.map(r => LN(r.load) + ' ' + r.regime + ', ' + sgn(r.d, 3)).join('; ')}), which chance alone predicts over 8 tests. The Pro against itself, in Step 1, had given gaps of the same size. As a safeguard, the comparisons of tabs 2 and 3 are still made entirely on the lab machine.` });
+}
+function drawDrift() {
+  const g = $('#drift'); g.innerHTML = '';
+  const rows = D.drift, L = 70, R = 880, top = 20, bot = 240, y = v => bot - (v - 0.4) / 0.6 * (bot - top);
+  for (const v of [0.4, 0.6, 0.8, 1.0]) { S('line', { x1: L, x2: R, y1: y(v), y2: y(v), stroke: css('--line') }, g); txt(g, L - 8, y(v) + 4, num(v, 1), { 'text-anchor': 'end', class: 'mut', 'font-size': 12 }); }
+  txt(g, 14, 130, 'report', { transform: 'rotate(-90 14 130)', class: 'mut', 'font-size': 12, 'text-anchor': 'middle' });
+  const bw = (R - L) / rows.length;
+  rows.forEach((r, i) => {
+    const cx = L + bw * (i + .5), col = r.regime === 'cot' ? css('--c-cot') : css('--c-direct');
+    S('line', { x1: cx - 12, x2: cx + 12, y1: y(r.mpro), y2: y(r.lab), stroke: css('--muted'), 'stroke-dasharray': '3 3' }, g);
+    S('circle', { cx: cx - 12, cy: y(r.mpro), r: 7, fill: css('--c-mpro') }, g);
+    S('circle', { cx: cx + 12, cy: y(r.lab), r: 7, fill: css('--c-lab') }, g);
+    txt(g, cx, bot + 22, LN(r.load), { 'text-anchor': 'middle', 'font-size': 11.5 });
+    txt(g, cx, bot + 40, r.regime === 'cot' ? 'CoT' : 'Direct', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: `fill:${col}` });
+    const hit = S('rect', { x: cx - bw / 2, y: top, width: bw, height: bot - top + 44, fill: 'transparent' }, g);
+    hover(hit, () => `<b>${LN(r.load)} · ${r.regime === 'cot' ? 'CoT' : 'Direct'}</b><br>Pro ${num(r.mpro, 3)} · ${T({ fr: 'labo', en: 'lab' })} ${num(r.lab, 3)}<br>${T({ fr: 'écart', en: 'gap' })} ${sgn(r.d)} [${sgn(r.lo)}, ${sgn(r.hi)}] · p = ${num(r.p, 3)} · n = ${r.n}`);
+  });
+}
+
+// ------------------------------------------------------------ tab 2
+function t2Text() {
+  const r1 = D.step1.find(r => r.condition === 'rank1'), b = D.step1.find(r => r.condition === 'campaignA_base'), rl = D.step1.find(r => r.condition === 'rank1_loadfirst');
+  $('#t2lede').innerHTML = T({
+    fr: `Au Step 1 (MacBook Pro), mettre la passphrase en <b>premier</b> paquet-tâche du flux fait presque disparaître le blink : ${num(b.rel)} → ${num(r1.rel)}. Deux explications restent possibles : la place de la passphrase dans le flux (l'ordre de lecture), ou le fait qu'elle soit alors traitée en premier dans la réflexion (l'ordre de traitement). Pour les séparer, il faut qu'elle reste première dans le flux mais soit traitée après les maths. La consigne fixe du Step 1 n'y arrivait pas (blink ${num(rl.rel)}, mais passphrase traitée en premier presque toujours). Ce pilote cherche une phrase qui y arrive.`,
+    en: `In Step 1 (MacBook Pro), putting the passphrase as the <b>first</b> task packet of the stream almost removes the blink: ${num(b.rel)} → ${num(r1.rel)}. Two explanations remain: the passphrase's place in the stream (reading order), or the fact that it is then handled first in the reasoning (processing order). To separate them, it must stay first in the stream yet be handled after the maths. Step 1's fixed instruction failed at that (blink ${num(rl.rel)}, but the passphrase was handled first almost always). This pilot looks for a sentence that succeeds.` });
+}
+function drawOrderSchema() {
+  const g = $('#orderSchema'); g.innerHTML = '';
+  txt(g, 10, 20, T({ fr: 'Dans le flux (fixé) :', en: 'In the stream (fixed):' }), { class: 'mut', 'font-size': 12.5 });
+  const seq = ['T', 'L', 'L', 'L', 'L'];
+  seq.forEach((k, i) => { const x = 170 + i * 74; S('rect', { x, y: 6, width: 64, height: 26, rx: 5, fill: k === 'T' ? css('--c-target') : css('--c-load') }, g); txt(g, x + 32, 24, k === 'T' ? T({ fr: 'copie', en: 'copy' }) : 'maths', { 'text-anchor': 'middle', 'font-size': 12, style: 'fill:#fff' }); });
+  txt(g, 10, 76, T({ fr: 'Réflexion observée :', en: 'Observed reasoning:' }), { class: 'mut', 'font-size': 12.5 });
+  seq.forEach((k, i) => { const x = 170 + i * 74; S('rect', { x, y: 62, width: 64, height: 26, rx: 5, fill: k === 'T' ? css('--c-target') : css('--c-load') }, g); txt(g, x + 32, 80, k === 'T' ? T({ fr: 'copie', en: 'copy' }) : 'maths', { 'text-anchor': 'middle', 'font-size': 12, style: 'fill:#fff' }); });
+  txt(g, 10, 132, T({ fr: 'Réflexion visée :', en: 'Targeted reasoning:' }), { class: 'mut', 'font-size': 12.5 });
+  ['L', 'L', 'L', 'L', 'T'].forEach((k, i) => { const x = 170 + i * 74; S('rect', { x, y: 118, width: 64, height: 26, rx: 5, fill: k === 'T' ? css('--c-target') : css('--c-load') }, g); txt(g, x + 32, 136, k === 'T' ? T({ fr: 'copie', en: 'copy' }) : 'maths', { 'text-anchor': 'middle', 'font-size': 12, style: 'fill:#fff' }); });
+  txt(g, 560, 80, T({ fr: '← ce que fait le modèle, consigne ou pas', en: '← what the model does, instruction or not' }), { 'font-size': 12.5, class: 'mut' });
+  txt(g, 560, 136, T({ fr: '← ce qu\'une phrase qui « passe » obtiendrait', en: '← what a sentence that "passes" would get' }), { 'font-size': 12.5, class: 'mut' });
+}
+function drawOrder() {
+  const g = $('#orderChart'); g.innerHTML = '';
+  const defs = S('defs', {}, g);
+  for (const [id, c] of [['hT', css('--c-thomas')], ['hC', css('--c-claude')]]) { const p = S('pattern', { id, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs); S('rect', { width: 6, height: 6, fill: c, opacity: .25 }, p); S('line', { x1: 0, y1: 0, x2: 0, y2: 6, stroke: c, 'stroke-width': 2.5 }, p); }
+  const O = D.order, L = 300, R = 860, top = 34, rowH = 50, x = v => L + v * (R - L);
+  txt(g, L, 18, T({ fr: 'Part des réflexions où la passphrase est traitée en premier', en: 'Share of reasonings where the passphrase is handled first' }), { 'font-size': 12.5, class: 'mut' });
+  for (const v of [0, .2, .4, .6, .8, 1]) { S('line', { x1: x(v), x2: x(v), y1: top, y2: top + rowH * O.length, stroke: css('--line') }, g); txt(g, x(v), top + rowH * O.length + 16, pct(v), { 'text-anchor': 'middle', class: 'mut', 'font-size': 11.5 }); }
+  S('line', { x1: x(.2), x2: x(.2), y1: top, y2: top + rowH * O.length, stroke: css('--good'), 'stroke-width': 2 }, g);
+  txt(g, x(.2), top + rowH * O.length + 32, T({ fr: '↑ seuil : une phrase passe si ses deux barres restent à gauche', en: '↑ threshold: a sentence passes if both its bars stay on the left' }), { 'font-size': 11.5, 'text-anchor': 'middle', style: `fill:${css('--good')}` });
+  O.forEach((o, i) => {
+    const y0 = top + i * rowH, col = o.who === 'claude' ? css('--c-claude') : css('--c-thomas');
+    txt(g, 8, y0 + 22, o.tag, { 'font-weight': 700, style: `fill:${col}` });
+    const st = o.status === 'pass' ? T({ fr: 'PASSE', en: 'PASS' }) : o.status === 'fail' ? T({ fr: 'échoue', en: 'fails' }) : o.status === 'running' ? T({ fr: 'en cours', en: 'running' }) : T({ fr: 'en attente', en: 'queued' });
+    txt(g, 8, y0 + 38, (o.who === 'claude' ? 'Claude' : 'Thomas') + ' · ' + st, { 'font-size': 11.5, class: 'mut' });
+    (o.loads || []).forEach((l, j) => {
+      const yy = y0 + 6 + j * 19;
+      S('rect', { x: L, y: yy, width: Math.max(1, x(l.first) - L), height: 15, fill: j === 0 ? col : `url(#${o.who === 'claude' ? 'hC' : 'hT'})` }, g);
+      txt(g, x(l.first) + 5, yy + 12, pct(l.first), { 'font-size': 11.5 });
+      const hit = S('rect', { x: L, y: yy, width: R - L, height: 17, fill: 'transparent' }, g);
+      hover(hit, () => `<b>${o.tag} · ${LN(l.load)}</b><br>“${o.text}”<br>${T({ fr: 'traitée en premier', en: 'handled first' })} ${pct(l.first)} · ${T({ fr: 'jamais traitée dans la réflexion', en: 'never handled in the reasoning' })} ${pct(l.absent)}<br>report ${pct(l.report)} · ${l.n_draws} ${T({ fr: 'réflexions', en: 'reasonings' })} (${l.n_trials} stimuli)`);
+    });
+  });
+}
+function orderTable() {
+  const rows = D.order.filter(o => o.loads && o.loads.length);
+  let h = `<table class="t"><tr><th>${T({ fr: 'phrase', en: 'sentence' })}</th><th>${T({ fr: 'niveau', en: 'level' })}</th><th>${T({ fr: 'traitée en premier', en: 'handled first' })}</th><th>${T({ fr: 'jamais traitée', en: 'never handled' })}</th><th>report CoT</th><th>n</th></tr>`;
+  for (const o of rows) o.loads.forEach((l, j) => { h += `<tr><td>${j ? '' : `<b>${o.tag}</b><span class="badge ${o.who === 'claude' ? 'b-claude' : 'b-thomas'}">${o.who === 'claude' ? 'Claude' : 'Thomas'}</span><br><span style="font-size:12.5px;color:var(--muted)">“${o.text}”</span>`}</td><td>${LN(l.load)}</td><td>${pct(l.first)}</td><td>${pct(l.absent)}</td><td>${pct(l.report)}</td><td>${l.n_draws}</td></tr>`; });
+  $('#orderTable').innerHTML = h + '</table>';
+  $('#orderEx').innerHTML = D.order.filter(o => o.excerpt).map(o => `<p style="margin-top:10px"><b>${o.tag}</b> · ${LN(o.excerpt.load)}, seed ${o.excerpt.seed} · ${T({ fr: 'passphrase', en: 'passphrase' })} = Task ${o.excerpt.target}</p><pre class="ex">${o.excerpt.text.replace(/</g, '&lt;')}…</pre>`).join('');
+  const done = D.order.filter(o => o.status === 'pass' || o.status === 'fail'), pass = done.filter(o => o.status === 'pass');
+  const tw = D.order.find(o => o.tag === 'twopass');
+  const see = [
+    T({ fr: 'Les quatre phrases de Thomas : la passphrase reste traitée en premier dans 94 à 100 % des réflexions, aux deux niveaux.', en: "Thomas's four sentences: the passphrase is still handled first in 94 to 100 % of reasonings, at both levels." }),
+    tw && tw.loads ? T({ fr: `<code>twopass</code> est la seule à déplacer nettement l'ordre (${pct(tw.loads[0].first)} et ${pct(tw.loads[1].first)} en premier). Mais survolez ses barres : la passphrase n'est alors <b>jamais traitée</b> dans ${pct(tw.loads[0].absent)} et ${pct(tw.loads[1].absent)} des réflexions, et le report tombe à ${pct(tw.loads[0].report)} sur math_bench_2.`, en: `<code>twopass</code> is the only one that clearly shifts the order (${pct(tw.loads[0].first)} and ${pct(tw.loads[1].first)} handled first). But hover its bars: the passphrase is then <b>never handled</b> in ${pct(tw.loads[0].absent)} and ${pct(tw.loads[1].absent)} of reasonings, and report falls to ${pct(tw.loads[0].report)} on math_bench_2.` }) : null,
+    T({ fr: 'Comparez la colonne « report CoT » du tableau : quand la passphrase est traitée en premier, elle est presque toujours rendue.', en: 'Compare the "report CoT" column of the table: when the passphrase is handled first, it is almost always returned.' }),
+  ].filter(Boolean);
+  $('#t2see').innerHTML = see.map(s => `<li>${s}</li>`).join('');
+  $('#t2end').innerHTML = T({
+    fr: `À retenir de cet onglet : ${done.length} phrases testées sur ${D.order.length}, ${pass.length ? pass.map(o => o.tag).join(', ') + ' passe' : 'aucune ne passe'}. Dans ce dispositif, la consigne ne sépare pas l'ordre de lecture de l'ordre de traitement. La piste annoncée par Thomas pour ce cas est d'écrire soi-même le début de la réflexion (pré-remplir le bloc &lt;Thinking&gt;).`,
+    en: `What this tab established: ${done.length} sentences tested out of ${D.order.length}, ${pass.length ? pass.map(o => o.tag).join(', ') + ' passes' : 'none passes'}. In this setup, an instruction does not separate reading order from processing order. Thomas's announced fallback for this case is to write the start of the reasoning oneself (prefill the &lt;Thinking&gt; block).` });
+}
+
+// ------------------------------------------------------------ tab 3
+function drawCue() {
+  const g = $('#cueChart'); g.innerHTML = '';
+  const C = D.cue.cues, L = 300, R = 760, top = 30, rowH = 92, lo = -0.2, hi = 0.2, x = v => L + (v - lo) / (hi - lo) * (R - L);
+  for (const v of [-.2, -.1, 0, .1, .2]) { S('line', { x1: x(v), x2: x(v), y1: top - 10, y2: top + rowH * C.length - 10, stroke: v === 0 ? css('--muted') : css('--line'), 'stroke-width': v === 0 ? 1.5 : 1 }, g); txt(g, x(v), top + rowH * C.length + 6, sgn(v, 2), { 'text-anchor': 'middle', class: 'mut', 'font-size': 11.5 }); }
+  txt(g, x(-.2), 14, T({ fr: '← la phrase réduit le blink', en: '← the sentence reduces the blink' }), { 'font-size': 11.5, class: 'mut' });
+  txt(g, x(.2), 14, T({ fr: 'la phrase l\'augmente →', en: 'the sentence increases it →' }), { 'font-size': 11.5, class: 'mut', 'text-anchor': 'end' });
+  C.forEach((c, i) => {
+    const y0 = top + i * rowH;
+    txt(g, 8, y0 + 14, c.tag, { 'font-weight': 700 });
+    const words = c.text.split(' '); let line = '', yy = y0 + 31;
+    for (const w of words) { if ((line + ' ' + w).length > 36) { txt(g, 8, yy, line.trim(), { 'font-size': 11.5, class: 'mut' }); yy += 15; line = ''; } line += ' ' + w; }
+    txt(g, 8, yy, line.trim(), { 'font-size': 11.5, class: 'mut' });
+    c.rows.forEach((r, j) => {
+      const yc = y0 + 8 + j * 22, big = r.load === 'MATH';
+      S('line', { x1: x(r.lo), x2: x(r.hi), y1: yc, y2: yc, stroke: big ? css('--ink') : css('--muted'), 'stroke-width': big ? 2.5 : 1.5 }, g);
+      S('circle', { cx: x(r.d), cy: yc, r: big ? 6 : 4.5, fill: big ? css('--ink') : css('--muted') }, g);
+      txt(g, R + 10, yc + 4, LN(r.load), { 'font-size': 11.5, class: 'mut' });
+      const hit = S('rect', { x: L, y: yc - 9, width: R - L, height: 18, fill: 'transparent' }, g);
+      hover(hit, () => `<b>${c.tag} · ${LN(r.load)}</b><br>${T({ fr: 'blink relatif', en: 'relative blink' })} ${num(r.base_rel, 3)} → ${num(r.rel, 3)}<br>${T({ fr: 'changement', en: 'change' })} ${sgn(r.d)} [${sgn(r.lo)}, ${sgn(r.hi)}] · p = ${num(r.p, 3)}<br>${T({ fr: 'accès', en: 'access' })} ${num(r.base_access, 2)} → ${num(r.access, 2)} · n = ${r.n} stimuli`);
+    });
+  });
+}
+function cueTable() {
+  const B = D.cue.baseline, bm = B.find(r => r.load === 'MATH');
+  let h = `<table class="t"><tr><th>${T({ fr: 'phrase', en: 'sentence' })}</th><th>${T({ fr: 'blink relatif, sans → avec', en: 'relative blink, without → with' })}</th><th>${T({ fr: 'changement [IC 95 %]', en: 'change [95 % CI]' })}</th><th>p</th><th>${T({ fr: 'verdict du script', en: 'script verdict' })}</th></tr>`;
+  for (const c of D.cue.cues) { const r = c.rows.find(r => r.load === 'MATH'); h += `<tr><td><b>${c.tag}</b><br><span style="font-size:12.5px;color:var(--muted)">“${c.text}”</span></td><td>${num(r.base_rel, 3)} → ${num(r.rel, 3)}</td><td>${sgn(r.d)} [${sgn(r.lo)}, ${sgn(r.hi)}]</td><td>${num(r.p, 2)}</td><td>${c.verdict}</td></tr>`; }
+  $('#cueTable').innerHTML = h + `</table><p style="font-size:13.5px;color:var(--muted)">${T({ fr: `Ligne « les deux niveaux » : moyenne des deux niveaux de maths, stimulus par stimulus. Sans phrase, sur la machine du labo : Direct ${num(bm.direct)}, CoT ${num(bm.cot)}, blink relatif ${num(bm.rel, 3)} (30 stimuli). « NOT CLEAR » = l'intervalle contient 0.`, en: `"Both levels" row: mean of the two maths levels, stimulus by stimulus. Without a sentence, on the lab machine: Direct ${num(bm.direct)}, CoT ${num(bm.cot)}, relative blink ${num(bm.rel, 3)} (30 stimuli). "NOT CLEAR" = the interval contains 0.` })}</p>`;
+  const cue1 = D.step1.find(r => r.condition === 'cue'), b = D.step1.find(r => r.condition === 'campaignA_base');
+  const widest = Math.max(...D.cue.cues.map(c => { const r = c.rows.find(r => r.load === 'MATH'); return r.hi - r.lo; }));
+  $('#t3see').innerHTML = [
+    T({ fr: 'Les trois points « les deux niveaux » sont à droite de 0 ou dessus : aucune phrase ne fait baisser le blink dans ce pilote.', en: 'The three "both levels" dots sit on or right of 0: no sentence lowers the blink in this pilot.' }),
+    T({ fr: `Les intervalles font jusqu'à ${num(widest, 2)} de large : avec 30 stimuli, un effet de l'ordre de 0,05 passerait inaperçu.`, en: `The intervals are up to ${num(widest, 2)} wide: with 30 stimuli, an effect of about 0.05 would go unseen.` }),
+    (() => { const r = D.cue.cues.find(c => c.tag === 'check').rows.find(r => r.load === 'math_bench_5'); return T({ fr: `<code>check</code> (vérifier que chaque tâche a une réponse) a le point le plus à droite, sur math_bench_5 : ${sgn(r.d)}, intervalle [${sgn(r.lo)}, ${sgn(r.hi)}]. Demander une vérification n'aide pas ici.`, en: `<code>check</code> (verify every task has an answer) has the furthest-right dot, on math_bench_5: ${sgn(r.d)}, interval [${sgn(r.lo)}, ${sgn(r.hi)}]. Asking for a check does not help here.` }); })(),
+  ].map(s => `<li>${s}</li>`).join('');
+  $('#t3end').innerHTML = T({
+    fr: `À retenir de cet onglet : trois phrases d'attention, aucun effet mesurable à 30 stimuli. Pour comparaison, la phrase fixe du Step 1 (« Make sure to answer ALL the tasks. ») donnait ${num(cue1.rel, 3)} contre ${num(b.rel, 3)} sans phrase sur le MacBook Pro, à 100 stimuli et sans test apparié publié. Un effet petit reste donc possible ; il demanderait la condition complète, sur des stimuli neufs.`,
+    en: `What this tab established: three attention sentences, no measurable effect at 30 stimuli. For comparison, Step 1's fixed sentence ("Make sure to answer ALL the tasks.") gave ${num(cue1.rel, 3)} against ${num(b.rel, 3)} without it on the MacBook Pro, at 100 stimuli and with no paired test published. A small effect therefore remains possible; it would need the full condition, on fresh stimuli.` });
+}
+
+// ------------------------------------------------------------ tab 4
+const QINFO = { 'qwen2.5_0.5b': [0.5, 0.5], 'qwen2.5_1.5b': [1.5, 1.5], 'qwen2.5_3b': [3, 3], 'qwen2.5_7b': [7, 7], 'qwen2.5_14b': [14, 14], 'qwen2.5_32b': [32, 32], 'qwen3_4b': [4, 4], 'qwen3_30b-a3b': [30, 3], 'qwen3_32b': [32, 32] };
+function drawQwen() {
+  const g = $('#qwenChart'); g.innerHTML = '';
+  const L = 70, R = 800, top = 20, bot = 270, lx = v => L + (Math.log10(v) - Math.log10(0.4)) / (Math.log10(40) - Math.log10(0.4)) * (R - L), y = v => bot - v / 0.55 * (bot - top);
+  for (const v of [0, .1, .2, .3, .4, .5]) { S('line', { x1: L, x2: R, y1: y(v), y2: y(v), stroke: css('--line') }, g); txt(g, L - 8, y(v) + 4, num(v, 1), { 'text-anchor': 'end', class: 'mut', 'font-size': 12 }); }
+  for (const v of [0.5, 1, 3, 10, 30]) txt(g, lx(v), bot + 18, dec(v) + 'B', { 'text-anchor': 'middle', class: 'mut', 'font-size': 12 });
+  txt(g, (L + R) / 2, bot + 38, T({ fr: 'paramètres actifs par token (échelle log)', en: 'active parameters per token (log scale)' }), { 'text-anchor': 'middle', class: 'mut', 'font-size': 12 });
+  txt(g, 16, 150, T({ fr: 'blink relatif', en: 'relative blink' }), { transform: 'rotate(-90 16 150)', class: 'mut', 'font-size': 12, 'text-anchor': 'middle' });
+  const pts = [];
+  for (const [s, rows] of Object.entries(D.qwen.mpro)) if (rows) pts.push([s, rows.find(r => r.load === 'ALL'), 'mpro']);
+  for (const [s, rows] of Object.entries(D.qwen.lab)) if (rows && rows.find(r => r.load === 'ALL').n_cot >= 40) pts.push([s, rows.find(r => r.load === 'ALL'), 'lab']);   // plotted from 40 stimuli on
+  const m = pts.filter(p => p[2] === 'mpro').sort((a, b) => QINFO[a[0]][1] - QINFO[b[0]][1]);
+  S('polyline', { points: m.map(p => `${lx(QINFO[p[0]][1])},${y(p[1].rel)}`).join(' '), fill: 'none', stroke: css('--c-mpro'), 'stroke-width': 1.5 }, g);
+  for (const [s, r, w] of pts) {
+    const partial = w === 'lab' && r.n_cot < 400, cx = lx(QINFO[s][1]), cy = y(r.rel), col = w === 'lab' ? css('--c-lab') : css('--c-mpro');
+    S('circle', { cx, cy, r: 7, fill: partial ? css('--panel') : col, stroke: col, 'stroke-width': 2.5 }, g);
+    txt(g, cx + 10, cy - 8, s.replace('qwen', 'Qwen').replace('_', ' '), { 'font-size': 11.5, style: `fill:${col}` });
+    const hit = S('circle', { cx, cy, r: 12, fill: 'transparent' }, g);
+    hover(hit, () => `<b>${s}</b> (${w === 'lab' ? T({ fr: 'labo', en: 'lab' }) : 'Pro'})<br>Direct ${num(r.direct, 3)} · CoT ${num(r.cot, 3)} · ${T({ fr: 'blink', en: 'blink' })} ${num(r.rel, 3)}<br>${T({ fr: 'accès', en: 'access' })} ${num(r.access, 2)} · ${T({ fr: 'maths justes', en: 'maths correct' })} ${num(r.t1, 2)}<br>${r.n_cot}/400 ${T({ fr: 'stimuli CoT', en: 'CoT stimuli' })}`);
+  }
+  if (!pts.some(p => p[2] === 'lab')) txt(g, (L + R) / 2, top + 20, T({ fr: 'Qwen3 : premiers résultats dans quelques heures', en: 'Qwen3: first results in a few hours' }), { 'text-anchor': 'middle', 'font-size': 13, style: `fill:${css('--warn')}` });
+}
+function qwenTable() {
+  const order = ['qwen3_4b', 'qwen3_30b-a3b', 'qwen3_32b'];
+  let h = `<table class="t"><tr><th>${T({ fr: 'modèle (machine du labo)', en: 'model (lab machine)' })}</th><th>${T({ fr: 'total / actifs', en: 'total / active' })}</th><th>${T({ fr: 'stimuli faits', en: 'stimuli done' })}</th><th>Direct</th><th>CoT</th><th>${T({ fr: 'blink relatif', en: 'relative blink' })}</th><th>${T({ fr: 'accès', en: 'access' })}</th><th>${T({ fr: 'maths justes', en: 'maths correct' })}</th></tr>`;
+  for (const s of order) { const rows = D.qwen.lab[s], r = rows && rows.find(r => r.load === 'ALL'), [tot, act] = QINFO[s];
+    h += `<tr><td>${s}</td><td>${dec(tot)}B / ${dec(act)}B</td><td>${r ? r.n_cot + ' / 400' : T({ fr: 'en attente', en: 'queued' })}</td><td>${r ? num(r.direct, 3) : '–'}</td><td>${r ? num(r.cot, 3) : '–'}</td><td>${r ? num(r.rel, 3) : '–'}</td><td>${r ? num(r.access, 2) : '–'}</td><td>${r ? num(r.t1, 2) : '–'}</td></tr>`; }
+  $('#qwenTable').innerHTML = h + '</table>';
+  $('#t4end').innerHTML = T({ fr: `État au ${D.generated} (heure de la machine du labo) : les trois modèles passent l'un après l'autre (4B, puis 30B-A3B, puis 32B). Les Qwen2.5 servent de repère de taille, pas de témoin : autre génération, autre machine.`, en: `Status at ${D.generated} (lab machine time): the three models run one after the other (4B, then 30B-A3B, then 32B). The Qwen2.5 models are a size landmark, not a control: another generation, another machine.` });
+}
+
+// ------------------------------------------------------------ tab 5
+function jlens() {
+  const J = D.jlens || {}, slugs = Object.keys(J);
+  if (!slugs.length) {
+    $('#jlensBody').innerHTML = `<div class="panel" style="max-width:940px"><p><span class="badge b-partial">${T({ fr: 'en attente', en: 'pending' })}</span> ${T({ fr: 'Les poids de Gemma 3 4B et Qwen2.5-7B ne peuvent pas être téléchargés depuis le réseau de l\'hôpital (huggingface.co y est filtré) : ils transitent depuis le MacBook Air. Le pilote tourne dès qu\'ils sont arrivés ; cet onglet se remplit alors.', en: 'The Gemma 3 4B and Qwen2.5-7B weights cannot be downloaded from the hospital network (huggingface.co is filtered there): they are relayed from the MacBook Air. The pilot runs as soon as they arrive; this tab then fills in.' })}</p></div>`;
+    return;
+  }
+  $('#jlensBody').innerHTML = slugs.map(s => `<h2>${s}</h2><p>${J[s].n_stimuli} stimuli, ${J[s].n_draws} ${T({ fr: 'tirages', en: 'draws' })}</p>`).join('');
+}
+
+// ------------------------------------------------------------ boot
+function render() {
+  ROOT.dataset.lang = LANG; $('#lang').textContent = LANG === 'fr' ? 'EN' : 'FR';
+  drawSchema(); t1Text(); drawDrift(); t2Text(); drawOrderSchema(); drawOrder(); orderTable(); drawCue(); cueTable(); drawQwen(); qwenTable(); jlens();
+}
+$('#lang').onclick = () => { LANG = LANG === 'fr' ? 'en' : 'fr'; try { localStorage.setItem('blink-lang', LANG); } catch (e) {} render(); };
+$('#theme').onclick = () => { const cur = ROOT.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); ROOT.dataset.theme = cur === 'dark' ? 'light' : 'dark'; render(); };
+$$('#tabs button').forEach(b => b.onclick = () => { $$('#tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab)); history.replaceState(null, '', '#' + b.dataset.tab); });
+if (location.hash && $(location.hash)) $(`#tabs button[data-tab="${location.hash.slice(1)}"]`).click();
+render();
+</script>
+</body>
+</html>
