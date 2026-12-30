@@ -27,7 +27,8 @@ from LLM_Blink import summarize_cue_pilot as scp                    # noqa: E402
 from LLM_Blink.readout import _thinking_region                      # noqa: E402
 
 R = os.path.join(REPO, "results")
-OUT = {"generated": datetime.datetime.now().strftime("%Y-%m-%d %H:%M")}
+from zoneinfo import ZoneInfo
+OUT = {"generated": datetime.datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m %H:%M")}   # Paris time: what Ulysse reads
 rd = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False, usecols=lambda c: c != "raw_output")
 f3 = lambda x: None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), 4)
 
