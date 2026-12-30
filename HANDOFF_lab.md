@@ -2,6 +2,13 @@
 
 ## RESUME HERE (autonomous night 2026-12-30, Ulysse back ~09:00 CET)
 
+**State at 08:05 CET.**
+- Done: #21 order pilot (0/8 pass), #21 cue pilot (3/3 NOT CLEAR), drift check, #25 J-lens on gemma3_4b and qwen2.5_7b, qwen3_4b Campaign A. All posted on the issues.
+- Running: Step 3 qwen3_30b-a3b (job 47; 67/400 stimuli at 07:54, blink 0.00 so far), then qwen3_32b.
+- Page: `docs/lab_night.html`. Re-run `docs/export_lab_night.py` on the lab and copy `lab_night_data.js` back to refresh it.
+- Open questions for Ulysse/Thomas: see the night report.
+
+
 **Why the lab machine.** mpro (M4 Max, where every Ollama campaign ran, Ollama 0.40.12 on Metal) is unreachable:
 its Tailscale node key expired (2026-12-28) and nobody can reach it physically before January. Ulysse asked to run
 everything on the lab machine `connect02@crhsj108399` (RTX 6000 Ada, 48 GB).
@@ -69,3 +76,4 @@ copied back). Open with `open -a Firefox docs/lab_night.html`.
   Result: **inconclusive**. With the passphrase in the middle, Qwen2.5-7B almost never skips it (access 0.96,
   report 0.95, vs 0.78 / 0.79 when it is last), so only 6 stimuli have a skipped passphrase before the count line.
   The confound stays open.
+- 08:05 CET: second cold-reader review of tabs 4-5 applied (tab 4 headline now data-driven; tab 5 vocabulary omise/perdue, sign conventions, logit-lens effect sizes, replication notes vs Thomas).
