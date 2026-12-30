@@ -1,0 +1,8 @@
+[probe_pilot:full] qwen3:4b-q4_K_M (quant='Q4_K_M'): 4 cells, 0 done, K=2, max_new_tokens=8192, passphrase=last, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=off, load_engagement=solve, order_instruction='', cue_instruction=''
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_4     cot     trunc= 0.00% (n_samples=2)
+    math_bench_4     direct  trunc= 0.00% (n_samples=2)
+    trivial          cot     trunc= 0.00% (n_samples=2)
+    trivial          direct  trunc= 0.00% (n_samples=2)
+[probe_pilot:full] done: 4 new trials in 36s; worst-cell truncation 0.00%

@@ -1,0 +1,1 @@
+[probe_pilot:full] qwen3:4b (quant='Q4_K_M'): 4 cells, 0 done, K=2, max_new_tokens=8192, passphrase=last, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=off, load_engagement=solve, order_instruction='', cue_instruction=''

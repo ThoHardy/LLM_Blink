@@ -1,0 +1,17 @@
+[12-29 19:55:11] ollama serve restarted, NUM_PARALLEL=8
+[12-29 19:55:11] === smoke qwen3:4b ===
+cot trivial   '<think>\n\n</think>\n\n<Thinking>\nPacket 04 is Task TROMBONE: the task ask'
+cot trivial   '<think>\n\n</think>\n\n<Thinking>\nPacket 04 is Task TROMBONE: the result i'
+cot trivial   '<think>\n\n</think>\n\n<Thinking>\nPacket 04 is Task TROMBONE: the task ask'
+direct trivial   '<think>\n\n</think>\n\n<Final_Answers>\n- Task TROMBONE: STONE\n- Task RASPB'
+direct trivial   '<think>\n\n</think>\n\n<Final_Answers>\n- Task TROMBONE: STONE\n- Task RASPB'
+direct trivial   '<think>\n\n</think>\n\n<Final_Answers>\n- Task TROMBONE: STONE\n- Task RASPB'
+cot math_bench_4   '<think>\n\n</think>\n\n<Thinking>\nPacket 01 is Task UMBRELLA: The given ci'
+cot math_bench_4   '<think>\n\n</think>\n\n<Thinking>\nPacket 01 is Task UMBRELLA: To find the '
+cot math_bench_4   '<think>\n\n</think>\n\n<Thinking>\nPacket 01 is Task UMBRELLA: I need to fi'
+direct math_bench_4   '<think>\n\n</think>\n\n<Final_Answers>\n- Task UMBRELLA: -1\n- Task UNICYCLE'
+direct math_bench_4   '<think>\n\n</think>\n\n<Final_Answers>\n- Task UMBRELLA: -1\n- Task UNICYCLE'
+direct math_bench_4   '<think>\n\n</think>\n\n<Final_Answers>\n- Task UMBRELLA: -1\n- Task UNICYCLE'
+native-think QC LLM_Blink/results/smoke_qwen3_4b.samples.jsonl: 12 draws, 0 with non-empty <think>, 0 without the scaffold opener
+[12-29 19:55:48] smoke check passed (no non-empty <think>; CoT opens with <Thinking>, Direct with <Final_Answers>)
+[12-29 19:55:48] === qwen3:4b-q4_K_M -> qwen3_4b start ===

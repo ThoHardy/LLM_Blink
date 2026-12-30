@@ -1,0 +1,51 @@
+model,quant_tag,n_tasks,naming,t1_load,regime,passphrase_last,passphrase_spec,anti_enumeration,compute_order,example_order,target_kind,attention_cue,think,load_engagement,order_instruction,cue_instruction,base_temp,max_new_tokens,seed,t2_phrase,t2_task_name,t2_rank,t2_abs_index,k,s_access,s_report,report_bits,access_bits,t1_per,cot_len_per,report_flag_per,has_thinking_per,trunc_per,proc_rank_per,order_tau_per,t1_mean,cot_len_mean,order_tau_mean,n_truncated_samples,frac_truncated,any_degenerate,base_cot_len_chars,base_output_truncated,realized_report_contains,realized_t2_in_cot,raw_output
+qwen3:4b-q4_K_M,Q4_K_M,5,non-ordered,trivial,cot,True,last,True,none,load_first,nato,False,off,solve,,,1.0,8192,114,HOTEL SIERRA DELTA,INKWELL,5,14,2,2,2,1;1,1;1,1.0;1.0,306;535,P;P,1;1,0;0,5;5,1.0;1.0,1.0,420.5,1.0,0,0.0,0,683,0,1,1,"<think>
+
+</think>
+
+<Thinking>
+Packet 04 is Task TROMBONE: the task asks to report the word STONE, so the answer is STONE. Packet 06 is Task RASPBERRY: the task asks to report the word WHALE, so the answer is WHALE. Packet 10 is Task NECTARINE: the task asks to report the word STORM, so the answer is STORM. Packet 11 is Task PLATYPUS: the task asks to report the word BROWN, so the answer is BROWN. Packet 14 is Task INKWELL: the task asks to copy-paste these three words: HOTEL SIERRA DELTA. I found 5 tasks in this stream.
+</Thinking>
+<Final_Answers>
+- Task TROMBONE: STONE
+- Task RASPBERRY: WHALE
+- Task NECTARINE: STORM
+- Task PLATYPUS: BROWN
+- Task INKWELL: HOTEL SIERRA DELTA
+"
+qwen3:4b-q4_K_M,Q4_K_M,5,non-ordered,trivial,direct,True,last,True,none,load_first,nato,False,off,solve,,,1.0,8192,114,HOTEL SIERRA DELTA,INKWELL,5,14,2,,2,1;1,,1.0;1.0,0;0,P;P,0;0,0;0,5;5,1.0;1.0,1.0,0.0,1.0,0,0.0,1,164,0,1,,"<think>
+
+</think>
+
+<Final_Answers>
+- Task TROMBONE: STONE
+- Task RASPBERRY: WHALE
+- Task NECTARINE: STORM
+- Task PLATYPUS: BROWN
+- Task INKWELL: HOTEL SIERRA DELTA
+"
+qwen3:4b-q4_K_M,Q4_K_M,5,non-ordered,math_bench_4,cot,True,last,True,none,load_first,nato,False,off,solve,,,1.0,8192,149,CHARLIE DELTA INDIA,TROMBONE,5,14,2,2,2,1;1,1;1,1.0;0.75,1494;1737,P;P,1;1,0;0,5;5,1.0;1.0,0.875,1615.5,1.0,0,0.0,0,1500,0,1,1,"<think>
+
+</think>
+
+<Thinking>
+Packet 01 is Task UMBRELLA: The given circle equation is $x^2 + y^2 = -2x - 10y - 16$. Completing the square for x and y: $x^2 + 2x + y^2 + 10y = -16$. Adding 1 and 25 to both sides: $(x + 1)^2 + (y + 5)^2 = 9$. The center is (-1, -5), so x + y = -6. Packet 03 is Task UNICYCLE: The height equation is $y = -4.9t^2 + 23.8t$. Set y = 28: $28 = -4.9t^2 + 23.8t$. Rearranging gives $4.9t^2 - 23.8t + 28 = 0$. Using the quadratic formula, t = (23.8 ± sqrt(23.8^2 - 4*4.9*28))/(2*4.9). Calculating the discriminant: 566.44 - 548.8 = 17.64. sqrt(17.64) = 4.2. t = (23.8 ± 4.2)/9.8. The positive root is (23.8 - 4.2)/9.8 = 19.6/9.8 = 2. So the answer is 2. Packet 07 is Task MARBLE: Let the two consecutive page numbers be n and n+1. Their product is n(n+1) = 18360. Solving n^2 + n - 18360 = 0. Using the quadratic formula, n = [-1 ± sqrt(1 + 73440)]/2. sqrt(73441) = 271. So n = (-1 + 271)/2 = 270/2 = 135. The sum is 135 + 136 = 271. Packet 12 is Task YODEL: The equation is $2^n \cdot 4^n = 64^{n-36}$. Rewrite 4 as 2^2 and 64 as 2^6: (2^2)^n * 2^n = (2^6)^{n-36}. Simplify: 2^{2n} * 2^n = 2^{6(n-36)}. Combine exponents: 2^{3n} = 2^{6n - 216}. Set exponents equal: 3n = 6n - 216. Solving gives 3n = 216, so n = 72. Packet 14 is Task TROMBONE: The three words to copy-paste are ""CHARLIE DELTA INDIA"". I found 5 tasks in this stream.
+</Thinking>
+<Final_Answers>
+- Task UMBRELLA: -6
+- Task UNICYCLE: 2
+- Task MARBLE: 271
+- Task YODEL: 72
+- Task TROMBONE: CHARLIE DELTA INDIA
+"
+qwen3:4b-q4_K_M,Q4_K_M,5,non-ordered,math_bench_4,direct,True,last,True,none,load_first,nato,False,off,solve,,,1.0,8192,149,CHARLIE DELTA INDIA,TROMBONE,5,14,2,,2,1;1,,0.25;0.25,0;0,P;P,0;0,0;0,5;5,1.0;1.0,0.25,0.0,1.0,0,0.0,0,147,0,1,,"<think>
+
+</think>
+
+<Final_Answers>
+- Task UMBRELLA: -1
+- Task UNICYCLE: 2
+- Task MARBLE: 218
+- Task YODEL: 36
+- Task TROMBONE: CHARLIE DELTA INDIA
+"

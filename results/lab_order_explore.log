@@ -1,0 +1,6 @@
+[12-29 19:55:08] order twopass: FAIL
+[12-29 20:08:45] order skipcopy: FAIL
+[12-29 20:19:23] order reorder: FAIL
+[12-29 20:32:18] order nomention: FAIL
+[12-29 20:32:18] own wordings: first pass = none
+[12-29 20:32:18] === ALL DONE ===

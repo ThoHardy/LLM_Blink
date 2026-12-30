@@ -1,0 +1,93 @@
+===== qwen3:4b-q4_K_M
+qwen3:4b-q4_K_M         2bfd38a7daaf    2.6 GB    3 minutes ago         
+  Model
+    architecture        qwen3          
+    parameters          4.0B           
+    context length      40960          
+    embedding length    2560           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion     
+    tools          
+    thinking       
+        levels     false, true    
+        default    true           
+
+  Parameters
+    temperature       0.6               
+    top_k             20                
+    top_p             0.95              
+    repeat_penalty    1                 
+    stop              "<|im_start|>"    
+    stop              "<|im_end|>"      
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+template lines mentioning think: 9
+===== qwen3:30b-a3b-q4_K_M
+qwen3:30b-a3b-q4_K_M    0b28110b7a33    18 GB     About a minute ago    
+  Model
+    architecture        qwen3moe       
+    parameters          30.5B          
+    context length      40960          
+    embedding length    2048           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion     
+    tools          
+    thinking       
+        levels     false, true    
+        default    true           
+
+  Parameters
+    repeat_penalty    1                 
+    stop              "<|im_start|>"    
+    stop              "<|im_end|>"      
+    temperature       0.6               
+    top_k             20                
+    top_p             0.95              
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+template lines mentioning think: 9
+===== qwen3:32b
+qwen3:32b               030ee887880f    20 GB     24 hours ago          
+  Model
+    architecture        qwen3          
+    parameters          32.8B          
+    context length      40960          
+    embedding length    5120           
+    quantization        Q4_K_M         
+    template source     go_template    
+
+  Capabilities
+    completion     
+    tools          
+    thinking       
+        levels     false, true    
+        default    true           
+
+  Parameters
+    temperature       0.6               
+    top_k             20                
+    top_p             0.95              
+    repeat_penalty    1                 
+    stop              "<|im_start|>"    
+    stop              "<|im_end|>"      
+
+  License
+    Apache License               
+    Version 2.0, January 2004    
+    ...                          
+
+template lines mentioning think: 9
