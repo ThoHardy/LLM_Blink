@@ -36,7 +36,9 @@ pilot is compared with a no-cue baseline re-run on the lab (`pilot_cue_nocue_gem
   emits an empty `<think>\n\n</think>` before our `<Thinking>` / `<Final_Answers>` (read-outs anchor on our tags
   first, so harmless). `lab_native_think_qc.py` counts non-empty native blocks on every draw after each model.
   Log `results/lab_issue21_step3.log`.
-- 46 running: own order wordings (`lab_order_explore.sh`, second server on :11436), chosen by Claude, labelled as such.
+- 46 done: Claude's 4 extra order wordings (`lab_order_explore.sh`, second server on :11436): twopass, skipcopy,
+  reorder, nomention all FAIL (0/8 overall). twopass moves the passphrase out of first place in 40 % of draws on
+  math_bench_2 but 28 % of draws never handle it (report 0.74).
 - 48 queued/waiting: J-lens (#25), `lab_jlens.sh`: waits until `hf/<model>/.expected` sizes are all reached, then smoke
   (2 stimuli) -> full pilot (72 stimuli, 3 draws/cell) -> figures, gemma3_4b then qwen2.5_7b. Transfer runs over a
   Tailscale relay at ~1.5 MB/s: Gemma complete ~03:40 CET, Qwen ~06:30 CET.
@@ -44,9 +46,12 @@ pilot is compared with a no-cue baseline re-run on the lab (`pilot_cue_nocue_gem
 **Page:** `docs/lab_night.html` (+ `lab_night_data.js`, regenerated on the lab by `docs/export_lab_night.py`, then
 copied back). Open with `open -a Firefox docs/lab_night.html`.
 
-**Next steps:** post #21 pilot results on the issue; J-lens runs + figures; pages; Step 3 results as they land.
+**Posted** on #21 (2026-12-30 02:40 CET): drift, order 0/8, cue 3/3 NOT CLEAR, Qwen3 tag warning.
+
+**Next steps:** J-lens runs + figures; pages; Step 3 results as they land.
 
 ### Night log
 - 01:45 CET: job 44 found done; drift check OK; Step 3 (45) and own wordings (46) submitted; weight transfer resumed.
 - 01:56 CET: Step 3 resubmitted as job 47 with hybrid tags; smoke check passed (12/12 draws clean).
 - 02:05 CET: page v1 (tabs 1-4 filled, tab 5 pending) committed; qwen3_4b at ~30 s/stimulus (800 cells, ~6.5 h); own wording `twopass` FAIL, `skipcopy` running; J-lens job 48 waiting for weights.
+- 02:40 CET: page fixed after a cold-reader review; own wordings all FAIL; comment posted on #21; qwen3_4b at 29/400.
