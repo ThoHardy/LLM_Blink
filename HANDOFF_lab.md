@@ -27,8 +27,15 @@ pilot is compared with a no-cue baseline re-run on the lab (`pilot_cue_nocue_gem
 
 **Jobs (lab queue, `pueue`/MCP `jobs`):**
 - 44 done: drift check + Thomas's 4 order sentences (all FAIL) + no-cue baseline + Thomas's 3 cues (all NOT CLEAR).
-- 45 running: Step 3, `lab_issue21_step3.sh` (Qwen3 4b -> 30b-a3b -> 32b, THINK=off, Campaign A; smoke check first;
-  server restarted with NUM_PARALLEL=4 for the 32b so its KV cache fits). Log `results/lab_issue21_step3.log`.
+- 45 killed (by Claude, 01:55 CET): its smoke test showed native reasoning despite THINK=off. Cause: on the Ollama
+  registry `qwen3:4b` and `qwen3:30b-a3b` now point to the **thinking-2507** models (always reason, template has no
+  think switch, 262k context). The original hybrid checkpoints are `qwen3:4b-q4_K_M` and `qwen3:30b-a3b-q4_K_M`
+  (template with the switch, like `qwen3:32b` = `qwen3:32b-q4_K_M`). Bad smoke kept as `smoke_qwen3_4b_thinking2507.*`.
+- 47 running: Step 3 with the hybrid tags, `lab_issue21_step3.sh` (4b -> 30b-a3b -> 32b, THINK=off, Campaign A;
+  server restarted with NUM_PARALLEL=4 for the 32b so its KV cache fits). Smoke passed: with think=false the model
+  emits an empty `<think>\n\n</think>` before our `<Thinking>` / `<Final_Answers>` (read-outs anchor on our tags
+  first, so harmless). `lab_native_think_qc.py` counts non-empty native blocks on every draw after each model.
+  Log `results/lab_issue21_step3.log`.
 - 46 running: own order wordings (`lab_order_explore.sh`, second server on :11436), chosen by Claude, labelled as such.
 - J-lens (#25): waiting for the weight transfer; then smoke + full pilot for gemma3_4b and qwen2.5_7b.
 
@@ -36,3 +43,4 @@ pilot is compared with a no-cue baseline re-run on the lab (`pilot_cue_nocue_gem
 
 ### Night log
 - 01:45 CET: job 44 found done; drift check OK; Step 3 (45) and own wordings (46) submitted; weight transfer resumed.
+- 01:56 CET: Step 3 resubmitted as job 47 with hybrid tags; smoke check passed (12/12 draws clean).
