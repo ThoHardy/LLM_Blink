@@ -37,10 +37,16 @@ pilot is compared with a no-cue baseline re-run on the lab (`pilot_cue_nocue_gem
   first, so harmless). `lab_native_think_qc.py` counts non-empty native blocks on every draw after each model.
   Log `results/lab_issue21_step3.log`.
 - 46 running: own order wordings (`lab_order_explore.sh`, second server on :11436), chosen by Claude, labelled as such.
-- J-lens (#25): waiting for the weight transfer; then smoke + full pilot for gemma3_4b and qwen2.5_7b.
+- 48 queued/waiting: J-lens (#25), `lab_jlens.sh`: waits until `hf/<model>/.expected` sizes are all reached, then smoke
+  (2 stimuli) -> full pilot (72 stimuli, 3 draws/cell) -> figures, gemma3_4b then qwen2.5_7b. Transfer runs over a
+  Tailscale relay at ~1.5 MB/s: Gemma complete ~03:40 CET, Qwen ~06:30 CET.
+
+**Page:** `docs/lab_night.html` (+ `lab_night_data.js`, regenerated on the lab by `docs/export_lab_night.py`, then
+copied back). Open with `open -a Firefox docs/lab_night.html`.
 
 **Next steps:** post #21 pilot results on the issue; J-lens runs + figures; pages; Step 3 results as they land.
 
 ### Night log
 - 01:45 CET: job 44 found done; drift check OK; Step 3 (45) and own wordings (46) submitted; weight transfer resumed.
 - 01:56 CET: Step 3 resubmitted as job 47 with hybrid tags; smoke check passed (12/12 draws clean).
+- 02:05 CET: page v1 (tabs 1-4 filled, tab 5 pending) committed; qwen3_4b at ~30 s/stimulus (800 cells, ~6.5 h); own wording `twopass` FAIL, `skipcopy` running; J-lens job 48 waiting for weights.
