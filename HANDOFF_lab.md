@@ -1,0 +1,38 @@
+# Handoff: issues #21 and #25 run on the lab machine (Dec 2026)
+
+## RESUME HERE (autonomous night 2026-12-30, Ulysse back ~09:00 CET)
+
+**Why the lab machine.** mpro (M4 Max, where every Ollama campaign ran, Ollama 0.40.12 on Metal) is unreachable:
+its Tailscale node key expired (2026-12-28) and nobody can reach it physically before January. Ulysse asked to run
+everything on the lab machine `connect02@crhsj108399` (RTX 6000 Ada, 48 GB).
+
+**Setup on the lab (all under `~/__projects__/`, nothing installed system-wide):**
+- `LLM_Blink/`: a tar copy (no git, no credentials) of the local branch `lab-run` = `upstream/main` + PR #23
+  (free-text cue) + PR #24 (J-lens) + PR #26 (portable runners: `OLLAMA_HOST`, paths from the checkout).
+  venv `LLM_Blink/.venv` (Python 3.11, torch 2.14+cu126, transformers 5.27, openai, scipy). 108/108 tests pass.
+- `ollama-0.40.12/`: user-space Ollama 0.40.12 (same version as mpro), served on `127.0.0.1:11435`
+  (models in `ollama-models/`, `OLLAMA_CONTEXT_LENGTH=16384`, `NUM_PARALLEL=8`, flash attention). The system Ollama
+  (0.21.1, port 11434, other users' models) is untouched.
+- The hospital network (Cisco Umbrella) intercepts `huggingface.co`; registry.ollama.ai, GitHub and PyPI work.
+  On Ulysse's request (2026-12-29) the HF files are streamed from the Air over ssh into `LLM_Blink/hf/`
+  (script: `stream_hf.sh` in the session scratchpad; sha256 checked against the hub). Gemma 3 4B comes from the
+  ungated mirror `unsloth/gemma-3-4b-it` (same `chat_template.json` as `google/gemma-3-4b-it`; Google's repo is gated
+  and no HF token may be stored on the lab).
+
+**Machine drift.** gemma3:4b pulled on the lab has manifest `68ceab7e`, mpro's had `a2af6cc3` (the registry tag
+changed since). Drift check (`lab_drift_check.py`, 20 seeds x 4 loads x 2 regimes vs `scale_gemma3_4b.csv`):
+`results/drift_check_gemma3_4b_lab.txt`. Differences lab - mpro are within +-0.06 with mixed signs (2 of 20 tests
+p < 0.05), the same size as mpro's own re-run drift in Step 1. All lab outputs carry the slug suffix `_lab`; the cue
+pilot is compared with a no-cue baseline re-run on the lab (`pilot_cue_nocue_gemma3_4b_lab.csv`), not with mpro.
+
+**Jobs (lab queue, `pueue`/MCP `jobs`):**
+- 44 done: drift check + Thomas's 4 order sentences (all FAIL) + no-cue baseline + Thomas's 3 cues (all NOT CLEAR).
+- 45 running: Step 3, `lab_issue21_step3.sh` (Qwen3 4b -> 30b-a3b -> 32b, THINK=off, Campaign A; smoke check first;
+  server restarted with NUM_PARALLEL=4 for the 32b so its KV cache fits). Log `results/lab_issue21_step3.log`.
+- 46 running: own order wordings (`lab_order_explore.sh`, second server on :11436), chosen by Claude, labelled as such.
+- J-lens (#25): waiting for the weight transfer; then smoke + full pilot for gemma3_4b and qwen2.5_7b.
+
+**Next steps:** post #21 pilot results on the issue; J-lens runs + figures; pages; Step 3 results as they land.
+
+### Night log
+- 01:45 CET: job 44 found done; drift check OK; Step 3 (45) and own wordings (46) submitted; weight transfer resumed.

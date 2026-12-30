@@ -1,0 +1,10 @@
+[probe_pilot:full] gemma3:4b (quant='Q4_K_M'): 20 cells, 0 done, K=5, max_new_tokens=8192, passphrase=1, compute_order=load_first, example_order=load_first, target_kind=nato, attention_cue=False, think=default, load_engagement=solve, order_instruction='Handle the copy-paste task last, after all the math tasks.', cue_instruction=''
+  5 trials, 73s (14.6s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  10 trials, 162s (16.2s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  15 trials, 226s (15.1s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  20 trials, 301s (15.0s/trial) [math_bench_5/cot] cell-trunc=0.0%
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_2     cot     trunc= 0.00% (n_samples=50)
+    math_bench_5     cot     trunc= 0.00% (n_samples=50)
+[probe_pilot:full] done: 20 new trials in 301s; worst-cell truncation 0.00%

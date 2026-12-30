@@ -1,0 +1,12 @@
+===== nomiss: "Do not leave out any task." on gemma3:4b -> LLM_Blink/results/pilot_cue_nomiss_gemma3_4b_lab.csv  START Mon Dec 28 21:14:13 EST 2026 =====
+baseline -> cue
+        load  n         direct            cot            rel       access           t1          len  d_rel               ci      p
+math_bench_2 30 1.000 -> 1.000 0.720 -> 0.733 0.280 -> 0.267 0.74 -> 0.80 0.88 -> 0.80 1271 -> 1326 -0.013 [-0.087, +0.067] 0.8608
+math_bench_5 30 0.960 -> 0.993 0.707 -> 0.698 0.264 -> 0.297 0.56 -> 0.61 0.49 -> 0.49 2600 -> 2586 +0.033 [-0.038, +0.111] 0.4224
+        MATH 30 0.980 -> 0.997 0.713 -> 0.716 0.272 -> 0.282 0.65 -> 0.71 0.68 -> 0.65 1935 -> 1956 +0.010 [-0.038, +0.060] 0.7404
+
+cue (6 words): "Do not leave out any task."  -> NOT CLEAR
+
+logged to LLM_Blink/results/cue_instruction_log.md
+excerpts in LLM_Blink/results/pilot_cue_nomiss_gemma3_4b_lab_excerpts.md
+===== nomiss  DONE Mon Dec 28 21:42:27 EST 2026 =====

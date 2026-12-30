@@ -1,0 +1,12 @@
+===== check: "Before you finish, check that every task in the stream has an answer." on gemma3:4b -> LLM_Blink/results/pilot_cue_check_gemma3_4b_lab.csv  START Mon Dec 28 22:07:27 EST 2026 =====
+baseline -> cue
+        load  n         direct            cot            rel       access           t1          len  d_rel               ci      p
+math_bench_2 30 1.000 -> 1.000 0.720 -> 0.707 0.280 -> 0.293 0.74 -> 0.77 0.88 -> 0.81 1271 -> 1315 +0.013 [-0.053, +0.080] 0.8502
+math_bench_5 30 0.960 -> 0.967 0.707 -> 0.660 0.264 -> 0.317 0.56 -> 0.51 0.49 -> 0.51 2600 -> 2932 +0.053 [-0.047, +0.150] 0.3715
+        MATH 30 0.980 -> 0.983 0.713 -> 0.683 0.272 -> 0.305 0.65 -> 0.64 0.68 -> 0.66 1935 -> 2124 +0.033 [-0.028, +0.095] 0.3534
+
+cue (13 words): "Before you finish, check that every task in the stream has an answer."  -> NOT CLEAR
+
+logged to LLM_Blink/results/cue_instruction_log.md
+excerpts in LLM_Blink/results/pilot_cue_check_gemma3_4b_lab_excerpts.md
+===== check  DONE Mon Dec 28 22:35:35 EST 2026 =====

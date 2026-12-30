@@ -1,0 +1,12 @@
+===== equal: "Every task matters equally, however simple it looks." on gemma3:4b -> LLM_Blink/results/pilot_cue_equal_gemma3_4b_lab.csv  START Mon Dec 28 21:42:27 EST 2026 =====
+baseline -> cue
+        load  n         direct            cot            rel       access           t1          len  d_rel               ci      p
+math_bench_2 30 1.000 -> 1.000 0.720 -> 0.713 0.280 -> 0.287 0.74 -> 0.79 0.88 -> 0.78 1271 -> 1385 +0.007 [-0.080, +0.093] 1.0000
+math_bench_5 30 0.960 -> 0.967 0.707 -> 0.705 0.264 -> 0.271 0.56 -> 0.63 0.49 -> 0.47 2600 -> 2477 +0.007 [-0.083, +0.087] 0.9367
+        MATH 30 0.980 -> 0.983 0.713 -> 0.709 0.272 -> 0.279 0.65 -> 0.71 0.68 -> 0.62 1935 -> 1931 +0.007 [-0.052, +0.064] 0.8679
+
+cue (8 words): "Every task matters equally, however simple it looks."  -> NOT CLEAR
+
+logged to LLM_Blink/results/cue_instruction_log.md
+excerpts in LLM_Blink/results/pilot_cue_equal_gemma3_4b_lab_excerpts.md
+===== equal  DONE Mon Dec 28 22:07:27 EST 2026 =====

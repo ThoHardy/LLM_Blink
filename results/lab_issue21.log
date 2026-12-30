@@ -1,0 +1,14 @@
+[12-28 19:08:39] === 1. drift check ===
+[12-28 20:24:49] drift run done
+[12-28 20:24:49] === 2. order pilot ===
+[12-28 20:30:27] order mathfirst: FAIL
+[12-28 20:37:31] order mathbeforecopy: FAIL
+[12-28 20:42:33] order copylast: FAIL
+[12-28 20:48:17] order stepwise: FAIL
+[12-28 20:48:17] order pilot: first pass = none
+[12-28 20:48:17] === 3. cue pilot ===
+[12-28 21:14:13] no-cue lab baseline done
+[12-28 21:42:27] cue nomiss: NOT CLEAR
+[12-28 22:07:27] cue equal: NOT CLEAR
+[12-28 22:35:35] cue check: NOT CLEAR
+[12-28 22:35:35] === ALL DONE ===

@@ -1,0 +1,32 @@
+[probe_pilot:full] gemma3:4b (quant='Q4_K_M'): 120 cells, 0 done, K=5, max_new_tokens=8192, passphrase=last, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=default, load_engagement=solve, order_instruction='', cue_instruction='Do not leave out any task.'
+  5 trials, 61s (12.2s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  10 trials, 124s (12.4s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  15 trials, 218s (14.6s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  20 trials, 271s (13.5s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  25 trials, 319s (12.7s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  30 trials, 370s (12.3s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  35 trials, 480s (13.7s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  40 trials, 532s (13.3s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  45 trials, 588s (13.1s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  50 trials, 647s (12.9s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  55 trials, 729s (13.3s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  60 trials, 804s (13.4s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  65 trials, 865s (13.3s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  70 trials, 938s (13.4s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  75 trials, 1052s (14.0s/trial) [math_bench_5/cot] cell-trunc=1.1%
+  80 trials, 1104s (13.8s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  85 trials, 1206s (14.2s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  90 trials, 1267s (14.1s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  95 trials, 1353s (14.2s/trial) [math_bench_5/cot] cell-trunc=0.8%
+  100 trials, 1396s (14.0s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  105 trials, 1510s (14.4s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  110 trials, 1564s (14.2s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  115 trials, 1647s (14.3s/trial) [math_bench_5/cot] cell-trunc=1.4%
+  120 trials, 1693s (14.1s/trial) [math_bench_5/direct] cell-trunc=0.0%
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_2     cot     trunc= 0.00% (n_samples=150)
+    math_bench_2     direct  trunc= 0.00% (n_samples=150)
+    math_bench_5     cot     trunc= 1.33% (n_samples=150)
+    math_bench_5     direct  trunc= 0.00% (n_samples=150)
+[probe_pilot:full] done: 120 new trials in 1693s; worst-cell truncation 1.33%

@@ -1,0 +1,49 @@
+[probe_pilot:full] gemma3:4b (quant='Q4_K_M'): 160 cells, 0 done, K=20, max_new_tokens=8192, passphrase=last, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=default, load_engagement=solve, order_instruction='', cue_instruction=''
+  5 trials, 122s (24.4s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  10 trials, 238s (23.8s/trial) [trivial/direct] cell-trunc=0.0%
+  15 trials, 423s (28.2s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  20 trials, 495s (24.7s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  25 trials, 675s (27.0s/trial) [trivial/cot] cell-trunc=0.0%
+  30 trials, 822s (27.4s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  35 trials, 949s (27.1s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  40 trials, 1094s (27.4s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  45 trials, 1216s (27.0s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  50 trials, 1308s (26.2s/trial) [trivial/direct] cell-trunc=0.0%
+  55 trials, 1491s (27.1s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  60 trials, 1569s (26.2s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  65 trials, 1758s (27.0s/trial) [trivial/cot] cell-trunc=0.0%
+  70 trials, 1868s (26.7s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  75 trials, 2037s (27.2s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  80 trials, 2204s (27.6s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  85 trials, 2339s (27.5s/trial) [math_bench_4/cot] cell-trunc=0.0%
+  90 trials, 2450s (27.2s/trial) [trivial/direct] cell-trunc=0.0%
+  95 trials, 2649s (27.9s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  100 trials, 2732s (27.3s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  105 trials, 2888s (27.5s/trial) [trivial/cot] cell-trunc=0.0%
+  110 trials, 3049s (27.7s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  115 trials, 3186s (27.7s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  120 trials, 3356s (28.0s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  125 trials, 3484s (27.9s/trial) [math_bench_4/cot] cell-trunc=0.0%
+[ollama repeat-abort -> truncated] seed=354898627
+[ollama repeat-abort -> truncated] seed=2062550018
+[ollama repeat-abort -> truncated] seed=1197422225
+[ollama repeat-abort -> truncated] seed=1754031046
+[ollama repeat-abort -> truncated] seed=238602908
+  130 trials, 3612s (27.8s/trial) [trivial/direct] cell-trunc=0.0%
+  135 trials, 3837s (28.4s/trial) [math_bench_5/cot] cell-trunc=1.2%
+  140 trials, 3915s (28.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  145 trials, 4054s (28.0s/trial) [trivial/cot] cell-trunc=0.0%
+  150 trials, 4260s (28.4s/trial) [math_bench_4/direct] cell-trunc=0.0%
+  155 trials, 4391s (28.3s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  160 trials, 4570s (28.6s/trial) [math_bench_5/direct] cell-trunc=0.5%
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_2     cot     trunc= 0.00% (n_samples=400)
+    math_bench_2     direct  trunc= 0.00% (n_samples=400)
+    math_bench_4     cot     trunc= 0.75% (n_samples=400)
+    math_bench_4     direct  trunc= 0.00% (n_samples=400)
+    math_bench_5     cot     trunc= 1.00% (n_samples=400)
+    math_bench_5     direct  trunc= 0.50% (n_samples=400)
+    trivial          cot     trunc= 0.00% (n_samples=400)
+    trivial          direct  trunc= 0.00% (n_samples=400)
+[probe_pilot:full] done: 160 new trials in 4570s; worst-cell truncation 1.00%

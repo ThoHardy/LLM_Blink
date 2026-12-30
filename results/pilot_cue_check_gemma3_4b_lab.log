@@ -1,0 +1,32 @@
+[probe_pilot:full] gemma3:4b (quant='Q4_K_M'): 120 cells, 0 done, K=5, max_new_tokens=8192, passphrase=last, compute_order=none, example_order=load_first, target_kind=nato, attention_cue=False, think=default, load_engagement=solve, order_instruction='', cue_instruction='Before you finish, check that every task in the stream has an answer.'
+  5 trials, 69s (13.9s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  10 trials, 127s (12.7s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  15 trials, 213s (14.2s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  20 trials, 256s (12.8s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  25 trials, 307s (12.3s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  30 trials, 355s (11.8s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  35 trials, 458s (13.1s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  40 trials, 510s (12.7s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  45 trials, 572s (12.7s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  50 trials, 641s (12.8s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  55 trials, 722s (13.1s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  60 trials, 804s (13.4s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  65 trials, 894s (13.7s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  70 trials, 964s (13.8s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  75 trials, 1039s (13.8s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  80 trials, 1111s (13.9s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  85 trials, 1207s (14.2s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  90 trials, 1264s (14.0s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  95 trials, 1363s (14.3s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  100 trials, 1438s (14.4s/trial) [math_bench_5/direct] cell-trunc=0.0%
+  105 trials, 1498s (14.3s/trial) [math_bench_2/cot] cell-trunc=0.0%
+  110 trials, 1553s (14.1s/trial) [math_bench_2/direct] cell-trunc=0.0%
+  115 trials, 1626s (14.1s/trial) [math_bench_5/cot] cell-trunc=0.0%
+  120 trials, 1687s (14.1s/trial) [math_bench_5/direct] cell-trunc=0.0%
+
+[probe_pilot:full] per-cell truncation (>2% = FAILED cell, re-run bigger):
+    math_bench_2     cot     trunc= 0.00% (n_samples=150)
+    math_bench_2     direct  trunc= 0.00% (n_samples=150)
+    math_bench_5     cot     trunc= 0.00% (n_samples=150)
+    math_bench_5     direct  trunc= 0.00% (n_samples=150)
+[probe_pilot:full] done: 120 new trials in 1687s; worst-cell truncation 0.00%

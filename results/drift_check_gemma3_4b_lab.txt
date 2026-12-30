@@ -1,0 +1,11 @@
+        load regime  n  report_mpro  report_lab  d_report     d_report_ci  p_report  access_mpro  access_lab  d_access     d_access_ci  p_access  t1_mpro  t1_lab   d_t1         d_t1_ci  p_t1
+math_bench_2    cot 20        0.708       0.712     0.005 [-0.085,+0.100]     0.916        0.678       0.730     0.052 [-0.030,+0.150]     0.318    0.872   0.861 -0.011 [-0.054,+0.029] 0.652
+math_bench_2 direct 20        0.990       1.000     0.010 [+0.000,+0.030]     1.000          NaN         NaN       NaN             NaN       NaN    0.099   0.084 -0.016 [-0.053,+0.008] 0.515
+math_bench_4    cot 20        0.702       0.659    -0.044 [-0.090,+0.004]     0.095        0.595       0.585    -0.010 [-0.080,+0.070]     0.802    0.686   0.618 -0.069 [-0.123,-0.019] 0.018
+math_bench_4 direct 20        0.972       1.000     0.027 [+0.000,+0.077]     0.504          NaN         NaN       NaN             NaN       NaN    0.086   0.105  0.019 [-0.016,+0.059] 0.350
+math_bench_5    cot 20        0.605       0.663     0.058 [+0.010,+0.102]     0.030        0.460       0.516     0.056 [-0.013,+0.131]     0.175    0.529   0.491 -0.038 [-0.086,+0.012] 0.145
+math_bench_5 direct 20        0.945       0.950     0.005 [-0.005,+0.015]     0.256          NaN         NaN       NaN             NaN       NaN    0.062   0.075  0.012 [-0.004,+0.033] 0.296
+     trivial    cot 20        0.945       0.982     0.038 [-0.015,+0.110]     0.472        0.950       0.992     0.042 [-0.007,+0.110]     0.382    1.000   0.993 -0.007 [-0.014,+0.000] 0.242
+     trivial direct 20        1.000       1.000     0.000 [+0.000,+0.000]     1.000          NaN         NaN       NaN             NaN       NaN    1.000   1.000  0.000 [+0.000,+0.000] 1.000
+
+160 (load, regime, seed) trials in common; lab file cond_base_gemma3_4b_lab.csv, mpro file scale_gemma3_4b.csv
